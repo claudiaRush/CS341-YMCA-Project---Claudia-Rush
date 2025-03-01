@@ -1,3 +1,4 @@
+package src;
 import java.io.IOException;
 import java.sql.Date;
 import java.sql.SQLException;
@@ -8,6 +9,9 @@ import java.util.Arrays;
 import javax.swing.JFrame;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+
+import src.views.LoginView;
+
 
 public class YMCA {
     
