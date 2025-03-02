@@ -1,15 +1,7 @@
 package src;
-import java.io.IOException;
-import java.sql.Date;
-import java.sql.SQLException;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.Arrays;
-
-import javax.swing.JFrame;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-
+import javax.swing.JFrame;
 import src.views.LoginView;
 
 
@@ -32,7 +24,7 @@ public class YMCA {
         });
 
         // Set the initial view
-        frame.setContentPane(new LoginView(frame).getPanel());
+        frame.setContentPane(new LoginView().getPanel());
         frame.setVisible(true);
         
     }
