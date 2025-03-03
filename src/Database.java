@@ -6,10 +6,6 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-import src.models.Class;
-import src.models.User;
-import src.models.Staff;
-
 public class Database {
     // TODO: add database connection data
     private static Database instance;
@@ -105,5 +101,20 @@ public class Database {
     }
     
     // TODO:
+    public ResultSet classLookup(int classId) {
+        ResultSet resultSet = null;
+        String sql = "SELECT ClassId, ClassName, ClassDate, Location, Time, MemberFee, NonMemberFee" +
+            " FROM class WHERE ClassId = ?";
+    
+        try {
+            PreparedStatement stmt = connection.prepareStatement(sql);
+            stmt.setInt(1, classId);
+            resultSet = stmt.executeQuery();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        
+        return resultSet;
+    }
 
 }
