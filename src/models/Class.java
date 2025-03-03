@@ -1,6 +1,7 @@
-
+package src.models;
 import java.util.Date;
 
+// COMPLETED
 public class Class {
     private int classId;
     private String className;

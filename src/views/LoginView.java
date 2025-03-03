@@ -1,35 +1,104 @@
 package src.views;
 
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JPasswordField;
-import javax.swing.JTextField;
+import javax.swing.*;
+import javax.swing.border.EmptyBorder;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
+import src.controllers.StaffController;
+import src.controllers.UserController;
+import src.models.Staff;
+import src.models.User;
+
+// COMPLETED ( i think )
 public class LoginView {
     private JPanel panel;
     private JTextField usernameField;
     private JPasswordField passwordField;
     private JButton loginButton;
-    
-    public LoginView(){
-        panel = new JPanel();
+    private JComboBox<String> userTypeComboBox;
 
-        JLabel usernameLabel = new JLabel("Username: ");
-        usernameField = new JTextField(10);
-        JLabel passwordLabel = new JLabel("Password: ");
-        passwordField = new JPasswordField(10);
+    public LoginView(JFrame frame) {
+        panel = new JPanel(new GridBagLayout());
+        panel.setBorder(new EmptyBorder(20, 20, 20, 20));
+
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(10, 10, 10, 10);
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+
+        JLabel titleLabel = new JLabel("Login");
+        titleLabel.setFont(new Font("Arial", Font.BOLD, 24));
+        titleLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.gridwidth = 2;
+        panel.add(titleLabel, gbc);
+
+        gbc.gridwidth = 1;
+        gbc.gridy = 1;
+        gbc.gridx = 0;
+        panel.add(new JLabel("User Type:"), gbc);
+
+        userTypeComboBox = new JComboBox<>(new String[]{"Staff", "User"});
+        gbc.gridx = 1;
+        panel.add(userTypeComboBox, gbc);
+
+        gbc.gridy = 2;
+        gbc.gridx = 0;
+        panel.add(new JLabel("Username:"), gbc);
+
+        usernameField = new JTextField(20);
+        gbc.gridx = 1;
+        panel.add(usernameField, gbc);
+
+        gbc.gridy = 3;
+        gbc.gridx = 0;
+        panel.add(new JLabel("Password:"), gbc);
+
+        passwordField = new JPasswordField(20);
+        gbc.gridx = 1;
+        panel.add(passwordField, gbc);
+
         loginButton = new JButton("Login");
+        gbc.gridy = 4;
+        gbc.gridx = 0;
+        gbc.gridwidth = 2;
+        panel.add(loginButton, gbc);
 
-        panel.add(usernameLabel);
-        panel.add(usernameField);
-        panel.add(passwordLabel);
-        panel.add(passwordField);
-        panel.add(loginButton);
-        
+        loginButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                String username = usernameField.getText();
+                String password = new String(passwordField.getPassword());
+                String userType = (String) userTypeComboBox.getSelectedItem();
+
+                if ("Staff".equals(userType)) {
+                    StaffController sc = new StaffController();
+                    Staff staff = sc.getStaff(username, password);
+
+                    if (staff != null) {
+                        frame.setContentPane(new StaffView(staff).getPanel());
+                        frame.revalidate();
+                    } else {
+                        JOptionPane.showMessageDialog(frame, "Invalid username or password", "Login Error", JOptionPane.ERROR_MESSAGE);
+                    }
+                } else if ("User".equals(userType)) {
+                    UserController uc = new UserController();
+                    User user = uc.getUser(username, password);
+
+                    if (user != null) {
+                        frame.setContentPane(new UserView(user).getPanel());
+                        frame.revalidate();
+                    } else {
+                        JOptionPane.showMessageDialog(frame, "Invalid username or password", "Login Error", JOptionPane.ERROR_MESSAGE);
+                    }
+                }
+            }
+        });
     }
 
-    public JPanel getPanel(){
-       return panel;
+    public JPanel getPanel() {
+        return panel;
     }
 }

@@ -1,5 +1,7 @@
+package src.models;
 import java.sql.Date;
 
+// COMPLETED
 public class User {
     private int userId;
     private String username;

@@ -53,7 +53,7 @@ public class Database {
             e.printStackTrace();
         }
     }
-    // TODO: Insert data mathods
+    // TODO: Insert data mathods + sql queries
 
     // TODO:
 

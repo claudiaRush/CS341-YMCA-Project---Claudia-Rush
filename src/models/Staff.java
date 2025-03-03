@@ -1,6 +1,7 @@
+package src.models;
 import java.sql.Date;
 
-
+// COMPLETED
 public class Staff {
     private int staffId;
     private String staffUsername;
