@@ -11,7 +11,7 @@ public class YMCA {
         // Connect to the database
         Database db = Database.getInstance();
 
-        JFrame frame = new JFrame("Sports Management System");
+        JFrame frame = new JFrame("YMCA Registration");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setExtendedState(JFrame.MAXIMIZED_BOTH); // Make the frame take up the whole screen
 
@@ -24,7 +24,7 @@ public class YMCA {
         });
 
         // Set the initial view
-        frame.setContentPane(new LoginView().getPanel());
+        frame.setContentPane(new LoginView(frame).getPanel());
         frame.setVisible(true);
         
     }

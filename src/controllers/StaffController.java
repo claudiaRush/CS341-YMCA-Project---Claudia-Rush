@@ -26,14 +26,15 @@ public class StaffController {
                 int staffId = results.getInt("StaffId");
                 String staffUsername = results.getString("StaffUsername");
                 String staffPassword = results.getString("StaffPassword");
+                String staffEmail = results.getString("StaffEmail");
                 String firstName = results.getString("FirstName");
                 String lastName = results.getString("LastName");
-                Date birthDate = results.getDate("BirthDate");
+                Date birthdate = results.getDate("BirthDate");
                 String role = results.getString("Role");
 
             // check if password is correct
             if(staffPassword.equals(password)){
-                toReturn = new Staff(staffUsername, firstName, lastName, role, birthdate)
+                toReturn = new Staff(staffId, staffUsername, staffEmail, password, birthdate, firstName, lastName, role);
             }
         } catch (SQLException e){
             e.printStackTrace();

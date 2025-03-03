@@ -20,16 +20,16 @@ public class Database {
 
     public Database() {
         try{ // Load the MySQL JDBC driver
-            Class.forName("com.mysql.cj.jdbc.Driver");
+            //Class.forName("com.mysql.cj.jdbc.Driver");
             connection = DriverManager.getConnection(url, user, password);
             System.out.println("Successfully Connected");
-        } catch (ClassNotFoundException e) {
+        } catch (Exception e) {
             System.out.println("MySQL JDBC Driver not found.");
             e.printStackTrace();
-        } catch (SQLException e) {
-            System.out.println("Cannot connect.");
-            e.printStackTrace();
-       }
+         } //catch (SQLException e) {
+    //         System.out.println("Cannot connect.");
+    //         e.printStackTrace();
+    //    }
     }
     public static Database getInstance() {
         if (instance == null) {
@@ -55,6 +55,7 @@ public class Database {
     }
     // TODO: Insert data mathods + sql queries
 
+    
     // TODO:
 
 }
