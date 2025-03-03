@@ -88,4 +88,16 @@ public class Staff {
     public void setRole(String role) {
         this.role = role;
     }
+
+    public boolean isAdmin() {
+        return "Admin".equalsIgnoreCase(role);
+    }
+
+    public boolean isInstructor() {
+        return "Instructor".equalsIgnoreCase(role);
+    }
+
+    public boolean isDesk() {
+        return "Desk".equalsIgnoreCase(role);
+    }
 }

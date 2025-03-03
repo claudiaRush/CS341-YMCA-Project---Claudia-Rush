@@ -76,14 +76,19 @@ public class LoginView {
                 if ("Staff".equals(userType)) {
                     StaffController sc = new StaffController();
                     Staff staff = sc.getStaff(username, password);
-
+                
                     if (staff != null) {
-                        frame.setContentPane(new StaffView(staff).getPanel());
+                        if (staff.isAdmin()) {
+                            frame.setContentPane(new AdminView(staff).getPanel()); // Admin sees calendar
+                        } else if (staff.isInstructor()) {
+                            frame.setContentPane(new InstructorView(staff).getPanel()); // Instructor sees their classes
+                        }
                         frame.revalidate();
                     } else {
                         JOptionPane.showMessageDialog(frame, "Invalid username or password", "Login Error", JOptionPane.ERROR_MESSAGE);
                     }
-                } else if ("User".equals(userType)) {
+                }
+                 else if ("User".equals(userType)) {
                     UserController uc = new UserController();
                     User user = uc.getUser(username, password);
 
@@ -95,7 +100,7 @@ public class LoginView {
                     }
                 }
             }
-        });
+        };
     }
 
     public JPanel getPanel() {

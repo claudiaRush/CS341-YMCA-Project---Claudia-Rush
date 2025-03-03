@@ -9,7 +9,7 @@ import java.time.YearMonth;
 import java.util.Map;
 
 //  COMPLETED
-public class CalendarView {
+public class UserView {
     private JPanel panel;
     private JTable calendarTable;
     private JLabel monthLabel;
@@ -19,7 +19,7 @@ public class CalendarView {
     private Map<Integer, Integer> memberFees; // Maps day to member fees
     private Map<Integer, Integer> nonMemberFees; // Maps day to non-member fees
     
-    public CalendarView(Map<Integer, String> classSchedule, Map<Integer, String> enrolledClasses, Map<Integer, Integer> memberFees, Map<Integer, Integer> nonMemberFees) {
+    public UserView(Map<Integer, String> classSchedule, Map<Integer, String> enrolledClasses, Map<Integer, Integer> memberFees, Map<Integer, Integer> nonMemberFees) {
         this.classSchedule = classSchedule;
         this.enrolledClasses = enrolledClasses;
         this.memberFees = memberFees;

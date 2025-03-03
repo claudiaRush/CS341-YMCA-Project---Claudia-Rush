@@ -16,13 +16,13 @@ public class StaffController {
     }
 
     // method to get staff information
-    public Staff getStaff(String username, String password){
+    public Staff getStaff(String username, String password) {
         Staff toReturn = null;
-
+    
         try {
             ResultSet results = db.staffLookup(username);
-            results.next();
-            while(results.next()){
+    
+            if (results.next()) {  // Ensure there is a result
                 int staffId = results.getInt("StaffId");
                 String staffUsername = results.getString("StaffUsername");
                 String staffPassword = results.getString("StaffPassword");
@@ -31,16 +31,22 @@ public class StaffController {
                 String lastName = results.getString("LastName");
                 Date birthdate = results.getDate("BirthDate");
                 String role = results.getString("Role");
-
-            // check if password is correct
-            if(staffPassword.equals(password)){
-                toReturn = new Staff(staffId, staffUsername, staffEmail, password, birthdate, firstName, lastName, role);
+    
+                // Check if password matches
+                if (staffPassword.equals(password)) {
+                    toReturn = new Staff(staffId, staffUsername, staffEmail, password, birthdate, firstName, lastName, role);
+                }
             }
-        } catch (SQLException e){
+    
+            results.close(); // Close ResultSet to avoid memory leaks
+        } catch (SQLException e) {
             e.printStackTrace();
         }
+        
         return toReturn;
     }
+    
+
 
     public List<Staff> getAllStaff() {
         List<Staff> staffMembers = new ArrayList<>();
