@@ -132,6 +132,25 @@ public class Database {
         return resultSet;
     }
 
+    // Lookup user schedule
+    public ResultSet getUserSchedule(int userId) {
+        ResultSet resultSet = null;
+        String sql = "SELECT c.ClassId, c.ClassName, c.ClassDate, c.Location, c.Time, c.MemberFee, c.NonMemberFee " +
+                     "FROM class c " +
+                     "JOIN enrollment e ON c.ClassId = e.ClassId " +
+                     "WHERE e.UserId = ?";
+    
+        try {
+            PreparedStatement stmt = connection.prepareStatement(sql);
+            stmt.setInt(1, userId);
+            resultSet = stmt.executeQuery();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    
+        return resultSet;
+    }
+    
     // TODO:
 
 }

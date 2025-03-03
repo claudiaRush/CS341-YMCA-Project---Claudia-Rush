@@ -3,6 +3,9 @@ package src.views;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.HashMap;
+import java.util.Map;
+
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import src.controllers.StaffController;
@@ -39,7 +42,7 @@ public class LoginView {
         gbc.gridx = 0;
         panel.add(new JLabel("User Type:"), gbc);
 
-        userTypeComboBox = new JComboBox<>(new String[]{"Staff", "User"});
+        userTypeComboBox = new JComboBox<>(new String[] { "Staff", "User" });
         gbc.gridx = 1;
         panel.add(userTypeComboBox, gbc);
 
@@ -75,7 +78,7 @@ public class LoginView {
                 if ("Staff".equals(userType)) {
                     StaffController sc = new StaffController();
                     Staff staff = sc.getStaff(username, password);
-                
+
                     if (staff != null) {
                         if (staff.isAdmin()) {
                             frame.setContentPane(new AdminView(staff).getPanel()); // Admin sees calendar
@@ -84,20 +87,25 @@ public class LoginView {
                         }
                         frame.revalidate();
                     } else {
-                        JOptionPane.showMessageDialog(frame, "Invalid username or password", "Login Error", JOptionPane.ERROR_MESSAGE);
+                        JOptionPane.showMessageDialog(frame, "Invalid username or password", "Login Error",
+                                JOptionPane.ERROR_MESSAGE);
                     }
-                }
-                 else if ("User".equals(userType)) {
+                } else if ("User".equals(userType)) {
                     UserController uc = new UserController();
                     User user = uc.getUser(username, password);
 
                     if (user != null) {
-                        frame.setContentPane(new UserView(user).getPanel());
+                        Map<Integer, String> userSchedule = uc.getUserSchedule(user.getUserId()); // Fetch user schedule
+                        frame.setContentPane(
+                                new UserView(userSchedule, new HashMap<>(), new HashMap<>(), new HashMap<>())
+                                        .getPanel());
                         frame.revalidate();
                     } else {
-                        JOptionPane.showMessageDialog(frame, "Invalid username or password", "Login Error", JOptionPane.ERROR_MESSAGE);
+                        JOptionPane.showMessageDialog(frame, "Invalid username or password", "Login Error",
+                                JOptionPane.ERROR_MESSAGE);
                     }
                 }
+
             }
         });
     }

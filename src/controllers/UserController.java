@@ -2,7 +2,9 @@ package src.controllers;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.sql.Date;
 
 import src.Database;
@@ -15,8 +17,8 @@ public class UserController {
         db = Database.getInstance();
     }
 
-     // method to get staff information
-     public User getUser(String username, String password) {
+    // method to get staff information
+    public User getUser(String username, String password) {
         User toReturn = null;
     
         try {
@@ -45,6 +47,26 @@ public class UserController {
         
         return toReturn;
     }
+
+    public Map<Integer, String> getUserSchedule(int userId) {
+    Map<Integer, String> schedule = new HashMap<>();
+
+    try {
+        ResultSet results = db.getUserSchedule(userId);
+
+        while (results.next()) {
+            int day = results.getDate("ClassDate").toLocalDate().getDayOfMonth(); // Get the class date's day
+            String className = results.getString("ClassName");
+            schedule.put(day, className);
+        }
+
+        results.close();
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return schedule;
+}
     
 
     // not needed not but finish later
