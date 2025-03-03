@@ -42,7 +42,7 @@ public class ClassController {
         List<Class> classes = new ArrayList<>();
 
         try {
-            ResultSet results = db.getAllStaff();
+            ResultSet results = db.getAllClasses();
             while(results.next()){
                 int classId = results.getInt("ClassId");
                 String className = results.getString("ClassName");

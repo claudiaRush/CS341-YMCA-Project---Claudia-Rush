@@ -100,7 +100,7 @@ public class Database {
         return resultSet;
     }
     
-    // TODO:
+    //4. lookup class
     public ResultSet classLookup(int classId) {
         ResultSet resultSet = null;
         String sql = "SELECT ClassId, ClassName, ClassDate, Location, Time, MemberFee, NonMemberFee" +
@@ -116,5 +116,22 @@ public class Database {
         
         return resultSet;
     }
+
+    //5. get all classes
+    public ResultSet getAllClasses() {
+        ResultSet resultSet = null;
+        String sql = "SELECT ClassId, ClassName, ClassDate, Location, Time, MemberFee, NonMemberFee FROM class";
+    
+        try {
+            PreparedStatement stmt = connection.prepareStatement(sql);
+            resultSet = stmt.executeQuery();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        
+        return resultSet;
+    }
+
+    // TODO:
 
 }
