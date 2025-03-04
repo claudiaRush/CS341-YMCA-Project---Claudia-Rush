@@ -51,7 +51,8 @@ public class Database {
     }
     // TODO: Insert data mathods + sql queries
 
-    // 1. user lookup
+    // 1. user sql statements:
+    // user lookup
     public ResultSet userLookup(String username) {
         ResultSet resultSet = null;
         String sql = "SELECT UserId, Username, Email, Password, FirstName, LastName, BirthDate, Membership FROM users WHERE Username = ?";
@@ -66,74 +67,9 @@ public class Database {
         
         return resultSet;
     }
-    
 
-    // 2. staff lookup
-    public ResultSet staffLookup(String username) {
-        ResultSet resultSet = null;
-        String sql = "SELECT StaffId, StaffUsername, StaffPassword, StaffEmail, FirstName, LastName, BirthDate, Role FROM staff WHERE StaffUsername = ?";
-    
-        try {
-            PreparedStatement stmt = connection.prepareStatement(sql);
-            stmt.setString(1, username);
-            resultSet = stmt.executeQuery();
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-        
-        return resultSet;
-    }
-    
-
-    // 3. get all staff
-    public ResultSet getAllStaff() {
-        ResultSet resultSet = null;
-        String sql = "SELECT StaffId, StaffUsername, StaffPassword, FirstName, LastName, BirthDate, Role FROM staff";
-    
-        try {
-            PreparedStatement stmt = connection.prepareStatement(sql);
-            resultSet = stmt.executeQuery();
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-        
-        return resultSet;
-    }
-    
-    //4. lookup class
-    public ResultSet classLookup(int classId) {
-        ResultSet resultSet = null;
-        String sql = "SELECT ClassId, ClassName, ClassDate, Location, Time, MemberFee, NonMemberFee" +
-            " FROM class WHERE ClassId = ?";
-    
-        try {
-            PreparedStatement stmt = connection.prepareStatement(sql);
-            stmt.setInt(1, classId);
-            resultSet = stmt.executeQuery();
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-        
-        return resultSet;
-    }
-
-    //5. get all classes
-    public ResultSet getAllClasses() {
-        ResultSet resultSet = null;
-        String sql = "SELECT ClassId, ClassName, ClassDate, Location, Time, MemberFee, NonMemberFee FROM class";
-    
-        try {
-            PreparedStatement stmt = connection.prepareStatement(sql);
-            resultSet = stmt.executeQuery();
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-        
-        return resultSet;
-    }
-
-    // Lookup user schedule
-    public ResultSet getUserSchedule(int userId) {
+     // lookup user schedule
+     public ResultSet getUserSchedule(int userId) {
         ResultSet resultSet = null;
         String sql = "SELECT c.ClassId, c.ClassName, c.ClassDate, c.Location, c.Time, c.MemberFee, c.NonMemberFee " +
                      "FROM class c " +
@@ -150,6 +86,74 @@ public class Database {
     
         return resultSet;
     }
+    
+    // 2. staff sql statements
+    // staff lookup
+    public ResultSet staffLookup(String username) {
+        ResultSet resultSet = null;
+        String sql = "SELECT StaffId, StaffUsername, StaffPassword, StaffEmail, FirstName, LastName, BirthDate, Role FROM staff WHERE StaffUsername = ?";
+    
+        try {
+            PreparedStatement stmt = connection.prepareStatement(sql);
+            stmt.setString(1, username);
+            resultSet = stmt.executeQuery();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        
+        return resultSet;
+    }
+    
+
+    // get all staff
+    public ResultSet getAllStaff() {
+        ResultSet resultSet = null;
+        String sql = "SELECT StaffId, StaffUsername, StaffPassword, FirstName, LastName, BirthDate, Role FROM staff";
+    
+        try {
+            PreparedStatement stmt = connection.prepareStatement(sql);
+            resultSet = stmt.executeQuery();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        
+        return resultSet;
+    }
+    
+    // 3. class sql statement
+    // lookup class
+    public ResultSet classLookup(int classId) {
+        ResultSet resultSet = null;
+        String sql = "SELECT ClassId, ClassName, ClassDate, Location, Time, MemberFee, NonMemberFee" +
+            " FROM class WHERE ClassId = ?";
+    
+        try {
+            PreparedStatement stmt = connection.prepareStatement(sql);
+            stmt.setInt(1, classId);
+            resultSet = stmt.executeQuery();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        
+        return resultSet;
+    }
+
+    // get all classes
+    public ResultSet getAllClasses() {
+        ResultSet resultSet = null;
+        String sql = "SELECT ClassId, ClassName, ClassDate, Location, Time, MemberFee, NonMemberFee FROM class";
+    
+        try {
+            PreparedStatement stmt = connection.prepareStatement(sql);
+            resultSet = stmt.executeQuery();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        
+        return resultSet;
+    }
+
+
     
     // TODO:
 
