@@ -5,6 +5,7 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import src.models.*;
 
 public class Database {
     // TODO: add database connection data
@@ -153,17 +154,24 @@ public class Database {
     }
     
     // TODO:
-    public void addToCalender(Class class){
-        String sql = "INSERT INTO class (ClassId, ClassName, ClassDescription, Time, Date, Location, MemeberFee, NonMemberFee, 
-        Prerequisite, Capacity) VALUES ('" + class.getClassId + "', ''" + class.getClassName + "', '" +
-        class.getClassDate + "', '" + class.getLocation + "', '" + class.getTime + "', '" +
-        class.getMemberFee + "', '" + class.getNonMemberFee + "', '" + class.getPrerequisites + "', '" + 
-        class.getDescription + "', '" + class.getCapacity + "')";
+    public void addToCalender(Program program){
+        String sql = "INSERT INTO `class` (ClassId, ClassName, ClassDescription, Time, Date, Location, MemberFee, NonMemberFee, Prerequisite, Capacity) "
+               + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
-        try{
-            PreparedStatement stmt = connection.prepareStatement(sql);
-            stmt.executeQuery();
-        }
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+            stmt.setInt(1, program.getClassId());
+            stmt.setString(2, program.getClassName());
+            stmt.setString(3, program.getDescription());
+            stmt.setString(4, program.getTime());
+            stmt.setString(5, program.getClassDate());
+            stmt.setString(6, program.getLocation());
+            stmt.setDouble(7, program.getMemberFee());
+            stmt.setDouble(8, program.getNonMemberFee());
+            stmt.setString(9, program.getPrerequisites());
+            stmt.setInt(10, program.getCapacity());
+
+            stmt.executeUpdate();
+            }
         catch (SQLException e){
             e.printStackTrace();
         }

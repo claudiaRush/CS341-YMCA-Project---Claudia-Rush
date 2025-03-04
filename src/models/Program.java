@@ -1,5 +1,5 @@
 package src.models;
-public class Class {
+public class Program {
     private int classId;
     private String className;
     private String classDate;
@@ -12,7 +12,7 @@ public class Class {
     private int capacity;
 
     // Constructor
-    public Class(int classId, String className, String classDate, String location, String time, int memberFee, int nonMemberFee, String prerequisites, String description, int capacity) {
+    public Program(int classId, String className, String classDate, String location, String time, int memberFee, int nonMemberFee, String prerequisites, String description, int capacity) {
         this.classId = classId;
         this.className = className;
         this.classDate = classDate;
