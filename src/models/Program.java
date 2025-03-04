@@ -65,7 +65,7 @@ public class Program {
         this.time = time;
     }
 
-    public int getMemberFee() {
+    public double getMemberFee() {
         return memberFee;
     }
 
@@ -73,7 +73,7 @@ public class Program {
         this.memberFee = memberFee;
     }
 
-    public int getNonMemberFee() {
+    public double getNonMemberFee() {
         return nonMemberFee;
     }
 

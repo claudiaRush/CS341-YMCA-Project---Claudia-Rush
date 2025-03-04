@@ -10,7 +10,7 @@ import src.models.*;
 public class Database {
     // TODO: add database connection data
     private static Database instance;
-    private String url = "jdbc:mysql://127.0.0.1:3306/database";
+    private String url = "jdbc:mysql://127.0.0.1:3306/new_schema";
     private String user = "root";
     private String password = "hoyT256045!";
     private Connection connection;

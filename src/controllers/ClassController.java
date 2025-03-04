@@ -5,7 +5,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import src.Database;
-import src.models.Class;
+import src.models.Program;
 
 public class ClassController {
     Database db;
@@ -14,8 +14,8 @@ public class ClassController {
         db = Database.getInstance();
     }
 
-    public Class getClass(int classId){
-        Class toReturn = null;
+    public Program getClass(int classId){
+        Program toReturn = null;
     
         try {
             ResultSet results = db.classLookup(classId);
@@ -38,8 +38,8 @@ public class ClassController {
         return toReturn;
     }
 
-    public List<Class> getAllClasses(){
-        List<Class> classes = new ArrayList<>();
+    public List<Program> getAllClasses(){
+        List<Program> classes = new ArrayList<>();
 
         try {
             ResultSet results = db.getAllClasses();
