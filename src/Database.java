@@ -154,10 +154,21 @@ public class Database {
     
     // TODO:
     public void addToCalender(Class class){
-        String sql = "INSERT INTO class (ClassId, " + " VALUES " + class.getClassId + ", " + class.getClassName + ", " +
-        class.getClassDate + ", " + class.getLocation + ", " + class.getTime + ", " +
-        class.getMemberFee + ", " + class.getNonMemberFee + ", " + class.getPrerequisites + ", " + 
-        class.getDescription + ", " + class.getCapacity + ")";
+        String sql = "INSERT INTO class (ClassId, ClassName, ClassDescription, Time, Date, Location, MemeberFee, NonMemberFee, 
+        Prerequisite, Capacity) VALUES ('" + class.getClassId + "', ''" + class.getClassName + "', '" +
+        class.getClassDate + "', '" + class.getLocation + "', '" + class.getTime + "', '" +
+        class.getMemberFee + "', '" + class.getNonMemberFee + "', '" + class.getPrerequisites + "', '" + 
+        class.getDescription + "', '" + class.getCapacity + "')";
+
+        try{
+            PreparedStatement stmt = connection.prepareStatement(sql);
+            stmt.executeQuery();
+        }
+        catch (SQLException e){
+            e.printStackTrace();
+        }
+
+
     }
 
 }
