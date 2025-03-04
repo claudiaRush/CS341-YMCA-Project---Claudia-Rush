@@ -152,9 +152,13 @@ public class Database {
         
         return resultSet;
     }
-
-
     
     // TODO:
+    public void addToCalender(Class class){
+        String sql = "INSERT INTO class (ClassId, " + " VALUES " + class.getClassId + ", " + class.getClassName + ", " +
+        class.getClassDate + ", " + class.getLocation + ", " + class.getTime + ", " +
+        class.getMemberFee + ", " + class.getNonMemberFee + ", " + class.getPrerequisites + ", " + 
+        class.getDescription + ", " + class.getCapacity + ")";
+    }
 
 }
