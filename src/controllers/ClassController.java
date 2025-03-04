@@ -23,7 +23,7 @@ public class ClassController {
             if (results.next()) {  // Ensure there is a result
                 int dbClassId = results.getInt("ClassId");
                 String className = results.getString("ClassName");
-                Date classDate = results.getDate("ClassDate");
+                String classDate = results.getString("ClassDate");
                 String classLocation = results.getString("ClassLocation");
                 String classTime = results.getString("ClassTime");
                 int memberFee = results.getInt("MemberFee");
@@ -46,7 +46,7 @@ public class ClassController {
             while(results.next()){
                 int classId = results.getInt("ClassId");
                 String className = results.getString("ClassName");
-                Date classDate = results.getDate("ClassDate");
+                String classDate = results.getString("ClassDate");
                 String classLocation = results.getString("ClassLocation");
                 String classTime = results.getString("ClassTime");
                 int memberFee = results.getInt("MemberFee");

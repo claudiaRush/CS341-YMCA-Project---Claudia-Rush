@@ -91,7 +91,7 @@ public class Database {
     // staff lookup
     public ResultSet staffLookup(String username) {
         ResultSet resultSet = null;
-        String sql = "SELECT StaffId, StaffUsername, StaffPassword, StaffEmail, FirstName, LastName, BirthDate, Role FROM staff WHERE StaffUsername = ?";
+        String sql = "SELECT StaffId, StaffUsername, StaffEmail, FirstName, LastName, BirthDate, Role FROM staff WHERE StaffUsername = ?";
     
         try {
             PreparedStatement stmt = connection.prepareStatement(sql);
@@ -108,7 +108,7 @@ public class Database {
     // get all staff
     public ResultSet getAllStaff() {
         ResultSet resultSet = null;
-        String sql = "SELECT StaffId, StaffUsername, StaffPassword, FirstName, LastName, BirthDate, Role FROM staff";
+        String sql = "SELECT StaffId, StaffUsername, FirstName, LastName, BirthDate, Role FROM staff";
     
         try {
             PreparedStatement stmt = connection.prepareStatement(sql);
@@ -124,7 +124,7 @@ public class Database {
     // lookup class
     public ResultSet classLookup(int classId) {
         ResultSet resultSet = null;
-        String sql = "SELECT ClassId, ClassName, ClassDate, Location, Time, MemberFee, NonMemberFee" +
+        String sql = "SELECT *" +
             " FROM class WHERE ClassId = ?";
     
         try {
@@ -141,7 +141,7 @@ public class Database {
     // get all classes
     public ResultSet getAllClasses() {
         ResultSet resultSet = null;
-        String sql = "SELECT ClassId, ClassName, ClassDate, Location, Time, MemberFee, NonMemberFee FROM class";
+        String sql = "SELECT * FROM class";
     
         try {
             PreparedStatement stmt = connection.prepareStatement(sql);

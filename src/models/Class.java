@@ -5,14 +5,14 @@ import java.util.Date;
 public class Class {
     private int classId;
     private String className;
-    private Date classDate;
+    private String classDate;
     private String location;
     private String time;
     private int memberFee;
     private int nonMemberFee;
 
     // Constructor
-    public Class(int classId, String className, Date classDate, String location, String time, int memberFee, int nonMemberFee) {
+    public Class(int classId, String className, String classDate, String location, String time, int memberFee, int nonMemberFee) {
         this.classId = classId;
         this.className = className;
         this.classDate = classDate;
@@ -39,11 +39,11 @@ public class Class {
         this.className = className;
     }
 
-    public Date getClassDate() {
+    public String getClassDate() {
         return classDate;
     }
 
-    public void setClassDate(Date classDate) {
+    public void setClassDate(String classDate) {
         this.classDate = classDate;
     }
 
