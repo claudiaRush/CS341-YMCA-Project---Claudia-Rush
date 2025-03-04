@@ -15,11 +15,7 @@ public class Class {
     private int capacity;
 
     // Constructor
-<<<<<<< HEAD
-    public Class(int classId, String className, Date classDate, String location, String time, int memberFee, int nonMemberFee, String prerequisites, String description, int capacity) {
-=======
-    public Class(int classId, String className, String classDate, String location, String time, int memberFee, int nonMemberFee) {
->>>>>>> 8f3af75f04934876e74378e1d4f39af05935f5a6
+    public Class(int classId, String className, String classDate, String location, String time, int memberFee, int nonMemberFee, String prerequisites, String description, int capacity) {
         this.classId = classId;
         this.className = className;
         this.classDate = classDate;
