@@ -71,7 +71,7 @@ public class Database {
      // lookup user schedule
      public ResultSet getUserSchedule(int userId) {
         ResultSet resultSet = null;
-        String sql = "SELECT c.ClassId, c.ClassName, c.ClassDate, c.Location, c.Time, c.MemberFee, c.NonMemberFee " +
+        String sql = "SELECT * " +
                      "FROM class c " +
                      "JOIN enrollment e ON c.ClassId = e.ClassId " +
                      "WHERE e.UserId = ?";

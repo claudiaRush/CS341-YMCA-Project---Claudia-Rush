@@ -23,6 +23,9 @@ public class AdminView {
         JLabel timeLabel = new JLabel("Time");
         JLabel memberLabel = new JLabel("Member Fee");
         JLabel nonMemberLabel = new JLabel("Non Member Fee");
+        JLabel prerequesitesLabel = new JLabel("Prerequisites");
+        JLabel descriptionLabel = new JLabel("Class Description");
+        JLabel capacityLabel = new JLabel("Max Capacity");
 
         JTextField classField = new JTextField(20);
 
@@ -34,6 +37,9 @@ public class AdminView {
         JTextField timeField = new JTextField(20);
         JTextField memberField = new JTextField(20);
         JTextField nonMemberField = new JTextField(20);
+        JTextField prerequesitesField = new JTextField(20);
+        JTextField descriptionField = new JTextField(20);
+        JTextField capacityField = new JTextField(20);
 
         panel.add(classLabel);
         panel.add(classField);
@@ -47,6 +53,12 @@ public class AdminView {
         panel.add(memberField);
         panel.add(nonMemberLabel);
         panel.add(nonMemberField);
+        panel.add(prerequesitesLabel);
+        panel.add(prerequesitesField);
+        panel.add(descriptionLabel);
+        panel.add(descriptionField);
+        panel.add(capacityLabel);
+        panel.add(capacityField);
     }
 
     public JPanel getPanel() {
