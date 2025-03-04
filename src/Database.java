@@ -16,7 +16,6 @@ public class Database {
 
     public Database() {
         try{ // Load the MySQL JDBC driver
-            //Class.forName("com.mysql.cj.jdbc.Driver");
             connection = DriverManager.getConnection(url, user, password);
             System.out.println("Successfully Connected");
         } catch (Exception e) {
