@@ -28,7 +28,7 @@ public class UserController {
                 int userId = results.getInt("UserId");
                 String dbusername = results.getString("Username");
                 String dbPassword = results.getString("Password");
-                String email = results.getString("Email");
+                String email = results.getString("UserEmail");
                 String firstName = results.getString("FirstName");
                 String lastName = results.getString("LastName");
                 Date birthDate = results.getDate("BirthDate");
