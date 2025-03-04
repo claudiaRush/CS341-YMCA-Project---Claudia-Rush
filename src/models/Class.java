@@ -10,9 +10,16 @@ public class Class {
     private String time;
     private int memberFee;
     private int nonMemberFee;
+    private String prerequisites;
+    private String description;
+    private int capacity;
 
     // Constructor
+<<<<<<< HEAD
+    public Class(int classId, String className, Date classDate, String location, String time, int memberFee, int nonMemberFee, String prerequisites, String description, int capacity) {
+=======
     public Class(int classId, String className, String classDate, String location, String time, int memberFee, int nonMemberFee) {
+>>>>>>> 8f3af75f04934876e74378e1d4f39af05935f5a6
         this.classId = classId;
         this.className = className;
         this.classDate = classDate;
@@ -20,6 +27,9 @@ public class Class {
         this.time = time;
         this.memberFee = memberFee;
         this.nonMemberFee = nonMemberFee;
+        this.prerequisites = prerequisites;
+        this.description = description;
+        this.capacity = capacity;
     }
 
     // Getters and Setters
@@ -77,5 +87,29 @@ public class Class {
 
     public void setNonMemberFee(int nonMemberFee) {
         this.nonMemberFee = nonMemberFee;
+    }
+
+    public String getPrerequisites(){
+        return prerequisites;
+    }
+
+    public void setPrerequisites(String prerequisites){
+        this.prerequisites = prerequisites;
+    }
+
+    public String getDescription(){
+        return description;
+    }
+
+    public void setDescription(String description){
+        this.description = description;
+    }
+
+    public int getCapacity(){
+        return capacity;
+    }
+
+    public void setCapacity(int capacity){
+        this.capacity = capacity;
     }
 }
