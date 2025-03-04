@@ -154,12 +154,11 @@ public class Database {
     }
     
     // TODO:
-    public void addToCalender(Program program){
-        String sql = "INSERT INTO `class` (ClassId, ClassName, ClassDescription, Time, Date, Location, MemberFee, NonMemberFee, Prerequisite, Capacity) "
+    public void addToCalendar(Program program){
+        String sql = "INSERT INTO `class` (ClassName, ClassDescription, Time, Date, Location, MemberFee, NonMemberFee, Prerequisite, Capacity) "
                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
-            stmt.setInt(1, program.getClassId());
             stmt.setString(2, program.getClassName());
             stmt.setString(3, program.getDescription());
             stmt.setString(4, program.getTime());
@@ -175,7 +174,6 @@ public class Database {
         catch (SQLException e){
             e.printStackTrace();
         }
-
 
     }
 

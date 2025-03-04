@@ -5,15 +5,14 @@ public class Program {
     private String classDate;
     private String location;
     private String time;
-    private int memberFee;
-    private int nonMemberFee;
+    private double memberFee;
+    private double nonMemberFee;
     private String prerequisites;
     private String description;
     private int capacity;
 
     // Constructor
-    public Program(int classId, String className, String classDate, String location, String time, int memberFee, int nonMemberFee, String prerequisites, String description, int capacity) {
-        this.classId = classId;
+    public Program(String className, String classDate, String location, String time, double memberFee, double nonMemberFee, String prerequisites, String description, int capacity) {
         this.className = className;
         this.classDate = classDate;
         this.location = location;
