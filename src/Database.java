@@ -156,7 +156,7 @@ public class Database {
     // TODO:
     public void addToCalendar(Program program){
         String sql = "INSERT INTO `class` (ClassName, ClassDescription, Time, Date, Location, MemberFee, NonMemberFee, Prerequisite, Capacity) "
-                   + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"; 
+                   + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";  // 9 placeholders now
     
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setString(1, program.getClassName());

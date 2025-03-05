@@ -18,25 +18,17 @@ public class AdminView {
 
         JButton addClassButton = new JButton("Add a New Class");
         panel.add(addClassButton);
-        addClassButton.addActionListener(e -> addClassView());
+        addClassButton.addActionListener(e -> addClassView()); // Calls the method to show the class form
     }
 
     private void addClassView() {
-        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS)); // Set layout for readability
+        JFrame frame = new JFrame("Add a New Class");
+        JPanel addPanel = new JPanel();
+        addPanel.setLayout(new BoxLayout(addPanel, BoxLayout.Y_AXIS));
 
-        JLabel classLabel = new JLabel("Class Name");
-        JLabel dateLabel = new JLabel("Date (dd MMM yyyy)");
-        JLabel locationLabel = new JLabel("Location");
-        JLabel timeLabel = new JLabel("Time");
-        JLabel memberLabel = new JLabel("Member Fee");
-        JLabel nonMemberLabel = new JLabel("Non-Member Fee");
-        JLabel prerequisitesLabel = new JLabel("Prerequisites");
-        JLabel descriptionLabel = new JLabel("Class Description");
-        JLabel capacityLabel = new JLabel("Max Capacity");
-
+        // Labels & Fields
         JTextField classField = new JTextField(20);
-        DateFormat dateFormat = new SimpleDateFormat("dd MMM yyyy");
-        JFormattedTextField dateField = new JFormattedTextField(dateFormat);
+        JTextField dateField = new JTextField(20);
         JTextField locationField = new JTextField(20);
         JTextField timeField = new JTextField(20);
         JTextField memberField = new JTextField(20);
@@ -45,53 +37,54 @@ public class AdminView {
         JTextField descriptionField = new JTextField(20);
         JTextField capacityField = new JTextField(20);
 
-        JButton addToCalendar = new JButton("Add Class to Calendar");
+        JButton addToCalendar = new JButton("Add Class");
 
-        panel.add(classLabel);
-        panel.add(classField);
-        panel.add(dateLabel);
-        panel.add(dateField);
-        panel.add(locationLabel);
-        panel.add(locationField);
-        panel.add(timeLabel);
-        panel.add(timeField);
-        panel.add(memberLabel);
-        panel.add(memberField);
-        panel.add(nonMemberLabel);
-        panel.add(nonMemberField);
-        panel.add(prerequisitesLabel);
-        panel.add(prerequisitesField);
-        panel.add(descriptionLabel);
-        panel.add(descriptionField);
-        panel.add(capacityLabel);
-        panel.add(capacityField);
-        panel.add(addToCalendar);
+        addPanel.add(new JLabel("Class Name"));
+        addPanel.add(classField);
+        addPanel.add(new JLabel("Date"));
+        addPanel.add(dateField);
+        addPanel.add(new JLabel("Location"));
+        addPanel.add(locationField);
+        addPanel.add(new JLabel("Time"));
+        addPanel.add(timeField);
+        addPanel.add(new JLabel("Member Fee"));
+        addPanel.add(memberField);
+        addPanel.add(new JLabel("Non-Member Fee"));
+        addPanel.add(nonMemberField);
+        addPanel.add(new JLabel("Prerequisites"));
+        addPanel.add(prerequisitesField);
+        addPanel.add(new JLabel("Description"));
+        addPanel.add(descriptionField);
+        addPanel.add(new JLabel("Capacity"));
+        addPanel.add(capacityField);
+        addPanel.add(addToCalendar);
 
-        addToCalendar.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                try {
-                    String name = classField.getText();
-                    String date = dateField.getText();
-                    String location = locationField.getText();
-                    String time = timeField.getText();
-                    double memberFee = Double.parseDouble(memberField.getText());
-                    double nonMemberFee = Double.parseDouble(nonMemberField.getText());
-                    String prerequisites = prerequisitesField.getText();
-                    String description = descriptionField.getText();
-                    int capacity = Integer.parseInt(capacityField.getText());
+        frame.add(addPanel);
+        frame.pack();
+        frame.setVisible(true);
 
-                    Program newClass = new Program(name, date, location, time,
-                            memberFee, nonMemberFee, prerequisites, description, capacity);
+        // Button Logic
+        addToCalendar.addActionListener(event -> {
+            try {
+                String name = classField.getText();
+                String date = dateField.getText();
+                String location = locationField.getText();
+                String time = timeField.getText();
+                double memberFee = Double.parseDouble(memberField.getText());
+                double nonMemberFee = Double.parseDouble(nonMemberField.getText());
+                String prerequisites = prerequisitesField.getText();
+                String description = descriptionField.getText();
+                int capacity = Integer.parseInt(capacityField.getText());
 
-                    Database db = Database.getInstance();
-                    db.addToCalendar(newClass);
+                Program newClass = new Program(name, date, location, time, memberFee, nonMemberFee, prerequisites, description, capacity);
 
-                    JOptionPane.showMessageDialog(panel, "Class added successfully!");
+                Database db = Database.getInstance();
+                db.addToCalendar(newClass);
 
-                } catch (NumberFormatException ex) {
-                    JOptionPane.showMessageDialog(panel, "Error: Please enter valid numeric values for fees and capacity.");
-                }
+                JOptionPane.showMessageDialog(frame, "Class added successfully!");
+                frame.dispose(); // Close window
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(frame, "Error: Please enter valid numeric values for fees and capacity.");
             }
         });
     }
@@ -100,5 +93,6 @@ public class AdminView {
         return panel;
     }
 }
+
 
 
