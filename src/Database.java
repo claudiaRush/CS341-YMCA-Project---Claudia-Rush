@@ -156,25 +156,25 @@ public class Database {
     // TODO:
     public void addToCalendar(Program program){
         String sql = "INSERT INTO `class` (ClassName, ClassDescription, Time, Date, Location, MemberFee, NonMemberFee, Prerequisite, Capacity) "
-               + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-
+                   + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"; 
+    
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
-            stmt.setString(2, program.getClassName());
-            stmt.setString(3, program.getDescription());
-            stmt.setString(4, program.getTime());
-            stmt.setString(5, program.getClassDate());
-            stmt.setString(6, program.getLocation());
-            stmt.setDouble(7, program.getMemberFee());
-            stmt.setDouble(8, program.getNonMemberFee());
-            stmt.setString(9, program.getPrerequisites());
-            stmt.setInt(10, program.getCapacity());
-
+            stmt.setString(1, program.getClassName());
+            stmt.setString(2, program.getDescription());
+            stmt.setString(3, program.getTime());
+            stmt.setString(4, program.getClassDate());
+            stmt.setString(5, program.getLocation());
+            stmt.setDouble(6, program.getMemberFee());
+            stmt.setDouble(7, program.getNonMemberFee());
+            stmt.setString(8, program.getPrerequisites());
+            stmt.setInt(9, program.getCapacity());
+    
             stmt.executeUpdate();
-            }
-        catch (SQLException e){
+            System.out.println("Class successfully added to the calendar!");
+        } catch (SQLException e) {
             e.printStackTrace();
         }
-
     }
+    
 
 }
