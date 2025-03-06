@@ -3,16 +3,14 @@ package src.views;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.HashMap;
-import java.util.Map;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import src.controllers.StaffController;
 import src.controllers.UserController;
 import src.models.Staff;
 import src.models.User;
+import src.Database;
 
-// COMPLETED ( i think )
 public class LoginView {
     private JPanel panel;
     private JTextField usernameField;
@@ -74,15 +72,22 @@ public class LoginView {
                 String password = new String(passwordField.getPassword());
                 String userType = (String) userTypeComboBox.getSelectedItem();
 
+                 
+                Database db = Database.getInstance();
+                int userId = db.validateUser(username, password); // This method should return the user's ID
+
+                if (userId > 0) { // Successful login
+                     db.setLoggedInUserId(userId); // Store the logged-in user's ID
+                }
                 if ("Staff".equals(userType)) {
                     StaffController sc = new StaffController();
                     Staff staff = sc.getStaff(username, password);
 
                     if (staff != null) {
                         if (staff.isAdmin()) {
-                            frame.setContentPane(new AdminView(staff).getPanel()); // Admin sees calendar
+                            frame.setContentPane(new AdminView(staff).getPanel());
                         } else if (staff.isInstructor()) {
-                            frame.setContentPane(new InstructorView(staff).getPanel()); // Instructor sees their classes
+                            frame.setContentPane(new InstructorView(staff).getPanel());
                         }
                         frame.revalidate();
                     } else {
@@ -94,17 +99,17 @@ public class LoginView {
                     User user = uc.getUser(username, password);
 
                     if (user != null) {
-                        Map<Integer, String> userSchedule = uc.getUserSchedule(user.getUserId()); // Fetch user schedule
-                        frame.setContentPane(
-                                new UserView(userSchedule, new HashMap<>(), new HashMap<>(), new HashMap<>())
-                                        .getPanel());
+                        // Set logged-in user ID in Database
+                        Database.getInstance().setLoggedInUserId(user.getUserId());
+     
+                            // Open UserView
+                        frame.setContentPane(new UserView().getPanel());
                         frame.revalidate();
                     } else {
                         JOptionPane.showMessageDialog(frame, "Invalid username or password", "Login Error",
                                 JOptionPane.ERROR_MESSAGE);
                     }
                 }
-
             }
         });
     }

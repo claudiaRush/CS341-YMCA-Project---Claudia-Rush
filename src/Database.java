@@ -5,6 +5,11 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDate;
+import java.time.YearMonth;
+import java.util.HashMap;
+import java.util.Map;
+
 import src.models.*;
 
 public class Database {
@@ -14,6 +19,7 @@ public class Database {
     private String user = "root";
     private String password = "hoyT256045!";
     private Connection connection;
+    private int loggedInUserId; // Store the logged-in user's ID
 
     public Database() {
         try{ // Load the MySQL JDBC driver
@@ -176,5 +182,77 @@ public class Database {
         }
     }
     
+    public Map<String, String[]> getClassDetailsForMonth(YearMonth month) {
+    Map<String, String[]> classData = new HashMap<>();
+    String sql = "SELECT Date, ClassName, Time, MemberFee, NonMemberFee FROM class WHERE MONTH(Date) = ? AND YEAR(Date) = ?";
+
+    try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+        // Set the parameters for the query
+        stmt.setInt(1, month.getMonthValue());  // Get the numeric month (1-12)
+        stmt.setInt(2, month.getYear());        // Get the year
+
+        ResultSet rs = stmt.executeQuery();
+        while (rs.next()) {
+            // Retrieve the date as a LocalDate
+            java.sql.Date sqlDate = rs.getDate("Date");
+            if (sqlDate != null) {
+                LocalDate date = sqlDate.toLocalDate();  // Convert to LocalDate
+                classData.put(date.toString(), new String[]{
+                    rs.getString("ClassName"),
+                    rs.getString("Time"),
+                    rs.getString("MemberFee"),
+                    rs.getString("NonMemberFee")
+                });
+            }
+        }
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+    return classData;
+}
+
+
+public boolean registerUserForClass(int userId, String date, String className) {
+    String sql = "INSERT INTO enrollment (UserId, ClassId, RegistrationDate) " +
+                 "SELECT ?, c.ClassId, ? FROM class c WHERE c.ClassName = ?";
+
+    try {
+        PreparedStatement stmt = connection.prepareStatement(sql);
+        stmt.setInt(1, userId);  // Use the passed userId
+        stmt.setString(2, date);
+        stmt.setString(3, className);
+        
+        int rowsAffected = stmt.executeUpdate();
+        return rowsAffected > 0;
+    } catch (SQLException e) {
+        e.printStackTrace();
+        return false;
+    }
+}
+
+public void setLoggedInUserId(int userId) {
+    this.loggedInUserId = userId;
+}
+
+public int getLoggedInUserId() {
+    return loggedInUserId;
+}
+
+public int validateUser(String username, String password) {
+    String sql = "SELECT UserId FROM users WHERE Username = ? AND Password = ?";
+    try {
+        PreparedStatement stmt = connection.prepareStatement(sql);
+        stmt.setString(1, username);
+        stmt.setString(2, password);
+        ResultSet rs = stmt.executeQuery();
+        
+        if (rs.next()) {
+            return rs.getInt("UserId"); // Return the user ID if login is successful
+        }
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+    return -1; // Return -1 if login fails
+}
 
 }
