@@ -17,6 +17,16 @@
             "args": "",
             "envFile": "${workspaceFolder}/.env",
             "vmArgs": " -Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.port=52071 -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false -Dspring.jmx.enabled=true -Djava.rmi.server.hostname=localhost -Dspring.application.admin.enabled=true -Dspring.boot.project.name=ymca"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-YmcaApplication<ymca>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.ymca.YmcaApplication",
+            "projectName": "ymca",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
         }
     ]
 }

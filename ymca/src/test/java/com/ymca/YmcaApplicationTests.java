@@ -1,4 +1,4 @@
-package com.ymca.ymca;
+package com.ymca;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
