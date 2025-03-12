@@ -1,0 +1,46 @@
+package com.ymca.models;
+
+import java.time.LocalDate;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.Setter;
+
+@Entity
+@Getter
+@Setter
+@Table(name = "user") // Maps to 'user' table in MySQL
+public class User {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY) // Auto-incrementing primary key
+    @Column(name = "UserId")
+    private int userId;
+
+    @Column(name = "Username", nullable = false, unique = true)
+    private String username;
+
+    @Column(name = "UserEmail", nullable = false, unique = true)
+    private String email;
+
+    @Column(name = "Password", nullable = false)
+    private String password;
+
+    @Column(name = "FirstName", nullable = false)
+    private String firstName;
+
+    @Column(name = "LastName", nullable = false)
+    private String lastName;
+
+    @Column(name = "Membership", nullable = false)
+    private boolean isMember;
+
+    @Column(name = "BirthDate")
+    private LocalDate birthdate;
+
+}
