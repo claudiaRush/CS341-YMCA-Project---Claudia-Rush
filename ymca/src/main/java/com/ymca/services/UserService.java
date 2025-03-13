@@ -1,10 +1,12 @@
 package com.ymca.services;
 
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.ymca.models.Program;
@@ -16,9 +18,11 @@ import com.ymca.repositories.UserRepository;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final BCryptPasswordEncoder passwordEncoder;
 
     public UserService(UserRepository userRepository) {
         this.userRepository = userRepository;
+        this.passwordEncoder = new BCryptPasswordEncoder();
     }
 
     public Optional<User> findByUsername(String username) {
@@ -30,10 +34,15 @@ public class UserService {
                 .filter(user -> user.getPassword().equals(password));
     }
 
-    public User registerUser(User user) {
-        if (userRepository.existsByUsername(user.getUsername())) {
-            throw new IllegalStateException("Username already exists");
-        }
+    public User registerUser(String username, String password, String email, String firstName, String lastName, LocalDate birthdate) {
+        User user = new User();
+        user.setUsername(username);
+        user.setPassword(passwordEncoder.encode(password)); // Hash password
+        user.setEmail(email);
+        user.setFirstName(firstName);
+        user.setLastName(lastName);
+        user.setBirthdate(birthdate);
+        
         return userRepository.save(user);
     }
 

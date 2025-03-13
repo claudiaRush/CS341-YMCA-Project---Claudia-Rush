@@ -1,5 +1,6 @@
 package com.ymca.controllers;
 
+import java.time.LocalDate;
 import java.util.Map;
 import java.util.Optional;
 
@@ -35,13 +36,12 @@ public class UserController {
 
     // Register endpoint
     @PostMapping("/register")
-    public String register(@RequestBody User user) {
-        try {
-            userService.registerUser(user);
-            return "Registration successful!";
-        } catch (IllegalStateException e) {
-            return "Error: " + e.getMessage();
-        }
+    public String register(@RequestParam String username, @RequestParam String email, @RequestParam String password,
+        @RequestParam String firstName, @RequestParam String lastName, @RequestParam LocalDate birthdate) {
+        // Save user to database
+        userService.registerUser(username, password, email, firstName, lastName, birthdate);
+
+        return "redirect:/home";  // Redirect to home/login page after successful registration
     }
 
     // Get user by ID endpoint

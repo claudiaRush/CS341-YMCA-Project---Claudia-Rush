@@ -43,4 +43,16 @@ public class Staff {
     @Column(name = "BirthDate")
     private LocalDate birthdate;
 
+    public boolean isAdmin() {
+        return "Admin".equalsIgnoreCase(role);
+    }
+
+    public boolean isInstructor() {
+        return "Instructor".equalsIgnoreCase(role);
+    }
+
+    public boolean isFrontDesk() {
+        return "Desk".equalsIgnoreCase(role);
+    }
+
 }
