@@ -26,6 +26,9 @@ public class Program {
     @Column(name = "class_name")
     private String className;
 
+    @Column(name = "class_category")
+    private String classCategory;
+
     @Column(name = "class_date")
     private LocalDate classDate;
 

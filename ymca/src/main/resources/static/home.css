@@ -1,0 +1,34 @@
+header{
+    background-color: #006b6b;
+    width: 100%;
+    padding: 1em;
+}
+
+header a{
+    color: white;
+    text-decoration-line: none;
+}
+
+body{
+    font-family: Verdana, sans-serif;
+}
+
+ul {
+    list-style-type: none;
+}
+
+li{
+    display: inline;
+    padding: 1em;
+}
+
+h1{
+    background-color: #01a490;;
+    color: white;
+    padding: 1em;
+}
+
+form{
+    background-color: #20bdbe;
+    padding: 1em;
+}

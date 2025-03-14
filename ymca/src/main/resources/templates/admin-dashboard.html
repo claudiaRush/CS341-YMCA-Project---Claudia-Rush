@@ -1,51 +1,72 @@
 <!DOCTYPE html>
     <html>
         <head>
+            <link rel="stylesheet" href="../static/home.css">
             <title>Admin Dashboard</title>
         </head>
     <body>
         <header>
             <a href="#"><div class="ymca"></div></a>
             <a href="#">YMCA</a>
-        <nav>
-            <ul>
-                <li><a href="#">Add a Program</a></li>
-                <li><a href="#">Manage Staff</a></li>
-            </ul>
-        </nav>
+            <nav>
+                <ul>
+                    <li><a href="#">Add a Program</a></li>
+                    <li><a href="#">Manage Staff</a></li>
+                </ul>
+            </nav>
+        </header>
 
         <section>
             <h1>Add a New Program</h1>
             <form>
                 <label for="name">Class Name:</label>
-                <input type="text" id="name">
+                <input type="text" id="name" required>
+
+                <label for="category">Category:</label>
+                <select name="categories" id="category" required>
+                    <option value="aquatics">Aquatics</option>
+                    <option value="cardio">Cardio</option>
+                    <option value="cycle">Cycle</option>
+                    <option value="pilates">Pilates</option>
+                    <option value="yoga">Yoga</option>
+                    <option value="zumba">Zumba</option>
+                    <!-- add more later -->
+                </select>
+
                 <label for="date">Dates:</label>
-                <input type="date" id="date">
+                <input type="date" id="date" required>
+
                 <label for="time">Time:</label>
-                <input type="time" id="time">
+                <input type="time" id="time" required>
+
                 <label for="location">Location:</label>
-                <select name="locations" id="cars">
+                <select name="locations" id="location" required>
                     <option value="Pool">Pool</option>
                     <option value="arobics">Arobics Room</option>
                     <!-- add more later -->
                 </select>
+
                 <label for="member">Member Fee $:</label>
-                <input type="number" id="member">
+                <input type="number" id="member" required>
+
                 <label for="nonmember">Non-Member Fee $:</label>
-                <input type="number" id="nonmember">
-                <label for="prerequesites">Prerequesites:</label>
-                <select data-placeholder="Select 1 or more classes" multiple name="prerequesites" id="prerequesites">
+                <input type="number" id="nonmember" required>
+
+                <label for="prerequisites">Prerequisites:</label>
+                <select data-placeholder="Select 1 or more classes" multiple name="prerequisites" id="prerequisites">
                     <option value=""></option>
                     <option value="Pike">Pike</option>
                     <!-- add more later -->
                 </select>
+
                 <label for="description">Class Description:</label>
-                <input type="text" id="description">
+                <input type="text" id="description" required>
+
                 <label for="maxcapacity">Max Capacity:</label>
-                <input type="number" id="maxcapacity">
+                <input type="number" id="maxcapacity" required>
+
                 <button type="submit">Add Program</button>
             </form>
         </section>
-        </header>
     </body>
 </html>
