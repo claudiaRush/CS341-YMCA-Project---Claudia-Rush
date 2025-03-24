@@ -15,18 +15,16 @@ import src.models.*;
 public class Database {
     // TODO: add database connection data
     private static Database instance;
-    private String url = "jdbc:mysql://127.0.0.1:3306/new_schema";
-    private String user = "root";
-    private String password = "hoyT256045!";
+    private String url = "jdbc:sqlite:C:\\Users\\rayan\\Documents\\GitHub\\CS341\\src\\db.db";  
     private Connection connection;
     private int loggedInUserId; // Store the logged-in user's ID
 
     public Database() {
-        try{ // Load the MySQL JDBC driver
-            connection = DriverManager.getConnection(url, user, password);
+        try{ 
+            connection = DriverManager.getConnection(url);
             System.out.println("Successfully Connected");
         } catch (Exception e) {
-            System.out.println("MySQL JDBC Driver not found.");
+            System.out.println("SQLite JDBC Driver not found.");
             e.printStackTrace();
          } //catch (SQLException e) {
     //         System.out.println("Cannot connect.");
