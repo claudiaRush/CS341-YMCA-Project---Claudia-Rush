@@ -17,7 +17,7 @@ import com.ymca.models.User;
 import com.ymca.services.UserService;
 
 @RestController
-@RequestMapping("/api/users")
+@RequestMapping("/api/users/update")
 //handle login and registration requests
 public class UserController {
 

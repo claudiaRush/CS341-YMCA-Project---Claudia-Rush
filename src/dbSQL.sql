@@ -3,6 +3,7 @@ CREATE TABLE class (
     ClassId INTEGER PRIMARY KEY AUTOINCREMENT,
     ClassName TEXT NOT NULL,
     ClassDescription TEXT,
+    Category TEXT,
     Time TEXT NOT NULL,
     Date TEXT NOT NULL, -- Stored as 'YYYY-MM-DD'
     Location TEXT NOT NULL,

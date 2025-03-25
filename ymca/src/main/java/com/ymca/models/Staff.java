@@ -20,15 +20,15 @@ public class Staff {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY) // Auto-incrementing primary key
     @Column(name = "StaffId")
-    private int userId;
-
-    @Column(name = "StaffUsername", nullable = false, unique = true)
-    private String staffUsername;
+    private int staffId;
 
     @Column(name = "StaffEmail", nullable = false, unique = true)
     private String staffEmail;
+    
+    @Column(name = "StaffUsername", nullable = false, unique = true)
+    private String staffUsername;
 
-    @Column(name = "Password", nullable = false)
+    @Column(name = "StaffPassword", nullable = false)
     private String password;
 
     @Column(name = "FirstName", nullable = false)

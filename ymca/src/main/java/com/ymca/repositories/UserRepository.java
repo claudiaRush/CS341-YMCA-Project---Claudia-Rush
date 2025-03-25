@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import com.ymca.models.Program;
@@ -23,11 +24,11 @@ public interface UserRepository extends JpaRepository<User, Integer> {
     Optional<User> findByUserId(int userId);
 
     //get the schedule by user id
-    @Query("SELECT c " +
-                     "FROM class c " +
-                     "JOIN enrollment e ON c.ClassId = e.ClassId " +
-                     "WHERE e.UserId = ?")
-    List<Program> getUserSchedule(int userId);
+    @Query(value = "SELECT p.* FROM class p " +
+                   "JOIN enrollment e ON p.ClassId = e.ClassId " +
+                   "WHERE e.UserId = :userId", 
+           nativeQuery = true)
+    List<Program> getUserSchedule(@Param("userId") int userId);
 
     
 }

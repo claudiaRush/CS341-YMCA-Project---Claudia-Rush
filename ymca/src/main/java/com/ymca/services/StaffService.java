@@ -18,16 +18,16 @@ public class StaffService {
     }
 
     public Optional<Staff> findByUsername(String username) {
-        return staffRepository.findByUsername(username);
+        return staffRepository.findByStaffUsername(username);
     }
 
     public Optional<Staff> validateStaff(String username, String password) {
-        return staffRepository.findByUsername(username)
+        return staffRepository.findByStaffUsername(username)
                 .filter(staff -> staff.getPassword().equals(password));
     }
 
     public Staff registerStaff(Staff staff) {
-        if (staffRepository.existsByUsername(staff.getStaffUsername())) {
+        if (staffRepository.existsByStaffUsername(staff.getStaffUsername())) {
             throw new IllegalStateException("Username already exists");
         }
         return staffRepository.save(staff);
@@ -35,7 +35,7 @@ public class StaffService {
 
     // Get staff by ID
     public Optional<Staff> getStaffById(int staffId) {
-        return staffRepository.findById(staffId);
+        return staffRepository.findByStaffId(staffId);
     }
 
     public void updateStaff(Staff staff) {

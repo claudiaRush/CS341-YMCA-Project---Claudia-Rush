@@ -15,13 +15,13 @@ import com.ymca.models.Staff;
 public interface StaffRepository extends JpaRepository<Staff, Integer> {
 
     //user may or may not exist
-    Optional<Staff> findByUsername(String username);
+    Optional<Staff> findByStaffUsername(String StaffUsername);
 
-    boolean existsByUsername(String username);
+    boolean existsByStaffUsername(String StaffUsername);
 
-    Optional<Staff> findByStaffId(int staffId);
+    Optional<Staff> findByStaffId(int StaffId);
 
-    @Query("SELECT s FROM staff")
+    @Query("SELECT s FROM Staff s")
     List<Staff> findAllStaff();
 
 }

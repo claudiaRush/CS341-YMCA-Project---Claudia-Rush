@@ -15,41 +15,41 @@ import lombok.Setter;
 @Entity
 @Getter
 @Setter
-@Table(name = "class") // Maps to 'class' table in MySQL
+@Table(name = "class")
 public class Program {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY) // Auto-incrementing primary key
-    @Column(name = "class_id")  // Maps to 'ClassId' column
+    @Column(name = "ClassId")  // Maps to 'ClassId' column
     private int classId;
 
-    @Column(name = "class_name")
+    @Column(name = "ClassName")
     private String className;
 
-    @Column(name = "class_category")
-    private String classCategory;
-
-    @Column(name = "class_date")
-    private LocalDate classDate;
-
-    @Column(name = "location")
-    private String location;
-
-    @Column(name = "time")
-    private LocalTime time;
-
-    @Column(name = "member_fee")
-    private double memberFee;
-
-    @Column(name = "non_member_fee")
-    private double nonMemberFee;
-
-    @Column(name = "prerequisites")
-    private String prerequisites;
-
-    @Column(name = "description")
+    @Column(name = "ClassDescription")
     private String description;
 
-    @Column(name = "capacity")
+    @Column(name = "Category")
+    private String classCategory;
+
+    @Column(name = "Time")
+    private LocalTime time;
+
+    @Column(name = "Date")
+    private LocalDate classDate;
+
+    @Column(name = "Location")
+    private String location;
+
+    @Column(name = "MemberFee")
+    private double memberFee;
+
+    @Column(name = "NonMemberFee")
+    private double nonMemberFee;
+
+    @Column(name = "Prerequisite")
+    private String prerequisites;
+
+    @Column(name = "Capacity")
     private int capacity;
 }

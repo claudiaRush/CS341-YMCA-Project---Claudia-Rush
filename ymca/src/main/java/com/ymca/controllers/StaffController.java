@@ -16,7 +16,7 @@ import com.ymca.services.StaffService;
 
 
 @RestController
-@RequestMapping("/api/users")
+@RequestMapping("/api/staff/update")
 //handle login and registration requests
 public class StaffController {
 
