@@ -37,6 +37,26 @@ CREATE TABLE user (
     UserEmail TEXT NOT NULL UNIQUE
 );
 
+-- dependents --
+CREATE TABLE dependent (
+    UserId INTEGER NOT NULL,
+    DependentId INTEGER PRIMARY KEY AUTOINCREMENT,
+    FirstName TEXT NOT NULL,
+    LastName TEXT NOT NULL,
+    Birthdate TEXT NOT NULL, -- Stored as 'YYYY-MM-DD'
+    FOREIGN KEY (DependentId) REFERENCES user(UserId) ON DELETE CASCADE
+);
+
+-- dependents max 10 check --
+CREATE TRIGGER enforce_dependent_limit
+BEFORE INSERT ON dependent
+FOR EACH ROW
+WHEN (SELECT COUNT(*) FROM dependent WHERE DependentId = NEW.DependentId) >= 10
+BEGIN
+    SELECT RAISE(ABORT, 'User cannot have more than 10 children');
+END;
+
+
 -- enrollment --
 PRAGMA foreign_keys = ON;
 CREATE TABLE enrollment (
@@ -46,5 +66,7 @@ CREATE TABLE enrollment (
     FOREIGN KEY (ClassId) REFERENCES class(ClassId) ON DELETE CASCADE,
     FOREIGN KEY (UserId) REFERENCES user(UserId) ON DELETE CASCADE
 );
+
+
 
 
