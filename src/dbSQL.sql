@@ -68,17 +68,18 @@ CREATE TABLE enrollment (
 );
 
 -- TEST DATA --
+-- all password are "password"
 INSERT INTO user (UserId, Username, Password, Birthdate, Membership, FirstName,
                   LastName, UserEmail)
-VALUES (0, 'jdoe', 'password', '1970-03-05', 1, 'Jane', 'Doe', 'jdoe@yahoo.com');
+VALUES (0, 'jdoe', '$2a$10$QdzjV79SZTgiR1iurHLgvOy5749qH.1pzvlkjCq/KKmVjey.QF3tu', 1, 'Jane', 'Doe', 'jdoe@yahoo.com');
 
 INSERT INTO user (Username, Password, Birthdate, Membership, FirstName,
                   LastName, UserEmail)
-VALUES ('luke', 'password', '1999-12-03', 0, 'Luke', 'Anderson', 'bigbossluke@gmail.com');
+VALUES ('luke', '$2a$10$QdzjV79SZTgiR1iurHLgvOy5749qH.1pzvlkjCq/KKmVjey.QF3tu', 0, 'Luke', 'Anderson', 'bigbossluke@gmail.com');
 
 INSERT INTO staff (StaffId, StaffEmail, StaffUsername, StaffPassword, FirstName, 
                    LastName, Role, Birthdate)
-VALUES (0, 'admin01@ymca.org', 'admin01', 'password', 'Cindy', 'Smith', 'Admin', '1914-04-12');
+VALUES (0, 'admin01@ymca.org', 'admin01', '$2a$10$QdzjV79SZTgiR1iurHLgvOy5749qH.1pzvlkjCq/KKmVjey.QF3tu', 'Cindy', 'Smith', 'Admin', '1914-04-12');
 
 -- CHECKING QUERIES --
 SELECT * FROM class;

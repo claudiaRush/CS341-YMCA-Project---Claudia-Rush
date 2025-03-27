@@ -2,8 +2,6 @@ package com.ymca.controllers;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,7 +9,6 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import com.ymca.dto.LoginRequest;
-import com.ymca.dto.LoginResponse;
 import com.ymca.models.Staff;
 import com.ymca.models.User;
 import com.ymca.services.StaffService;
@@ -32,10 +29,11 @@ public class HomeController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<?> handleLogin(@ModelAttribute LoginRequest loginRequest) {
+    public String handleLogin(@ModelAttribute LoginRequest loginRequest, Model model) {
+        System.out.println("🔍 Inside handleLogin method!");
         Optional<User> user = userService.validateUser(loginRequest.getUsername(), loginRequest.getPassword());
         if (user.isPresent()) {
-            return ResponseEntity.ok("User logged in successfully");
+            return "redirect:/user-dashboard";
         }
 
         // Try logging in as Staff
@@ -44,10 +42,26 @@ public class HomeController {
             String role = staff.get().isAdmin() ? "ADMIN" :
                       staff.get().isInstructor() ? "INSTRUCTOR" :
                       staff.get().isFrontDesk() ? "FRONT_DESK" : "UNKNOWN";
-            return ResponseEntity.ok(new LoginResponse(staff.get().getStaffUsername(), role));
+            model.addAttribute("staffUsername", staff.get().getStaffUsername());
+            model.addAttribute("role", role);
+            
+            switch (role) {
+                case "ADMIN" -> {
+                    return "redirect:/admin-dashboard";  // Redirect to admin dashboard
+                }
+                case "INSTRUCTOR" -> {
+                    return "redirect:/instructor-dashboard";  // Redirect to instructor dashboard
+                }
+                case "FRONT_DESK" -> {
+                    return "redirect:/front-desk-dashboard";  // Redirect to front desk dashboard
+                }
+                default -> {
+                }
+            }
         }
 
         // If no match, return unauthorized
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials");
+        //model.addAttribute("error", "Invalid credentials");
+        return "redirect:/login?error";
     }
 }

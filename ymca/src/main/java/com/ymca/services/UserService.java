@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.Optional;
 
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.ymca.models.Program;
@@ -18,9 +19,9 @@ import com.ymca.repositories.UserRepository;
 public class UserService {
 
     private final UserRepository userRepository;
-    private final BCryptPasswordEncoder passwordEncoder;
+    private final PasswordEncoder passwordEncoder;
 
-    public UserService(UserRepository userRepository) {
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.passwordEncoder = new BCryptPasswordEncoder();
     }
@@ -31,8 +32,14 @@ public class UserService {
 
     public Optional<User> validateUser(String username, String password) {
         return userRepository.findByUsername(username)
-                .filter(user -> user.getPassword().equals(password));
-    }
+            .map(user -> {
+                System.out.println("🔍 Stored Hash: " + user.getPassword());
+                System.out.println("🔍 Entered Password: " + password);
+                boolean matches = passwordEncoder.matches(password, user.getPassword());
+                System.out.println("✅ Password Match? " + matches);
+                return matches ? user : null;
+            });
+        }
 
     public User registerUser(String username, String password, String email, String firstName, String lastName, LocalDate birthdate) {
         User user = new User();

@@ -2,6 +2,20 @@
     "configurations": [
         {
             "type": "java",
+            "name": "PasswordChecker",
+            "request": "launch",
+            "mainClass": "com.ymca.controllers.PasswordChecker",
+            "projectName": "ymca"
+        },
+        {
+            "type": "java",
+            "name": "PasswordHasher",
+            "request": "launch",
+            "mainClass": "com.ymca.controllers.PasswordHasher",
+            "projectName": "ymca"
+        },
+        {
+            "type": "java",
             "name": "YMCA",
             "request": "launch",
             "mainClass": "src.YMCA",
@@ -26,7 +40,8 @@
             "mainClass": "com.ymca.YmcaApplication",
             "projectName": "ymca",
             "args": "",
-            "envFile": "${workspaceFolder}/.env"
+            "envFile": "${workspaceFolder}/.env",
+            "vmArgs": " -Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.port=64226 -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false -Dspring.jmx.enabled=true -Djava.rmi.server.hostname=localhost -Dspring.application.admin.enabled=true -Dspring.boot.project.name=ymca"
         }
     ]
 }

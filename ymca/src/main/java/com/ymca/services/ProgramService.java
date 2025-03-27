@@ -24,5 +24,8 @@ public class ProgramService {
         return programRepository.findAll();
     }
 
-    // add more methods for custom queries
+    //need to check some more logic here later
+    public void createProgram(Program program) {
+        programRepository.save(program);
+    }
 }
