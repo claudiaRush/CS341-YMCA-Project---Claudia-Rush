@@ -179,6 +179,15 @@ public class Database {
             e.printStackTrace();
         }
     }
+
+    // method to delete a class: update name and description to let users know
+    public void deleteClass(Program program) {
+        String sql = "UPDATE class SET ClassName = 'CANCELLED: ' || ClassName, " +
+                     "Description = 'Apologies, this class has been cancelled. Check the calendar to register for another time/date!' " +
+                     "WHERE ClassId = ?";
+
+        
+    }
     
     public Map<String, String[]> getClassDetailsForMonth(YearMonth month) {
     Map<String, String[]> classData = new HashMap<>();

@@ -67,7 +67,23 @@ CREATE TABLE enrollment (
     FOREIGN KEY (UserId) REFERENCES user(UserId) ON DELETE CASCADE
 );
 
--- CHECK --
-SELECT * From class;
+-- TEST DATA --
+INSERT INTO user (UserId, Username, Password, Birthdate, Membership, FirstName,
+                  LastName, UserEmail)
+VALUES (0, 'jdoe', 'password', '1970-03-05', 1, 'Jane', 'Doe', 'jdoe@yahoo.com');
+
+INSERT INTO user (Username, Password, Birthdate, Membership, FirstName,
+                  LastName, UserEmail)
+VALUES ('luke', 'password', '1999-12-03', 0, 'Luke', 'Anderson', 'bigbossluke@gmail.com');
+
+INSERT INTO staff (StaffId, StaffEmail, StaffUsername, StaffPassword, FirstName, 
+                   LastName, Role, Birthdate)
+VALUES (0, 'admin01@ymca.org', 'admin01', 'password', 'Cindy', 'Smith', 'Admin', '1914-04-12');
+
+-- CHECKING QUERIES --
+SELECT * FROM class;
+SELECT * FROM user;
+SELECT * FROM staff;
+
 
 
