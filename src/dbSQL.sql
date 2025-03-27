@@ -67,6 +67,7 @@ CREATE TABLE enrollment (
     FOREIGN KEY (UserId) REFERENCES user(UserId) ON DELETE CASCADE
 );
 
-
+-- CHECK --
+SELECT * From class;
 
 

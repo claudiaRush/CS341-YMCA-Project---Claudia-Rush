@@ -210,16 +210,22 @@ public class Database {
 }
 
 
-public boolean registerUserForClass(int userId, String date, String className) {
-    String sql = "INSERT INTO enrollment (UserId, ClassId, RegistrationDate) " +
-                 "SELECT ?, c.ClassId, ? FROM class c WHERE c.ClassName = ?";
+public boolean registerUserForClass(int userId, String date, String time, String className) {
+    String sql = "INSERT INTO enrollment (UserId, ClassId, RegistrationDate, RegistrationTime) " +
+                 "SELECT ?, c.ClassId, ? FROM class c WHERE c.ClassName = ?" +
+                 "AND NOT EXISTS (SELECT 1 FROM enrollment e " + // check for time conflicts
+                 "WHERE e.UserId = ? AND e.RegistrationDate = ? AND e.RegistrationTime";
 
     try {
         PreparedStatement stmt = connection.prepareStatement(sql);
         stmt.setInt(1, userId);  // Use the passed userId
         stmt.setString(2, date);
-        stmt.setString(3, className);
-        
+        stmt.setString(3, time); 
+        stmt.setString(4, className);
+        stmt.setInt(5, userId);
+        stmt.setString(6, date);
+        stmt.setString(7, time); 
+
         int rowsAffected = stmt.executeUpdate();
         return rowsAffected > 0;
     } catch (SQLException e) {
