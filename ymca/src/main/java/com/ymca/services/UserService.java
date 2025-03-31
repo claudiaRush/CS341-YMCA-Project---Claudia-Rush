@@ -33,10 +33,7 @@ public class UserService {
     public Optional<User> validateUser(String username, String password) {
         return userRepository.findByUsername(username)
             .map(user -> {
-                System.out.println("🔍 Stored Hash: " + user.getPassword());
-                System.out.println("🔍 Entered Password: " + password);
                 boolean matches = passwordEncoder.matches(password, user.getPassword());
-                System.out.println("✅ Password Match? " + matches);
                 return matches ? user : null;
             });
         }

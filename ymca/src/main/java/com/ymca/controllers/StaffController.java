@@ -2,6 +2,8 @@ package com.ymca.controllers;
 
 import java.util.Optional;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -28,19 +30,26 @@ public class StaffController {
 
     // Login endpoint
     @PostMapping("/login")
-    public String login(@RequestParam String username, @RequestParam String password) {
+    public ResponseEntity<String> login(@RequestParam String username, @RequestParam String password) {
         Optional<Staff> staff = staffService.validateStaff(username, password);
-        return staff.map(u -> "Login successful!").orElse("Invalid username or password");
+        if (staff.isPresent()) {
+            return ResponseEntity.ok("Login successful!");
+        } else {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid username or password");
+        }
     }
 
     // Get staff by ID endpoint
     @GetMapping("/{id}")
-    public Optional<Staff> getStaffById(@PathVariable int id) {
-        return staffService.getStaffById(id);
+    public ResponseEntity<Staff> getStaffById(@PathVariable int id) {
+        Optional<Staff> staffOptional = staffService.getStaffById(id);
+        return staffOptional.map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND).build());
     }
 
     @PutMapping("/update")
-    public void updateStaff(@RequestBody Staff staff) {
+    public ResponseEntity<String> updateStaff(@RequestBody Staff staff) {
         staffService.updateStaff(staff);
+        return ResponseEntity.ok("Staff updated successfully");
     }
 }

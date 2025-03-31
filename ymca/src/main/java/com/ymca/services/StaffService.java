@@ -2,6 +2,7 @@ package com.ymca.services;
 
 import java.util.Optional;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.ymca.models.Staff;
@@ -12,9 +13,11 @@ import com.ymca.repositories.StaffRepository;
 public class StaffService {
 
     private final StaffRepository staffRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public StaffService(StaffRepository staffRepository) {
+    public StaffService(StaffRepository staffRepository, PasswordEncoder passwordEncoder) {
         this.staffRepository = staffRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     public Optional<Staff> findByUsername(String username) {
@@ -22,14 +25,23 @@ public class StaffService {
     }
 
     public Optional<Staff> validateStaff(String username, String password) {
-        return staffRepository.findByStaffUsername(username)
-                .filter(staff -> staff.getPassword().equals(password));
+        Optional<Staff> staff = staffRepository.findByStaffUsername(username);
+
+        if (staff.isPresent()) {
+            // Compare hashed password
+            if (passwordEncoder.matches(password, staff.get().getPassword())) {
+                return staff;
+            }
+        }
+        return Optional.empty();
     }
 
     public Staff registerStaff(Staff staff) {
         if (staffRepository.existsByStaffUsername(staff.getStaffUsername())) {
             throw new IllegalStateException("Username already exists");
         }
+        String hashedPassword = passwordEncoder.encode(staff.getPassword());
+        staff.setPassword(hashedPassword);
         return staffRepository.save(staff);
     }
 

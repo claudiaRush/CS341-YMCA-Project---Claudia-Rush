@@ -40,7 +40,7 @@ public class Staff {
     @Column(name = "Role", nullable = false)
     private String role;
 
-    @Column(name = "BirthDate")
+    @Column(name = "Birthdate")
     private LocalDate birthdate;
 
     public boolean isAdmin() {
