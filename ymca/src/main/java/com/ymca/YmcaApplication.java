@@ -11,6 +11,7 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 @SpringBootApplication(scanBasePackages = "com.ymca")
 public class YmcaApplication {
 
+// Test
 	public static void main(String[] args) {
 		SpringApplication.run(YmcaApplication.class, args);
 	}
