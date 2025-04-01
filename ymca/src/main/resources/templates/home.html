@@ -10,6 +10,9 @@
             <a href="#">YMCA</a>
         </header>
         <h1>Welcome!</h1>
+        <div th:if="${param.error}">
+            Invalid username and password.
+        </div>
         <form th:action="@{/login}" method="post" id="loginForm">
             <div class="container">
                 <div>

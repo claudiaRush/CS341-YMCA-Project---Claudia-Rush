@@ -1,0 +1,1 @@
+Repositories simplify the database interactions, providing basic queries as well as custom queries.
