@@ -2,6 +2,7 @@ package com.ymca.services;
 
 import java.util.Optional;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -12,12 +13,17 @@ import com.ymca.repositories.StaffRepository;
 @Service
 public class StaffService {
 
-    private final StaffRepository staffRepository;
-    private final PasswordEncoder passwordEncoder;
+    @Autowired
+    private StaffRepository staffRepository;
 
-    public StaffService(StaffRepository staffRepository, PasswordEncoder passwordEncoder) {
-        this.staffRepository = staffRepository;
+    private final PasswordEncoder passwordEncoder;
+    
+    public StaffService(PasswordEncoder passwordEncoder) {
         this.passwordEncoder = passwordEncoder;
+    }
+
+    public String encodePassword(String password) {
+        return passwordEncoder.encode(password);
     }
 
     public Optional<Staff> findByUsername(String username) {

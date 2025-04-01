@@ -20,13 +20,13 @@ import lombok.Setter;
 @Entity
 @Getter
 @Setter
-@Table(name = "staff") // Maps to 'staff' table in MySQL
+@Table(name = "staff") // Maps to 'staff' table in SQLite
 public class Staff implements UserDetails{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY) // Auto-incrementing primary key
-    @Column(name = "StaffId")
-    private int staffId;
+    @Column(name = "StaffId", updatable = false, nullable = false)
+    private Integer staffId;
 
     @Column(name = "StaffEmail", nullable = false, unique = true)
     private String staffEmail;
@@ -34,7 +34,7 @@ public class Staff implements UserDetails{
     @Column(name = "StaffUsername", nullable = false, unique = true)
     private String staffUsername;
 
-    @Column(name = "StaffPassword", nullable = false)
+    @Column(name = "StaffPassword", nullable = false, length = 100)
     private String password;
 
     @Column(name = "FirstName", nullable = false)
@@ -47,8 +47,8 @@ public class Staff implements UserDetails{
     @Column(name = "Role", nullable = false)
     private String role;
 
-    @Column(name = "Birthdate")
-    private LocalDate birthdate;
+    @Column(name = "Birthdate", nullable = false) //store as yyyy-mm-dd
+    private String birthdate;
 
     public boolean isAdmin() {
         return "Admin".equalsIgnoreCase(role);
@@ -60,6 +60,14 @@ public class Staff implements UserDetails{
 
     public boolean isFrontDesk() {
         return "Desk".equalsIgnoreCase(role);
+    }
+
+    public LocalDate getBirthdate() {
+        return LocalDate.parse(this.birthdate);
+    }
+
+    public void setBirthdate(LocalDate birthdate) {
+        this.birthdate = birthdate.toString();
     }
 
     @Override

@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import com.ymca.models.Staff;
@@ -15,7 +16,7 @@ import com.ymca.models.Staff;
 public interface StaffRepository extends JpaRepository<Staff, Integer> {
 
     //user may or may not exist
-    Optional<Staff> findByStaffUsername(String StaffUsername);
+    Optional<Staff> findByStaffUsername(@Param("username") String username);
 
     boolean existsByStaffUsername(String StaffUsername);
 
