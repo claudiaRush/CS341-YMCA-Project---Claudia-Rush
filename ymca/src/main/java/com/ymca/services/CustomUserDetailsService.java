@@ -1,10 +1,7 @@
 package com.ymca.services;
 
-import java.util.Collections;
 import java.util.Optional;
 
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -28,14 +25,9 @@ public class CustomUserDetailsService implements UserDetailsService {
         Optional<Staff> staff = staffRepository.findByStaffUsername(username);
         System.out.println("User found: " + staff.isPresent());
 
-       Staff foundStaff = staff.orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
-
-        // Create UserDetails object from Staff (this automatically uses the BCrypt encoded password)
-        return new User(
-                foundStaff.getStaffUsername(),
-                foundStaff.getPassword(),  // BCrypt will be used to compare the passwords
-                Collections.singletonList(new SimpleGrantedAuthority("ROLE_" + foundStaff.getRole().toUpperCase()))
-        );
+        return staff.orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
         
     }
+
+    
 }

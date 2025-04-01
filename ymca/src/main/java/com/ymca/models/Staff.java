@@ -66,10 +66,6 @@ public class Staff implements UserDetails{
         return LocalDate.parse(this.birthdate);
     }
 
-    public void setBirthdate(LocalDate birthdate) {
-        this.birthdate = birthdate.toString();
-    }
-
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return Collections.singletonList(new SimpleGrantedAuthority("ROLE_" + role.toUpperCase()));
@@ -79,10 +75,4 @@ public class Staff implements UserDetails{
     public String getUsername() {
         return staffUsername;
     }
-
-    @Override
-    public String getPassword() {
-        return password;
-    }
-
 }
