@@ -27,12 +27,30 @@ public class UserController {
         this.userService = userService;
     }
 
-    // Login endpoint
-    @PostMapping("/login")
-    public String login(@RequestParam String username, @RequestParam String password) {
-        Optional<User> user = userService.validateUser(username, password);
-        return user.map(u -> "Login successful!").orElse("Invalid username or password");
-    }
+// TODO: check username and password independently
+// Login endpoint
+// @PostMapping("/login")
+// public String login(@RequestParam String username, @RequestParam String password) {
+//     Optional<User> userOptional = userService.findByUsername(username);
+
+//     if (userOptional.isEmpty()) {
+//         return "Invalid username"; // First check: username does not exist
+//     }
+
+//     User user = userOptional.get();
+    
+//     if (!user.getPassword().equals(password)) {
+//         return "Invalid password"; // Second check: password is incorrect
+//     }
+
+//     return "Login successful!"; // If both checks pass, return success
+// }
+// old
+@PostMapping("/login")
+public String login(@RequestParam String username, @RequestParam String password) {
+    Optional<User> user = userService.validateUser(username, password);
+    return user.map(u -> "Login successful!").orElse("Invalid username or password");
+}
 
     // Register endpoint
     @PostMapping("/register")

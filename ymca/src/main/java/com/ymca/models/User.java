@@ -37,6 +37,7 @@ public class User {
     @Column(name = "LastName", nullable = false)
     private String lastName;
 
+    // TODO: fix for sqlite compatability
     @Column(name = "Membership", nullable = false)
     private boolean isMember;
 
