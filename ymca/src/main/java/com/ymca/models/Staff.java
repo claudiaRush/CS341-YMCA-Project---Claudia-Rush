@@ -1,6 +1,12 @@
 package com.ymca.models;
 
 import java.time.LocalDate;
+import java.util.Collection;
+import java.util.Collections;
+
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -15,7 +21,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @Table(name = "staff") // Maps to 'staff' table in MySQL
-public class Staff {
+public class Staff implements UserDetails{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY) // Auto-incrementing primary key
@@ -54,6 +60,21 @@ public class Staff {
 
     public boolean isFrontDesk() {
         return "Desk".equalsIgnoreCase(role);
+    }
+
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return Collections.singletonList(new SimpleGrantedAuthority("ROLE_" + role.toUpperCase()));
+    }
+
+    @Override
+    public String getUsername() {
+        return staffUsername;
+    }
+
+    @Override
+    public String getPassword() {
+        return password;
     }
 
 }
