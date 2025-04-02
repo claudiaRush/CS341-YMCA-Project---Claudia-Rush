@@ -36,6 +36,7 @@ public class SecurityConfig{
             .authorizeHttpRequests(authz -> authz
                 .requestMatchers("/home.css", "/home", "/", "/static/**", "/login").permitAll()  // Allow access to login and home pages
                 .requestMatchers("/admin-dashboard").hasRole("ADMIN")
+                .requestMatchers("/user-dashboard").hasRole("USER")
                 .anyRequest().authenticated()  // Require authentication for other pages
             )
             .formLogin(form -> form

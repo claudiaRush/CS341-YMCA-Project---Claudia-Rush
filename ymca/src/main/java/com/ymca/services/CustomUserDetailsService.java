@@ -8,24 +8,34 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import com.ymca.models.Staff;
+import com.ymca.models.User;
 import com.ymca.repositories.StaffRepository;
+import com.ymca.repositories.UserRepository;
 
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
 
     private final StaffRepository staffRepository;
+    private final UserRepository userRepository;
 
-    public CustomUserDetailsService(StaffRepository staffRepository) {
+    public CustomUserDetailsService(StaffRepository staffRepository, UserRepository userRepository) {
         this.staffRepository = staffRepository;
+        this.userRepository = userRepository;
     }
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        System.out.println("Attempting to load user: " + username);
         Optional<Staff> staff = staffRepository.findByStaffUsername(username);
-        System.out.println("User found: " + staff.isPresent());
+        if (staff.isPresent()) {
+            return staff.get();
+        }
 
-        return staff.orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
+        Optional<User> user = userRepository.findByUsername(username);
+        if (user.isPresent()) {
+            return user.get();
+        }
+
+        throw new UsernameNotFoundException("User not found: " + username);
         
     }
 

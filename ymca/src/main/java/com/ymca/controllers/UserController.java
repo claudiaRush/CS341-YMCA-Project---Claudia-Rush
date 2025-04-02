@@ -1,6 +1,5 @@
 package com.ymca.controllers;
 
-import java.time.LocalDate;
 import java.util.Map;
 import java.util.Optional;
 
@@ -53,14 +52,14 @@ public String login(@RequestParam String username, @RequestParam String password
 }
 
     // Register endpoint
-    @PostMapping("/register")
-    public String register(@RequestParam String username, @RequestParam String email, @RequestParam String password,
-        @RequestParam String firstName, @RequestParam String lastName, @RequestParam LocalDate birthdate) {
-        // Save user to database
-        userService.registerUser(username, password, email, firstName, lastName, birthdate);
+    // @PostMapping("/register")
+    // public String register(@RequestParam String username, @RequestParam String email, @RequestParam String password,
+    //     @RequestParam String firstName, @RequestParam String lastName, @RequestParam LocalDate birthdate) {
+    //     // Save user to database
+    //     userService.registerUser(username, password, email, firstName, lastName, birthdate);
 
-        return "redirect:/home";  // Redirect to home/login page after successful registration
-    }
+    //     return "redirect:/home";  // Redirect to home/login page after successful registration
+    // }
 
     // Get user by ID endpoint
     @GetMapping("/{id}")

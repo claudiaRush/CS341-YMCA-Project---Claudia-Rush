@@ -1,11 +1,11 @@
 package com.ymca.services;
 
-import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -18,11 +18,12 @@ import com.ymca.repositories.UserRepository;
 @Service
 public class UserService {
 
-    private final UserRepository userRepository;
+    @Autowired
+    private UserRepository userRepository;
+
     private final PasswordEncoder passwordEncoder;
 
-    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
-        this.userRepository = userRepository;
+    public UserService(PasswordEncoder passwordEncoder) {
         this.passwordEncoder = new BCryptPasswordEncoder();
     }
 
@@ -31,22 +32,23 @@ public class UserService {
     }
 
     public Optional<User> validateUser(String username, String password) {
-        return userRepository.findByUsername(username)
-            .map(user -> {
-                boolean matches = passwordEncoder.matches(password, user.getPassword());
-                return matches ? user : null;
-            });
-        }
+        Optional<User> user = userRepository.findByUsername(username);
 
-    public User registerUser(String username, String password, String email, String firstName, String lastName, LocalDate birthdate) {
-        User user = new User();
-        user.setUsername(username);
-        user.setPassword(passwordEncoder.encode(password)); // Hash password
-        user.setEmail(email);
-        user.setFirstName(firstName);
-        user.setLastName(lastName);
-        user.setBirthdate(birthdate);
-        
+        if (user.isPresent()) {
+            // Compare hashed password
+            if (passwordEncoder.matches(password, user.get().getPassword())) {
+                return user;
+            }
+        }
+        return Optional.empty();
+    }
+
+    public User registerUser(User user) {
+        if (userRepository.existsByUsername(user.getUsername())) {
+            throw new IllegalStateException("Username already exists");
+        }
+        String hashedPassword = passwordEncoder.encode(user.getPassword());
+        user.setPassword(hashedPassword);
         return userRepository.save(user);
     }
 

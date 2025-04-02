@@ -86,8 +86,6 @@ SELECT * FROM class;
 SELECT * FROM user;
 SELECT * FROM staff;
 
-SELECT * FROM staff WHERE StaffUsername = 'admin01';
-
 
 
 
