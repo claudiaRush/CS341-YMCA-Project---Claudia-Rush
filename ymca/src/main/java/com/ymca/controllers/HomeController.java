@@ -1,4 +1,5 @@
 package com.ymca.controllers;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 
@@ -16,8 +17,8 @@ public class HomeController {
     }
 
     @GetMapping("/admin-dashboard")
-    public String adminDashboard() {
-        return "admin-dashboard"; // Redirects to the admin dashboard template
+    public String adminDashboard(Authentication authentication) {
+       return "admin-dashboard";
     }
 
     @GetMapping("/instructor-dashboard")

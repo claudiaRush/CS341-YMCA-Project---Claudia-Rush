@@ -10,6 +10,7 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 
 import com.ymca.services.CustomUserDetailsService;
 
@@ -34,11 +35,13 @@ public class SecurityConfig{
         http
             .authorizeHttpRequests(authz -> authz
                 .requestMatchers("/home.css", "/home", "/", "/static/**", "/login").permitAll()  // Allow access to login and home pages
+                .requestMatchers("/admin-dashboard").hasRole("ADMIN")
                 .anyRequest().authenticated()  // Require authentication for other pages
             )
             .formLogin(form -> form
                 .loginPage("/home")  // use home page as login (for now at least)
                 .loginProcessingUrl("/login")
+                .successHandler(myAuthenticationSuccessHandler())
                 .permitAll()  // Allow everyone to access the login page
             )
             .logout(logout -> logout
@@ -55,5 +58,11 @@ public class SecurityConfig{
         authProvider.setPasswordEncoder(passwordEncoder());
         return new ProviderManager(authProvider);
     }
+
+    @Bean
+    public AuthenticationSuccessHandler myAuthenticationSuccessHandler(){
+        return new MySimpleUrlAuthenticationSuccessHandler();
+    }
+
 
 }
