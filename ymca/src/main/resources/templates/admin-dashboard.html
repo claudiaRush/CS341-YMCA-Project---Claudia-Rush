@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-    <html>
+    <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
         <head>
             <script src="/admin-dash.js"></script>
-            <link rel="stylesheet" href="/home.css">
+            <link rel="stylesheet" th:href="@{/home.css}">
             <title>Admin Dashboard</title>
         </head>
     <body>
@@ -14,7 +14,7 @@
                     <li><a href="#">Add a Program</a></li>
                     <li><a href="#">Manage Staff</a></li>
                 </ul>
-                <form th:action="@{/logout}" method="post"> 
+                <form th:action="@{/logout}" method="POST"> 
                     <input type="submit" value="Sign Out"/> 
                  </form>
             </nav>
@@ -22,12 +22,12 @@
 
         <section>
             <h1>Add a New Program</h1>
-            <form>
+            <form th:action="@{/addProgram}" method="POST" th:value="${_csrf.token}">
                 <label for="name">Class Name:</label>
-                <input type="text" id="name" required>
+                <input type="text" id="name" th:name="className" required>
 
                 <label for="category">Category:</label>
-                <select name="categories" id="category" required>
+                <select th:name="classCategory" id="category" required>
                     <option value="aquatics">Aquatics</option>
                     <option value="cardio">Cardio</option>
                     <option value="cycle">Cycle</option>
@@ -38,16 +38,15 @@
                 </select>
 
                 <label for="instructor">Instructor:</label>
-                <select name="instructors" id="instructor" required>
+                <select th:name="instructorId" id="instructor" required>
+                    <option>Instructor 1</option>
                 </select>
 
                 <label for="date">Dates:</label>
                 <div id="date-container">
-                    <input type="date" name="dates[]" class="date-picker" required>
+                    <input type="date" th:name="classDate" class="date-picker" required>
                 </div>
                 <button type="button" id="add-date">Add Another Date</button>
-
-
 
                 <script>
                     // Get tomorrow's date in YYYY-MM-DD format
@@ -69,7 +68,7 @@
                         const container = document.getElementById("date-container");
                         const newInput = document.createElement("input");
                         newInput.type = "date";
-                        newInput.name = "dates[]";
+                        newInput.name = "classDate";
                         newInput.classList.add("date-picker");
                         newInput.required = true;
 
@@ -82,33 +81,33 @@
                 </script>
 
                 <label for="startTime">Start Time:</label>
-                <input type="time" id="startTime" step="3600" required>
+                <input type="time" th:name="time" id="startTime" step="3600" required>
 
                 <label for="location">Location:</label>
-                <select name="locations" id="location" required>
+                <select th:name="location" id="location" required>
                     <option value="pool">Pool</option>
                     <option value="arobics">Arobics Room</option>
                     <!-- add more later -->
                 </select>
 
                 <label for="member">Member Fee $:</label>
-                <input type="number" id="member" required>
+                <input type="number" id="member" th:name="memberFee" required>
 
                 <label for="nonmember">Non-Member Fee $:</label>
-                <input type="number" id="nonmember" required>
+                <input type="number" id="nonmember" th:name="nonMemberFee" required>
 
                 <label for="prerequisites">Prerequisites:</label>
-                <select data-placeholder="Select 1 or more classes" multiple name="prerequisites" id="prerequisites">
+                <select data-placeholder="Select 1 or more classes" multiple th:name="prerequisites" id="prerequisites">
                     <option value=""></option>
                     <option value="Pike">Pike</option>
                     <!-- add more later -->
                 </select>
 
                 <label for="description">Class Description:</label>
-                <input type="text" id="description" required>
+                <input type="text" id="description" th:name="description">
 
                 <label for="maxcapacity">Max Capacity:</label>
-                <input type="number" id="maxcapacity" required>
+                <input type="number" id="maxcapacity" th:name="capacity" required>
 
                 <button type="submit">Add Program</button>
             </form>

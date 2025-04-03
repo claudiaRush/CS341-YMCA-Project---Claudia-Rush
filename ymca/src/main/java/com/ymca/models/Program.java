@@ -21,7 +21,7 @@ public class Program {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY) // Auto-incrementing primary key
     @Column(name = "ClassId")  // Maps to 'ClassId' column
-    private int classId;
+    private Integer classId;
 
     @Column(name = "ClassName")
     private String className;
