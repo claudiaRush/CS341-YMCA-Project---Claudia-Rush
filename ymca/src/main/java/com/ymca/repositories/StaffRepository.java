@@ -4,18 +4,20 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import com.ymca.models.Staff;
 
+import jakarta.transaction.Transactional;
 
 // Automatically handle basic queries
 @Repository
 public interface StaffRepository extends JpaRepository<Staff, Integer> {
 
-    //user may or may not exist
+    // user may or may not exist
     Optional<Staff> findByStaffUsername(@Param("username") String username);
 
     boolean existsByStaffUsername(String StaffUsername);
@@ -26,8 +28,12 @@ public interface StaffRepository extends JpaRepository<Staff, Integer> {
     List<Staff> findAllStaff();
 
     @Query("SELECT FirstName, LastName, StaffId FROM Staff WHERE Role = 'Instructor'")
-    List<Staff> findAllInstructors(); 
+    List<Staff> findAllInstructors();
 
-
+    // assign instructors to classes
+    @Modifying
+    @Transactional
+    @Query("INSERT INTO Teaches (class_id, instructor_id) VALUES (:classId, :instructorId)")
+    void assignInstructorToClass(@Param("classId") Integer classId, @Param("instructorId") Integer instructorId);
 
 }
