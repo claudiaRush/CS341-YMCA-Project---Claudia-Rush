@@ -42,23 +42,51 @@
                 </select>
 
                 <label for="date">Dates:</label>
-                <input type="date" id="date" required>
+                <div id="date-container">
+                    <input type="date" name="dates[]" class="date-picker" required>
+                </div>
+                <button type="button" id="add-date">Add Another Date</button>
+
+
+
                 <script>
                     // Get tomorrow's date in YYYY-MM-DD format
-                    const tomorrow = new Date();
-                    tomorrow.setDate(tomorrow.getDate() + 1);
-                    const minDate = tomorrow.toISOString().split("T")[0];
+                    function getTomorrow() {
+                        const tomorrow = new Date();
+                        tomorrow.setDate(tomorrow.getDate() + 1);
+                        return tomorrow.toISOString().split("T")[0];
+                    }
+
+                    // Function to set the minimum date for each date picker input
+                    function setMinDate(input) {
+                        input.setAttribute("min", getTomorrow());
+                    }
                 
-                    // Set the min attribute to tomorrow
-                    document.getElementById("date").setAttribute("min", minDate);
+                    document.querySelectorAll(".date-picker").forEach(setMinDate);
+
+                    // Add another date input field dynamically
+                    document.getElementById("add-date").addEventListener("click", function () {
+                        const container = document.getElementById("date-container");
+                        const newInput = document.createElement("input");
+                        newInput.type = "date";
+                        newInput.name = "dates[]";
+                        newInput.classList.add("date-picker");
+                        newInput.required = true;
+
+                        setMinDate(newInput);
+                        container.appendChild(newInput);
+
+                        // Update the selected dates display
+                        updateSelectedDates();
+                    });
                 </script>
 
                 <label for="startTime">Start Time:</label>
-                <input type="time" id="startTime" required>
+                <input type="time" id="startTime" step="360" required>
 
                 <label for="location">Location:</label>
                 <select name="locations" id="location" required>
-                    <option value="Pool">Pool</option>
+                    <option value="pool">Pool</option>
                     <option value="arobics">Arobics Room</option>
                     <!-- add more later -->
                 </select>
