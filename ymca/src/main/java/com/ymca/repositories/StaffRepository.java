@@ -27,13 +27,13 @@ public interface StaffRepository extends JpaRepository<Staff, Integer> {
     @Query("SELECT s FROM Staff s")
     List<Staff> findAllStaff();
 
-    @Query("SELECT s FROM Staff s WHERE s.Role = 'Instructor'")
+    @Query("SELECT s FROM Staff s WHERE s.role = 'Instructor'")
     List<Staff> findAllInstructors();
 
     // assign instructors to classes
     @Modifying
     @Transactional
-    @Query("INSERT INTO Teaches (class_id, instructor_id) VALUES (:classId, :instructorId)")
+    @Query(value = "INSERT INTO Teaches (class_id, instructor_id) VALUES (:classId, :instructorId)", nativeQuery = true)
     void assignInstructorToClass(@Param("classId") Integer classId, @Param("instructorId") Integer instructorId);
 
 }
