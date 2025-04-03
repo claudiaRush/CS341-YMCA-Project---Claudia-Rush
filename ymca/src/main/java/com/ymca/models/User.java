@@ -26,7 +26,7 @@ public class User implements UserDetails{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY) // Auto-incrementing primary key
     @Column(name = "UserId")
-    private int userId;
+    private Integer userId;
 
     @Column(name = "Username", nullable = false, unique = true)
     private String username;

@@ -1,6 +1,7 @@
 package com.ymca.repositories;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -30,12 +31,17 @@ public interface UserRepository extends JpaRepository<User, Integer> {
     List<Program> getUserSchedule(@Param("userId") int userId);
 
     // disallow class registrations with time conflicts
-    @Query("SELECT u FROM User u JOIN u.classes c WHERE u.id = :userId " +
-            "AND ((:startTime BETWEEN c.startTime AND c.endTime) OR " +
-            "(:endTime BETWEEN c.startTime AND c.endTime) OR " +
-            "(c.startTime BETWEEN :startTime AND :endTime))")
-    List<User> findConflictingClassesForUser(@Param("userId") Integer userId,
-            @Param("startTime") LocalDateTime startTime,
-            @Param("endTime") LocalDateTime endTime);
+        @Query(value = """
+        SELECT u.*
+        FROM user u
+        JOIN enrollment e ON u.UserId = e.UserId
+        JOIN class c ON e.ClassId = c.ClassId
+        WHERE u.UserId = :userId
+        AND c.Date = :classDate
+        AND c.Time = :startTime
+        """, nativeQuery = true)
+        List<User> findConflictingClassesForUser(@Param("userId") Integer userId,
+                                                @Param("classDate") LocalDate classDate,
+                                                @Param("startTime") LocalTime startTime);
 
 }

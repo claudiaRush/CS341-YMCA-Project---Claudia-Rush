@@ -4,8 +4,8 @@ CREATE TABLE class (
     ClassName TEXT NOT NULL,
     ClassDescription TEXT,
     Category TEXT,
-    Time TEXT NOT NULL,
-    Date TEXT NOT NULL, -- Stored as 'YYYY-MM-DD'
+    Time TIME NOT NULL,
+    Date DATE NOT NULL, -- Stored as 'YYYY-MM-DD'
     Location TEXT NOT NULL,
     MemberFee INTEGER NOT NULL,
     NonMemberFee INTEGER NOT NULL,
