@@ -27,7 +27,7 @@ public interface StaffRepository extends JpaRepository<Staff, Integer> {
     @Query("SELECT s FROM Staff s")
     List<Staff> findAllStaff();
 
-    @Query("SELECT FirstName, LastName, StaffId FROM Staff WHERE Role = 'Instructor'")
+    @Query("SELECT s FROM Staff s WHERE s.Role = 'Instructor'")
     List<Staff> findAllInstructors();
 
     // assign instructors to classes
