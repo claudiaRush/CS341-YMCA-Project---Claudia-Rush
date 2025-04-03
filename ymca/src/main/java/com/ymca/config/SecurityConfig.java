@@ -47,6 +47,10 @@ public class SecurityConfig{
             )
             .logout(logout -> logout
                 .permitAll()  // Allow everyone to log out
+                .logoutUrl("/logout") 
+                .logoutSuccessUrl("/home")
+                .invalidateHttpSession(true)
+                .deleteCookies("JSESSIONID")
             );
         
         return http.build(); // Important: you need to build the HttpSecurity object to apply the configurations
