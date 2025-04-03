@@ -13,11 +13,13 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
 
     List<Program> findByClassName(String className);
 
- @Modifying
+    // cancel a class by creating a cancellation message
+    @Modifying
     @Transactional
     @Query("UPDATE Program p SET p.className = CONCAT('CANCELLED: ', p.className), " +
-           "p.description = 'Apologies, this class has been cancelled. Check the calendar to register for another time/date!' " +
-           "WHERE p.id = :classId")
+            "p.description = 'Apologies, this class has been cancelled. Check the calendar to register for another time/date!' "
+            +
+            "WHERE p.id = :classId")
     void cancelClass(@Param("classId") Integer classId);
 
 }
