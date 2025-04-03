@@ -1,6 +1,7 @@
 <!DOCTYPE html>
     <html>
         <head>
+            <script src="/admin-dash.js"></script>
             <link rel="stylesheet" href="/home.css">
             <title>Admin Dashboard</title>
         </head>
@@ -36,8 +37,21 @@
                     <!-- add more later -->
                 </select>
 
+                <label for="instructor">Instructor:</label>
+                <select name="instructors" id="instructor" required>
+                </select>
+
                 <label for="date">Dates:</label>
                 <input type="date" id="date" required>
+                <script>
+                    // Get tomorrow's date in YYYY-MM-DD format
+                    const tomorrow = new Date();
+                    tomorrow.setDate(tomorrow.getDate() + 1);
+                    const minDate = tomorrow.toISOString().split("T")[0];
+                
+                    // Set the min attribute to tomorrow
+                    document.getElementById("date").setAttribute("min", minDate);
+                </script>
 
                 <label for="startTime">Start Time:</label>
                 <input type="time" id="startTime" required>
