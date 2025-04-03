@@ -25,4 +25,6 @@ public interface StaffRepository extends JpaRepository<Staff, Integer> {
     @Query("SELECT s FROM Staff s")
     List<Staff> findAllStaff();
 
+    // allow instructors to view class rosters
+
 }

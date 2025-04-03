@@ -1,12 +1,23 @@
 package com.ymca.repositories;
 
 import java.util.List;
-
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import com.ymca.models.Program;
 
 public interface ProgramRepository extends JpaRepository<Program, Integer> {
 
     List<Program> findByClassName(String className);
+
+ @Modifying
+    @Transactional
+    @Query("UPDATE Program p SET p.className = CONCAT('CANCELLED: ', p.className), " +
+           "p.description = 'Apologies, this class has been cancelled. Check the calendar to register for another time/date!' " +
+           "WHERE p.id = :classId")
+    void cancelClass(@Param("classId") Integer classId);
+
 }
