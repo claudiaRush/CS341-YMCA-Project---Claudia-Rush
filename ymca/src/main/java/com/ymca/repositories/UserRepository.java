@@ -31,17 +31,28 @@ public interface UserRepository extends JpaRepository<User, Integer> {
     List<Program> getUserSchedule(@Param("userId") int userId);
 
     // disallow class registrations with time conflicts
-        @Query(value = """
-        SELECT u.*
-        FROM user u
-        JOIN enrollment e ON u.UserId = e.UserId
-        JOIN class c ON e.ClassId = c.ClassId
-        WHERE u.UserId = :userId
-        AND c.Date = :classDate
-        AND c.Time = :startTime
-        """, nativeQuery = true)
-        List<User> findConflictingClassesForUser(@Param("userId") Integer userId,
-                                                @Param("classDate") LocalDate classDate,
-                                                @Param("startTime") LocalTime startTime);
+    @Query(value = """
+            SELECT u.*
+            FROM user u
+            JOIN enrollment e ON u.UserId = e.UserId
+            JOIN class c ON e.ClassId = c.ClassId
+            WHERE u.UserId = :userId
+            AND c.Date = :classDate
+            AND c.Time = :startTime
+            """, nativeQuery = true)
+    List<User> findConflictingClassesForUser(@Param("userId") Integer userId,
+            @Param("classDate") LocalDate classDate,
+            @Param("startTime") LocalTime startTime);
 
+    // CURRENTLY NOT ENFORCED ELSEWHERE
+    // disallow registration where user does not meet prereq
+    @Query(value = """
+            SELECT e.*
+            FROM enrollment e
+            WHERE e.UserId = :userId
+            AND e.classId = :classId
+            """, nativeQuery = true)
+    boolean findPreviousEnrollment(
+            @Param("userId") Integer userId,
+            @Param("classId")  Integer classId);
 }
