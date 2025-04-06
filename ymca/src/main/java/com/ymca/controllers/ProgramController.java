@@ -10,7 +10,6 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import com.ymca.models.Program;
@@ -50,7 +49,8 @@ public class ProgramController {
                              @RequestParam("memberFee") double memberFee,
                              @RequestParam("nonMemberFee") double nonMemberFee,
                              @RequestParam("prerequisites") String prerequisites,
-                             @RequestParam("capacity") int capacity) {
+                             @RequestParam("capacity") int capacity,
+                             Model model) {
 
         for (LocalDate date : dates) {
             Program program = new Program();

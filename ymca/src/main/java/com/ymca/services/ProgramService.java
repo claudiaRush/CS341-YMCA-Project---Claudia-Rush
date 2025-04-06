@@ -1,5 +1,7 @@
 package com.ymca.services;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,8 +26,17 @@ public class ProgramService {
         return programRepository.findAll();
     }
 
-    //need to check some more logic here later
-    public void createProgram(Program program) {
+    public boolean createProgram(Program program) {
+        System.out.println("Saving program with date: " + program.getClassDate());
+        if(checkTimeConflict(program.getLocation(), program.getClassDate(), program.getTime())){
+            return false;
+        }
         programRepository.save(program);
+        return true;
+    }
+
+    public boolean checkTimeConflict(String location, LocalDate date, LocalTime time){
+        List<Program> conflictingProgram = programRepository.findConflictingPrograms(location, date, time);
+        return !conflictingProgram.isEmpty();
     }
 }

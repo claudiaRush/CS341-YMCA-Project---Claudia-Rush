@@ -1,11 +1,14 @@
 package com.ymca.repositories;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
-import org.springframework.transaction.annotation.Transactional;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.ymca.models.Program;
 
@@ -21,5 +24,9 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
             +
             "WHERE p.id = :classId")
     void cancelClass(@Param("classId") Integer classId);
+
+    @Query("SELECT p from Program p WHERE p.location = :location AND p.classDate = :classDate " +
+            "AND p.time = :startTime")
+    List<Program> findConflictingPrograms(String location, LocalDate classDate, LocalTime startTime);
 
 }
