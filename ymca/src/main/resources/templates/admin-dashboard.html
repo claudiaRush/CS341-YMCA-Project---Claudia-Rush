@@ -27,7 +27,8 @@
                 <input type="text" id="name" th:name="className" required>
 
                 <label for="category">Category:</label>
-                <select th:name="classCategory" id="category" required>
+                <select th:name="classCategory" id="category">
+                    <option value="">--Choose a category (optional)--</option>
                     <option value="aquatics">Aquatics</option>
                     <option value="cardio">Cardio</option>
                     <option value="cycle">Cycle</option>
@@ -97,8 +98,8 @@
                 <input type="number" id="nonmember" th:name="nonMemberFee" required>
 
                 <label for="prerequisites">Prerequisites:</label>
-                <select data-placeholder="Select 1 or more classes" multiple th:name="prerequisites" id="prerequisites">
-                    <option value=""></option>
+                <select data-placeholder="Select 1 or more classes" th:name="prerequisites" id="prerequisites" multiple>
+                    <option value="">--Choose a prerequisites (optional)--</option>
                     <option value="Pike">Pike</option>
                     <!-- add more later -->
                 </select>

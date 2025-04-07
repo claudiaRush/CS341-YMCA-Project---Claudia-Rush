@@ -1,8 +1,5 @@
 package com.ymca.models;
 
-import java.time.LocalDate;
-import java.time.LocalTime;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -33,10 +30,10 @@ public class Program {
     private String classCategory;
 
     @Column(name = "Time")
-    private LocalTime time;
+    private String time;
 
     @Column(name = "Date")
-    private LocalDate classDate;
+    private String classDate;
 
     @Column(name = "Location")
     private String location;

@@ -1,5 +1,7 @@
 package com.ymca.services;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -62,11 +64,14 @@ public class UserService {
 
         List<Program> programs = userRepository.getUserSchedule(userId);
 
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+
         // Process the results and add to the schedule map
         for (Program program : programs) {
-            // Assuming the 'classDate' is a String or Date
             // Extracting day of the month from the classDate
-            int day = program.getClassDate().getDayOfMonth();
+            LocalDate date = LocalDate.parse(program.getClassDate(), formatter);
+            int day = date.getDayOfMonth();
+            
             String classInfo = program.getClassName() + " - " + program.getTime();
 
             schedule.put(day, classInfo);

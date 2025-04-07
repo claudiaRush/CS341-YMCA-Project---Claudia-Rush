@@ -2,6 +2,7 @@ package com.ymca.controllers;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -52,13 +53,16 @@ public class ProgramController {
                              @RequestParam("capacity") int capacity,
                              Model model) {
 
+        DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
+
         for (LocalDate date : dates) {
             Program program = new Program();
             program.setClassName(className);
             program.setDescription(description);
             program.setClassCategory(category);
-            program.setClassDate(date);
-            program.setTime(startTime);
+            program.setClassDate(date.format(dateFormatter));
+            program.setTime(startTime.format(timeFormatter));
             program.setLocation(location);
             program.setMemberFee(memberFee);
             program.setNonMemberFee(nonMemberFee);

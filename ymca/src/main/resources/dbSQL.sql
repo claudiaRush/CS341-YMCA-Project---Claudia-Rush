@@ -1,11 +1,20 @@
 -- class --
+
+UPDATE class
+SET Date = date(Date / 1000, 'unixepoch');  -- Converts milliseconds to 'YYYY-MM-DD'
+
+-- Convert Unix timestamp (milliseconds) to 'HH:MM:SS' format for Time
+UPDATE class
+SET Time = time(Time / 1000, 'unixepoch'); 
+
+
 CREATE TABLE class (
     ClassId INTEGER PRIMARY KEY AUTOINCREMENT,
     ClassName TEXT NOT NULL,
     ClassDescription TEXT,
     Category TEXT,
-    Time TIME NOT NULL,
-    Date DATE NOT NULL, -- Stored as 'YYYY-MM-DD'
+    Time TEXT NOT NULL,
+    Date TEXT NOT NULL, -- Stored as 'YYYY-MM-DD'
     Location TEXT NOT NULL,
     MemberFee INTEGER NOT NULL,
     NonMemberFee INTEGER NOT NULL,

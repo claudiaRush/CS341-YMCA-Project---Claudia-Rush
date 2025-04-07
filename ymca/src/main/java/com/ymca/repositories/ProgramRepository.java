@@ -1,7 +1,5 @@
 package com.ymca.repositories;
 
-import java.time.LocalDate;
-import java.time.LocalTime;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -27,6 +25,6 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
 
     @Query("SELECT p from Program p WHERE p.location = :location AND p.classDate = :classDate " +
             "AND p.time = :startTime")
-    List<Program> findConflictingPrograms(String location, LocalDate classDate, LocalTime startTime);
+    List<Program> findConflictingPrograms(String location, String classDate, String startTime);
 
 }
