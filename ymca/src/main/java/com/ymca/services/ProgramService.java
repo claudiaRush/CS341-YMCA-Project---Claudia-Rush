@@ -1,5 +1,8 @@
 package com.ymca.services;
 
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,7 +28,6 @@ public class ProgramService {
     }
 
     public boolean createProgram(Program program) {
-        System.out.println("Saving program with date: " + program.getClassDate());
         if(checkTimeConflict(program.getLocation(), program.getClassDate(), program.getTime())){
             return false;
         }
@@ -34,7 +36,22 @@ public class ProgramService {
     }
 
     public boolean checkTimeConflict(String location, String date, String time){
-        List<Program> conflictingProgram = programRepository.findConflictingPrograms(location, date, time);
+        String normalizedTime = normalizeTime(time);  // Make sure it's in HH:mm:ss
+        System.out.println("Checking for conflict with: location=" + location + ", date=" + date + ", time=" + normalizedTime);
+
+        List<Program> conflictingProgram = programRepository.findConflictingPrograms(location, date, normalizedTime);
+        System.out.println("Conflicting programs found: " + conflictingProgram);
         return !conflictingProgram.isEmpty();
     }
+
+    private String normalizeTime(String time) {
+    // Make sure it's in HH:mm:ss format
+    try {
+        LocalTime parsed = LocalTime.parse(time);
+        return parsed.format(DateTimeFormatter.ofPattern("HH:mm:ss"));
+    } catch (DateTimeParseException e) {
+        // If something goes wrong, just return the time as-is (fallback)
+        return time;
+    }
+}
 }

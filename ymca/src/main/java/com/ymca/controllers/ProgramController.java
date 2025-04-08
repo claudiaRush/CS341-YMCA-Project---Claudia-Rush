@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.ymca.models.Program;
 import com.ymca.services.ProgramService;
@@ -56,6 +57,15 @@ public class ProgramController {
         DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
         DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
 
+        // for (LocalDate date : dates) {
+        //     boolean hasConflict = programService.checkTimeConflict(date.format(dateFormatter), startTime.format(timeFormatter), location);
+        //     if (hasConflict) {
+        //         // If there is a conflict, add an error message to the model
+        //         model.addAttribute("conflictError", "A class already exists at the selected date, time, and location. Please choose a different schedule.");
+        //         return "admin-dashboard"; // Return to the same page with the error message
+        //     }
+        // }
+
         for (LocalDate date : dates) {
             Program program = new Program();
             program.setClassName(className);
@@ -75,6 +85,13 @@ public class ProgramController {
         }
 
         return "redirect:/admin-dashboard"; // Redirect to admin page
+    }
+
+    @GetMapping("/check-conflict")
+    @ResponseBody
+    public boolean checkConflict(@RequestParam String location, @RequestParam String date, @RequestParam String time) {
+        System.out.println("Checking for time conflicts...");
+        return programService.checkTimeConflict(location, date, time);
     }
 
 }

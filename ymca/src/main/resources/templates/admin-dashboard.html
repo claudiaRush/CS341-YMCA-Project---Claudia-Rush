@@ -1,7 +1,7 @@
 <!DOCTYPE html>
     <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
         <head>
-            <script src="/admin-dash.js"></script>
+            <script src="/admin-dash.js" defer></script>
             <link rel="stylesheet" th:href="@{/home.css}">
             <title>Admin Dashboard</title>
         </head>
@@ -22,13 +22,18 @@
 
         <section>
             <h1>Add a New Program</h1>
-            <form th:action="@{/addProgram}" method="POST" th:value="${_csrf.token}">
+            <form th:action="@{/addProgram}" method="POST" id="programForm">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+                <div id="conflictError" style="color: red; display: none">
+                    <p th:if="${conflictError}" th:text="${conflictError}"></p>
+                </div>                             
+
                 <label for="name">Class Name:</label>
                 <input type="text" id="name" th:name="className" required>
 
                 <label for="category">Category:</label>
-                <select th:name="classCategory" id="category">
-                    <option value="">--Choose a category (optional)--</option>
+                <select th:name="classCategory" id="category" placeholder="Choose a category (optional)">
                     <option value="aquatics">Aquatics</option>
                     <option value="cardio">Cardio</option>
                     <option value="cycle">Cycle</option>
@@ -49,38 +54,6 @@
                 </div>
                 <button type="button" id="add-date">Add Another Date</button>
 
-                <script>
-                    // Get tomorrow's date in YYYY-MM-DD format
-                    function getTomorrow() {
-                        const tomorrow = new Date();
-                        tomorrow.setDate(tomorrow.getDate() + 1);
-                        return tomorrow.toISOString().split("T")[0];
-                    }
-
-                    // Function to set the minimum date for each date picker input
-                    function setMinDate(input) {
-                        input.setAttribute("min", getTomorrow());
-                    }
-                
-                    document.querySelectorAll(".date-picker").forEach(setMinDate);
-
-                    // Add another date input field dynamically
-                    document.getElementById("add-date").addEventListener("click", function () {
-                        const container = document.getElementById("date-container");
-                        const newInput = document.createElement("input");
-                        newInput.type = "date";
-                        newInput.name = "classDate";
-                        newInput.classList.add("date-picker");
-                        newInput.required = true;
-
-                        setMinDate(newInput);
-                        container.appendChild(newInput);
-
-                        // Update the selected dates display
-                        updateSelectedDates();
-                    });
-                </script>
-
                 <label for="startTime">Start Time:</label>
                 <input type="time" th:name="time" id="startTime" step="3600" required>
 
@@ -98,8 +71,7 @@
                 <input type="number" id="nonmember" th:name="nonMemberFee" required>
 
                 <label for="prerequisites">Prerequisites:</label>
-                <select data-placeholder="Select 1 or more classes" th:name="prerequisites" id="prerequisites" multiple>
-                    <option value="">--Choose a prerequisites (optional)--</option>
+                <select th:name="prerequisites" id="prerequisites" placeholder="Select prerequisites (optional)" multiple>
                     <option value="Pike">Pike</option>
                     <!-- add more later -->
                 </select>
@@ -110,8 +82,9 @@
                 <label for="maxcapacity">Max Capacity:</label>
                 <input type="number" id="maxcapacity" th:name="capacity" required>
 
-                <button type="submit">Add Program</button>
+                <input type="submit" value="Add Program">
             </form>
+            
         </section>
 
         <section>

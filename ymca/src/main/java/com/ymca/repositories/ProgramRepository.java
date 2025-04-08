@@ -24,7 +24,7 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
     void cancelClass(@Param("classId") Integer classId);
 
     @Query("SELECT p from Program p WHERE p.location = :location AND p.classDate = :classDate " +
-            "AND p.time = :startTime")
-    List<Program> findConflictingPrograms(String location, String classDate, String startTime);
+            "AND p.time = :time")
+    List<Program> findConflictingPrograms(@Param("location") String location, @Param("classDate") String classDate, @Param("time") String time);
 
 }
