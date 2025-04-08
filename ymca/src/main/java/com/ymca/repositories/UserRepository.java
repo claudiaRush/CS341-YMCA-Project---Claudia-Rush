@@ -17,42 +17,47 @@ import com.ymca.models.User;
 @Repository
 public interface UserRepository extends JpaRepository<User, Integer> {
 
-    // user may or may not exist
-    Optional<User> findByUsername(String username);
+        // user may or may not exist
+        Optional<User> findByUsername(String username);
 
-    boolean existsByUsername(String username);
+        boolean existsByUsername(String username);
 
-    Optional<User> findByUserId(int userId);
+        Optional<User> findByUserId(int userId);
 
-    // get the schedule by user id
-    @Query(value = "SELECT p.* FROM class p " +
-            "JOIN enrollment e ON p.ClassId = e.ClassId " +
-            "WHERE e.UserId = :userId", nativeQuery = true)
-    List<Program> getUserSchedule(@Param("userId") int userId);
+        // get the schedule by user id
+        @Query(value = "SELECT p.* FROM class p " +
+                        "JOIN enrollment e ON p.ClassId = e.ClassId " +
+                        "WHERE e.UserId = :userId", nativeQuery = true)
+        List<Program> getUserSchedule(@Param("userId") int userId);
 
-    // disallow class registrations with time conflicts
-    @Query(value = """
-            SELECT u.*
-            FROM user u
-            JOIN enrollment e ON u.UserId = e.UserId
-            JOIN class c ON e.ClassId = c.ClassId
-            WHERE u.UserId = :userId
-            AND c.Date = :classDate
-            AND c.Time = :startTime
-            """, nativeQuery = true)
-    List<User> findConflictingClassesForUser(@Param("userId") Integer userId,
-            @Param("classDate") LocalDate classDate,
-            @Param("startTime") LocalTime startTime);
+        // disallow class registrations with time conflicts
+        @Query(value = """
+                        SELECT u.*
+                        FROM user u
+                        JOIN enrollment e ON u.UserId = e.UserId
+                        JOIN class c ON e.ClassId = c.ClassId
+                        WHERE u.UserId = :userId
+                        AND c.Date = :classDate
+                        AND c.Time = :startTime
+                        """, nativeQuery = true)
+        List<User> findConflictingClassesForUser(@Param("userId") Integer userId,
+                        @Param("classDate") LocalDate classDate,
+                        @Param("startTime") LocalTime startTime);
 
-    // CURRENTLY NOT ENFORCED ELSEWHERE
-    // disallow registration where user does not meet prereq
-    @Query(value = """
-            SELECT e.*
-            FROM enrollment e
-            WHERE e.UserId = :userId
-            AND e.classId = :classId
-            """, nativeQuery = true)
-    boolean findPreviousEnrollment(
-            @Param("userId") Integer userId,
-            @Param("classId")  Integer classId);
+        // CURRENTLY NOT ENFORCED ELSEWHERE
+        // disallow registration where user does not meet prereq
+        @Query(value = """
+                        SELECT e.*
+                        FROM enrollment e
+                        WHERE e.UserId = :userId
+                        AND e.classId = :classId
+                        """, nativeQuery = true)
+        boolean findPreviousEnrollment(
+                        @Param("userId") Integer userId,
+                        @Param("classId") Integer classId);
+
+        // allow users to add dependents
+        @Query(value = """
+                        SELECT
+                        """;)
 }
