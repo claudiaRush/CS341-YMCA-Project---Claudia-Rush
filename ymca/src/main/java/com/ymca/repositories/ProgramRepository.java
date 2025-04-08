@@ -27,4 +27,7 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
             "AND p.time = :time")
     List<Program> findConflictingPrograms(@Param("location") String location, @Param("classDate") String classDate, @Param("time") String time);
 
+    @Query("SELECT p FROM Program p WHERE p.classDate >= :currentDate ORDER BY p.classDate ASC")
+    List<Program> findUpcomingPrograms(@Param("currentDate") String currentDate);
+
 }

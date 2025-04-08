@@ -94,4 +94,11 @@ public class ProgramController {
         return programService.checkTimeConflict(location, date, time);
     }
 
+    @GetMapping("/upcoming-programs")
+    @ResponseBody
+    public List<Program> getUpcomingPrograms() {
+        return programService.findUpcomingPrograms();
+    }
+
+
 }

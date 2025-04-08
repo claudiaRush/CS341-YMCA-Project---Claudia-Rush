@@ -1,9 +1,12 @@
 package com.ymca.services;
 
+import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -45,13 +48,20 @@ public class ProgramService {
     }
 
     private String normalizeTime(String time) {
-    // Make sure it's in HH:mm:ss format
-    try {
-        LocalTime parsed = LocalTime.parse(time);
-        return parsed.format(DateTimeFormatter.ofPattern("HH:mm:ss"));
-    } catch (DateTimeParseException e) {
-        // If something goes wrong, just return the time as-is (fallback)
-        return time;
+        // Make sure it's in HH:mm:ss format
+        try {
+            LocalTime parsed = LocalTime.parse(time);
+            return parsed.format(DateTimeFormatter.ofPattern("HH:mm:ss"));
+        } catch (DateTimeParseException e) {
+            // If something goes wrong, just return the time as-is (fallback)
+            return time;
+        }
     }
-}
+
+    public List<Program> findUpcomingPrograms() {
+        String currentDate = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+
+        return programRepository.findUpcomingPrograms(currentDate);
+    }
+
 }
