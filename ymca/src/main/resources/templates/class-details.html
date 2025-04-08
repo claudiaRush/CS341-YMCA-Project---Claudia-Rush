@@ -4,6 +4,8 @@
             <script th:src="@{/class-details.js}" defer></script>
             <link rel="stylesheet" href="home.css">
             <link rel="stylesheet" href="admin.css">
+            <meta name="csrf-token" th:content="${_csrf.token}" />
+
             <title>Admin Dashboard</title>
         </head>
     <body>
@@ -24,6 +26,7 @@
             <h1>Program Details</h1>
             <div id="program-details"></div>
             <button id="delete">Cancel Program</button>
+            <div id="cancel-message" style="color: green; margin-top: 10px;"></div>
         </section>
     </body>
 </html>

@@ -4,12 +4,14 @@ document.addEventListener("DOMContentLoaded", function () {
         const classId = params.get("id");
 
         console.log("classId:", classId);
+        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+
         if (programDetails && classId) {
             fetch(`/programs/${classId}`)
                 .then(response => response.json())
                 .then(program => {
                     const programDetails = document.getElementById("program-details");
-                    //programDetails.classList.add("program-item");
                     programDetails.innerHTML = `
                         <h3>${program.className}</h3>
                         <p>Description: ${program.description}</p>
@@ -23,6 +25,34 @@ document.addEventListener("DOMContentLoaded", function () {
                         <p>Member Fee: $${program.memberFee}</p>
                         <p>Non-member Fee: $${program.nonMemberFee}</p>
                     `;
+
+                    const cancelButton = document.getElementById("delete");
+                    cancelButton.addEventListener('click', function(){
+                        console.log("Cancel button clicked, preparing to send DELETE request...");
+                        if (confirm("Are you sure you want to cancel this class?")) {
+                            fetch(`/programs/${classId}`, {
+                                method: "DELETE",
+                                headers: {
+                                    "Content-Type": "application/json",
+                                    "X-XSRF-TOKEN": csrfToken
+                                }
+                            })
+                            .then(response => {
+                                if (response.ok) {
+                                    document.getElementById("cancel-message").innerText = "Class cancelled successfully.";
+                                    setTimeout(() => {
+                                        window.location.href = "/admin-dashboard";
+                                    }, 1500);
+                                } else {
+                                    alert("Failed to cancel the class.");
+                                }
+                            })
+                            .catch(error => {
+                                console.error("Error deleting class:", error);
+                                alert("Error occurred while deleting the class.");
+                            });
+                        }
+                    });
                 })
                 .catch(error => {
                     console.error("Error fetching program details:", error);

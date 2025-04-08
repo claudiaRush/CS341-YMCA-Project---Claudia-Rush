@@ -4,9 +4,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
-import java.util.Comparator;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -63,5 +61,9 @@ public class ProgramService {
 
         return programRepository.findUpcomingPrograms(currentDate);
     }
+
+    public void deleteProgram(Integer classId) {
+        programRepository.deleteClass(classId);
+    }    
 
 }

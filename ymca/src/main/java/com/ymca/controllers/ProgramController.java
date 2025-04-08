@@ -6,8 +6,10 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -59,15 +61,6 @@ public class ProgramController {
         DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
         DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
 
-        // for (LocalDate date : dates) {
-        //     boolean hasConflict = programService.checkTimeConflict(date.format(dateFormatter), startTime.format(timeFormatter), location);
-        //     if (hasConflict) {
-        //         // If there is a conflict, add an error message to the model
-        //         model.addAttribute("conflictError", "A class already exists at the selected date, time, and location. Please choose a different schedule.");
-        //         return "admin-dashboard"; // Return to the same page with the error message
-        //     }
-        // }
-
         for (LocalDate date : dates) {
             Program program = new Program();
             program.setClassName(className);
@@ -106,4 +99,11 @@ public class ProgramController {
     public String classDetailsPage() {
         return "class-details"; // will resolve to class-details.html
     }
+
+    @DeleteMapping("/programs/{classId}")
+    public ResponseEntity<Void> deleteProgram(@PathVariable Integer classId) {
+        programService.deleteProgram(classId);  // implement this in the service
+        return ResponseEntity.ok().build();
+    }
+
 }

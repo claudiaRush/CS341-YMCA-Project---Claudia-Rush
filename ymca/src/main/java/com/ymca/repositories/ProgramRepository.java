@@ -30,4 +30,9 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
     @Query("SELECT p FROM Program p WHERE p.classDate >= :currentDate ORDER BY p.classDate ASC")
     List<Program> findUpcomingPrograms(@Param("currentDate") String currentDate);
 
+    @Modifying
+    @Transactional
+    @Query("DELETE FROM Program p WHERE p.id = :classId")
+    void deleteClass(@Param("classId") Integer classId);
+
 }

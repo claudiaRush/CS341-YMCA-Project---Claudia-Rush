@@ -57,7 +57,7 @@ public interface UserRepository extends JpaRepository<User, Integer> {
                         @Param("classId") Integer classId);
 
         // allow users to add dependents
-        @Query(value = """
-                        SELECT
-                        """;)
+        // @Query(value = """
+        //                 SELECT
+        //                 """;)
 }
