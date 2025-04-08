@@ -26,7 +26,9 @@ public class ProgramController {
 
     // Endpoint to get a program by ID
     @GetMapping("/programs/{classId}")
-    public Program getProgram(@PathVariable int classId) {
+    @ResponseBody
+    public Program getProgram(@PathVariable Integer classId) {
+        System.out.println("getting info from class Id...");
         return programService.getProgram(classId);
     }
 
@@ -100,5 +102,8 @@ public class ProgramController {
         return programService.findUpcomingPrograms();
     }
 
-
+    @GetMapping("/class-details")
+    public String classDetailsPage() {
+        return "class-details"; // will resolve to class-details.html
+    }
 }

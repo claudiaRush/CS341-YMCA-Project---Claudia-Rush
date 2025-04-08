@@ -3,6 +3,7 @@
         <head>
             <script src="/admin-dash.js" defer></script>
             <link rel="stylesheet" th:href="@{/home.css}">
+            <link rel="stylesheet" href="/admin.css">
             <title>Admin Dashboard</title>
         </head>
     <body>
@@ -29,60 +30,75 @@
                     <p th:if="${conflictError}" th:text="${conflictError}"></p>
                 </div>                             
 
-                <label for="name">Class Name:</label>
-                <input type="text" id="name" th:name="className" required>
-
-                <label for="category">Category:</label>
-                <select th:name="classCategory" id="category" placeholder="Choose a category (optional)">
-                    <option value="aquatics">Aquatics</option>
-                    <option value="cardio">Cardio</option>
-                    <option value="cycle">Cycle</option>
-                    <option value="pilates">Pilates</option>
-                    <option value="yoga">Yoga</option>
-                    <option value="zumba">Zumba</option>
-                    <!-- add more later -->
-                </select>
-
-                <label for="instructor">Instructor:</label>
-                <select th:name="instructorId" id="instructor" required>
-                    <option>Instructor 1</option>
-                </select>
-
-                <label for="date">Dates:</label>
-                <div id="date-container">
-                    <input type="date" th:name="classDate" class="date-picker" required>
-                </div>
-                <button type="button" id="add-date">Add Another Date</button>
-
-                <label for="startTime">Start Time:</label>
-                <input type="time" th:name="time" id="startTime" step="3600" required>
-
-                <label for="location">Location:</label>
-                <select th:name="location" id="location" required>
-                    <option value="pool">Pool</option>
-                    <option value="arobics">Arobics Room</option>
-                    <!-- add more later -->
-                </select>
-
-                <label for="member">Member Fee $:</label>
-                <input type="number" id="member" th:name="memberFee" required>
-
-                <label for="nonmember">Non-Member Fee $:</label>
-                <input type="number" id="nonmember" th:name="nonMemberFee" required>
-
-                <label for="prerequisites">Prerequisites:</label>
-                <select th:name="prerequisites" id="prerequisites" placeholder="Select prerequisites (optional)" multiple>
-                    <option value="Pike">Pike</option>
-                    <!-- add more later -->
-                </select>
-
-                <label for="description">Class Description:</label>
-                <input type="text" id="description" th:name="description">
-
-                <label for="maxcapacity">Max Capacity:</label>
-                <input type="number" id="maxcapacity" th:name="capacity" required>
-
-                <input type="submit" value="Add Program">
+                <table>
+                    <tr>
+                        <td><label for="name">Class Name:</label></td>
+                        <td><input type="text" id="name" th:name="className" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="category">Category:</label></td>
+                        <td><select th:name="classCategory" id="category" placeholder="Choose a category (optional)">
+                            <option value="aquatics">Aquatics</option>
+                            <option value="cardio">Cardio</option>
+                            <option value="cycle">Cycle</option>
+                            <option value="pilates">Pilates</option>
+                            <option value="yoga">Yoga</option>
+                            <option value="zumba">Zumba</option>
+                            <!-- add more later -->
+                        </select></td>
+                    </tr>
+                    <tr>
+                        <td><label for="instructor">Instructor:</label></td>
+                        <td><select th:name="instructorId" id="instructor" required>
+                            <option>Instructor 1</option>
+                        </select></td>
+                    </tr>
+                    <tr>
+                        <td><label for="date">Dates:</label></td>
+                        <td><div id="date-container">
+                            <input type="date" th:name="classDate" class="date-picker" required>
+                        </div>
+                        <button type="button" id="add-date">Add Another Date</button></td>
+                    </tr>
+                    <tr>
+                        <td><label for="startTime">Start Time:</label></td>
+                        <td><input type="time" th:name="time" id="startTime" step="3600" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="location">Location:</label></td>
+                        <td><select th:name="location" id="location" required>
+                            <option value="Pool">Pool</option>
+                            <option value="Arobics Room">Arobics Room</option>
+                            <!-- add more later -->
+                        </select></td>
+                    </tr>
+                    <tr>
+                        <td><label for="member">Member Fee $:</label></td>
+                        <td><input type="number" id="member" th:name="memberFee" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="nonmember">Non-Member Fee $:</label></td>
+                        <td><input type="number" id="nonmember" th:name="nonMemberFee" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="prerequisites">Prerequisites:</label></td>
+                        <td><select th:name="prerequisites" id="prerequisites" placeholder="Select prerequisites (optional)" multiple>
+                            <option value="Pike">Pike</option>
+                            <!-- add more later -->
+                        </select></td>
+                    </tr>
+                    <tr>
+                        <td><label for="description">Class Description:</label></td>
+                        <td><input type="text" id="description" th:name="description"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="maxcapacity">Max Capacity:</label></td>
+                        <td><input type="number" id="maxcapacity" th:name="capacity" required><td>
+                    </tr>
+                    <tr>
+                        <td><input type="submit" value="Add Program"></td>
+                    </tr>
+            </table>
             </form>
             
         </section>

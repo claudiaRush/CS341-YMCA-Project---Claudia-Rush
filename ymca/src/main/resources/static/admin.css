@@ -1,0 +1,8 @@
+.program-item{
+    border-style: solid;
+    border-color: #006b6b;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 1em;
+    padding: 1em;
+}

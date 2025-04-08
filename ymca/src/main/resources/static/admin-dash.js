@@ -11,6 +11,8 @@ function setMinDate(input) {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
+    const currentPath = window.location.pathname;
+    console.log("Current path:", currentPath);
     console.log("admin-dash.js loaded");
 
     const form = document.getElementById("programForm");
@@ -87,8 +89,15 @@ document.addEventListener("DOMContentLoaded", function () {
                             <p>Time: ${program.time}</p>
                             <p>Location: ${program.location}</p>
                         `;
+
+                        programElement.addEventListener('click', function() {
+                            window.location.href = `class-details?id=${program.classId}`;
+                        });
+
                         programListDiv.appendChild(programElement);
+
                     });
+
                 }
             })
             .catch(error => {
