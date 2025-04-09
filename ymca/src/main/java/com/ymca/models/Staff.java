@@ -43,7 +43,6 @@ public class Staff implements UserDetails{
     @Column(name = "LastName", nullable = false)
     private String lastName;
 
-    // TODO: add enum
     @Column(name = "Role", nullable = false)
     private String role;
 

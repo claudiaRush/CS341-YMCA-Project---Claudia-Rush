@@ -26,7 +26,7 @@ public class UserController {
         this.userService = userService;
     }
 
-// TODO: check username and password independently
+// 
 // Login endpoint
 // @PostMapping("/login")
 // public String login(@RequestParam String username, @RequestParam String password) {
