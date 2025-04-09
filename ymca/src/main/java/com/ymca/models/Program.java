@@ -2,6 +2,7 @@ package com.ymca.models;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 
@@ -58,10 +59,13 @@ public class Program {
     @Column(name = "Capacity")
     private int capacity;
 
-    @OneToMany(mappedBy = "program", fetch = FetchType.EAGER)
+    @OneToMany(mappedBy = "program", fetch = FetchType.LAZY)
     @JsonManagedReference 
     private List<Teaches> teaches;
-    
+
+    @OneToMany(mappedBy = "program", fetch = FetchType.LAZY)  // Lazy loading is usually better for large datasets
+    @JsonIgnore // Prevent serialization of enrollments in API responses
+    private List<Enrollment> enrollments; // List of enrollments for this program
 
     public void setInstructorName(String string) {
         throw new UnsupportedOperationException("Not supported yet.");

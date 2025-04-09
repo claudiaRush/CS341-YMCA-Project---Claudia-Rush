@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
+        <head>
+            <title>Class Roster</title>
+        </head>
+    <body>
+        <div>
+            <h2>Class Roster</h2>
+        
+            <h3>Roster for Class ID: ${classId}</h3>
+        
+            <table>
+                <thead>
+                    <tr>
+                        <th>Member Name</th>
+                        <th>Email</th>
+                        <th>Phone Number</th>
+                        <!-- Add other columns as needed -->
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="user : ${roster}">
+                        <td th:text="${user.firstName} + ' ' + ${user.lastName}"></td>
+                        <td th:text="${user.email}"></td>
+                        <td th:text="${user.phoneNumber}"></td>
+                        <!-- Add other fields as needed -->
+                    </tr>
+                </tbody>
+            </table>
+        
+            <!-- Optionally, add a back button -->
+            <a href="#" onclick="window.history.back()">Back to Dashboard</a>
+        </div>
+        
+    </body>
+</html>

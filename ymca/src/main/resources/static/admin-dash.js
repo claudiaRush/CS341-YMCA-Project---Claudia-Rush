@@ -82,6 +82,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     programListDiv.innerHTML = "<p>No upcoming programs.</p>";
                 } else {
                     programs.forEach(program => {
+                        console.log(program);
                         const programElement = document.createElement("div");
                         programElement.classList.add("program-item");
                         programElement.innerHTML = `

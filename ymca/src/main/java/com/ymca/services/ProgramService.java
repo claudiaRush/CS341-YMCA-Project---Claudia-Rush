@@ -4,14 +4,18 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.ymca.models.Enrollment;
 import com.ymca.models.Program;
 import com.ymca.models.Staff;
 import com.ymca.models.Teaches;
+import com.ymca.models.User;
 import com.ymca.repositories.ProgramRepository;
 import com.ymca.repositories.TeachesRepository;
 
@@ -88,6 +92,21 @@ public class ProgramService {
                 System.out.println("Program not found for classId: " + classId);
             }
         return program;
+    }
+
+    public List<User> getRosterForClass(int classId) {
+    // Fetch the program by classId
+        Program program = programRepository.findById(classId).orElse(null);
+        
+        // If the program exists, get the users from the enrollments
+        if (program != null) {
+            return program.getEnrollments().stream()
+                    .map(Enrollment::getUser) // Get the user from each enrollment
+                    .collect(Collectors.toList());
         }
+        
+        return new ArrayList<>();
+    }
+
 
 }

@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.ymca.models.Program;
 import com.ymca.models.Staff;
+import com.ymca.models.User;
 import com.ymca.services.ProgramService;
 import com.ymca.services.StaffService;
 
@@ -68,6 +69,7 @@ public class StaffController {
         Optional<Staff> staff = staffService.findByUsername(username); 
     
         if (staff.isPresent() && staff.get().isInstructor()) {
+            System.out.println("Staff is instructor");
             Staff instructor = staff.get();
     
             List<Program> programs = staffService.getProgramsForInstructor(instructor.getStaffId());
@@ -80,4 +82,19 @@ public class StaffController {
     
         return "redirect:/home";
     }
+
+    @GetMapping("/roster/{classId}")
+    public String viewRoster(@PathVariable int classId, Model model) {
+        // Fetch the roster for the class
+        List<User> roster = programService.getRosterForClass(classId); // Get the roster using the service
+
+        // Add the roster to the model
+        model.addAttribute("roster", roster);
+        model.addAttribute("classId", classId); // Pass the classId to the view
+
+        // Return the roster view
+        return "class-roster"; // Create this view to display the roster
+    }   
+
+
 }

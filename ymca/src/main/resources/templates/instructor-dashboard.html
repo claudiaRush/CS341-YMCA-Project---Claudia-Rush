@@ -13,15 +13,16 @@
              </form>
         </header>
         <h1>My Classes:</h1>
-        <div th:if="${not #lists.isEmpty(programs)}">
-            <ul>
-                <li th:each="program : ${programs}">
-                    <span th:text="${program.className}"></span>
-                </li>
-            </ul>
-        </div>
-        <div th:if="${#lists.isEmpty(programs)}">
-            <p>You are not currently teaching any programs.</p>
-        </div>
+            <div th:each="program : ${programs}">
+                <h3 th:text="${program.className}">Program Name</h3>
+                <p th:text="'Date: ' + ${program.classDate}">Program Date</p>
+                <p th:text="'Time: ' + ${program.time}">Program Time</p>
+                <p th:text="'Location: ' + ${program.location}">Program Location</p>
+
+                <a th:href="@{'/roster/' + ${program.classId}}" class="btn btn-primary">View Roster</a>
+            </div>
+            <div th:if="${#lists.isEmpty(programs)}">
+                <p>You are not currently teaching any programs.</p>
+            </div>
     </body>
 </html>
