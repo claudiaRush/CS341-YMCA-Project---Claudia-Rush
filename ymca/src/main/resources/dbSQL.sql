@@ -94,7 +94,6 @@ VALUES ('admin01@ymca.org', 'admin01', '$2a$10$QdzjV79SZTgiR1iurHLgvOy5749qH.1pz
 SELECT * FROM class;
 SELECT * FROM user;
 SELECT * FROM staff;
-SELECT * FROM dependent;
 
 
 
