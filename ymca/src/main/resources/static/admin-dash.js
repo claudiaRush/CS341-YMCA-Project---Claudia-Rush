@@ -75,6 +75,7 @@ document.addEventListener("DOMContentLoaded", function () {
     fetch('/upcoming-programs')
             .then(response => response.json())
             .then(programs => {
+                console.log("Programs returned:", programs);
                 const programListDiv = document.getElementById("program-list");
 
                 if (programs.length === 0) {

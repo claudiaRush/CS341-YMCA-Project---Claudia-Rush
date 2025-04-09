@@ -10,13 +10,19 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.ymca.models.Program;
+import com.ymca.models.Staff;
+import com.ymca.models.Teaches;
 import com.ymca.repositories.ProgramRepository;
+import com.ymca.repositories.TeachesRepository;
 
 @Service
 public class ProgramService {
 
     @Autowired
     private ProgramRepository programRepository;
+    
+    @Autowired
+    private TeachesRepository teachesRepository;
 
     // Get a program by ID
     public Program getProgram(int classId) {
@@ -28,11 +34,12 @@ public class ProgramService {
         return programRepository.findAll();
     }
 
-    public boolean createProgram(Program program) {
+    public boolean createProgram(Program program, Integer instructorId) {
         if(checkTimeConflict(program.getLocation(), program.getClassDate(), program.getTime())){
             return false;
         }
         programRepository.save(program);
+        teachesRepository.insertTeaching(program.getClassId(), instructorId); //also save to teaches table
         return true;
     }
 
@@ -65,5 +72,22 @@ public class ProgramService {
     public void deleteProgram(Integer classId) {
         programRepository.deleteClass(classId);
     }    
+
+    public Program getProgramWithInstructor(Integer classId) {
+        Program program = programRepository.findById(classId).orElse(null);
+        if (program != null) {
+            List<Teaches> teachesList = teachesRepository.findById_ClassId(classId);
+            if (!teachesList.isEmpty()) {
+                Staff instructor = teachesList.get(0).getStaff();
+                System.out.println("Instructor: " + instructor.getFirstName() + " " + instructor.getLastName());
+                //program.setInstructorName(instructor.getFirstName() + " " + instructor.getLastName());
+            } else {
+                System.out.println("No instructor found for classId: " + classId);
+            }
+            } else {
+                System.out.println("Program not found for classId: " + classId);
+            }
+        return program;
+        }
 
 }

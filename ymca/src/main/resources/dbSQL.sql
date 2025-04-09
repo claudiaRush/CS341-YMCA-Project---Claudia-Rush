@@ -1,13 +1,4 @@
 -- class --
-
-UPDATE class
-SET Date = date(Date / 1000, 'unixepoch');  -- Converts milliseconds to 'YYYY-MM-DD'
-
--- Convert Unix timestamp (milliseconds) to 'HH:MM:SS' format for Time
-UPDATE class
-SET Time = time(Time / 1000, 'unixepoch'); 
-
-
 CREATE TABLE class (
     ClassId INTEGER PRIMARY KEY AUTOINCREMENT,
     ClassName TEXT NOT NULL,

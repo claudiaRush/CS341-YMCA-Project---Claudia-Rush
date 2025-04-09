@@ -8,7 +8,6 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -31,7 +30,7 @@ public class ProgramController {
     @ResponseBody
     public Program getProgram(@PathVariable Integer classId) {
         System.out.println("getting info from class Id...");
-        return programService.getProgram(classId);
+        return programService.getProgramWithInstructor(classId);
     }
 
     // Endpoint to get all programs
@@ -56,7 +55,7 @@ public class ProgramController {
                              @RequestParam("nonMemberFee") double nonMemberFee,
                              @RequestParam("prerequisites") String prerequisites,
                              @RequestParam("capacity") int capacity,
-                             Model model) {
+                             @RequestParam("instructorId") Integer instructorId){
 
         DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
         DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
@@ -76,7 +75,7 @@ public class ProgramController {
 
             System.out.println("Received: " + date + ", " + className);
 
-            programService.createProgram(program); // Save each date separately
+            programService.createProgram(program, instructorId); // Save each date separately
         }
 
         return "redirect:/admin-dashboard"; // Redirect to admin page
@@ -92,7 +91,9 @@ public class ProgramController {
     @GetMapping("/upcoming-programs")
     @ResponseBody
     public List<Program> getUpcomingPrograms() {
-        return programService.findUpcomingPrograms();
+        List<Program> programs = programService.findUpcomingPrograms();
+        System.out.println("Programs: " + programs); // Check what's being returned
+        return programs;
     }
 
     @GetMapping("/class-details")

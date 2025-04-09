@@ -1,6 +1,7 @@
 package com.ymca.repositories;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
@@ -34,5 +35,11 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
     @Transactional
     @Query("DELETE FROM Program p WHERE p.id = :classId")
     void deleteClass(@Param("classId") Integer classId);
+
+    @Query("SELECT p FROM Program p " +
+       "JOIN FETCH p.teaches t " +
+       "JOIN FETCH t.staff s " + 
+       "WHERE p.classId = :classId")
+        Optional<Program> findProgramWithInstructor(@Param("classId") Integer classId);
 
 }

@@ -3,7 +3,6 @@ document.addEventListener("DOMContentLoaded", function () {
         const params = new URLSearchParams(window.location.search);
         const classId = params.get("id");
 
-        console.log("classId:", classId);
         const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
 
@@ -12,6 +11,12 @@ document.addEventListener("DOMContentLoaded", function () {
                 .then(response => response.json())
                 .then(program => {
                     const programDetails = document.getElementById("program-details");
+
+                    const instructorName = program.teaches && program.teaches[0] && program.teaches[0].staff 
+                    ? `${program.teaches[0].staff.firstName} ${program.teaches[0].staff.lastName}` 
+                    : 'Unknown';
+                    console.log("Instructor Name:", instructorName);
+                    
                     programDetails.innerHTML = `
                         <h3>${program.className}</h3>
                         <p>Description: ${program.description}</p>
@@ -19,7 +24,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         <p>Date: ${program.classDate}</p>
                         <p>Time: ${program.time}</p>
                         <p>Location: ${program.location}</p>
-                        <p>Instructor: ${program.instructorId}</p>
+                        <p>Instructor: ${instructorName}</p>
                         <p>Prerequisite(s): ${program.prerequisites}</p>
                         <p>Max capacity: ${program.capacity}</p>
                         <p>Member Fee: $${program.memberFee}</p>
@@ -28,7 +33,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     const cancelButton = document.getElementById("delete");
                     cancelButton.addEventListener('click', function(){
-                        console.log("Cancel button clicked, preparing to send DELETE request...");
                         if (confirm("Are you sure you want to cancel this class?")) {
                             fetch(`/programs/${classId}`, {
                                 method: "DELETE",
