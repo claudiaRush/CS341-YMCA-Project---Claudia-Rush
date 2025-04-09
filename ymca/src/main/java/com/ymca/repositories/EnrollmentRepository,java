@@ -1,0 +1,16 @@
+package com.ymca.repositories;
+
+import com.ymca.models.Enrollment;
+import com.ymca.models.Program;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+
+@Repository
+public interface EnrollmentRepository extends JpaRepository<Enrollment, Integer> {
+
+    // Find all enrollments for a specific program (classId)
+    List<Enrollment> findByProgram(Program program);
+
+    // Alternatively, if you want to search by classId (assuming Program entity has an id property)
+    List<Enrollment> findByProgram_Id(int classId);
+}
