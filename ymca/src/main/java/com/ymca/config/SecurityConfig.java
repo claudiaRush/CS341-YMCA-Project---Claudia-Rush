@@ -38,6 +38,7 @@ public class SecurityConfig{
                 .requestMatchers("/home.css", "/home", "/", "/static/**", "/css/**", "/js/**", "/login").permitAll()  // Allow access to login and home pages
                 .requestMatchers("/admin-dashboard", "/addProgram", "/class-details", "/admin.css").hasRole("ADMIN")
                 .requestMatchers("/user-dashboard").hasRole("USER")
+                .requestMatchers("/instructor-dashboard").hasRole("INSTRUCTOR")
                 .anyRequest().authenticated()  // Require authentication for other pages
             )
             .formLogin(form -> form

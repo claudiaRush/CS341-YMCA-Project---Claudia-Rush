@@ -12,10 +12,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 .then(program => {
                     const programDetails = document.getElementById("program-details");
 
-                    const instructorName = program.teaches && program.teaches[0] && program.teaches[0].staff 
-                    ? `${program.teaches[0].staff.firstName} ${program.teaches[0].staff.lastName}` 
-                    : 'Unknown';
-                    console.log("Instructor Name:", instructorName);
+                    // const instructorName = program.teaches && program.teaches[0] && program.teaches[0].staff 
+                    // ? `${program.teaches[0].staff.firstName} ${program.teaches[0].staff.lastName}` 
+                    // : 'Unknown';
+                    // console.log("Instructor Name:", instructorName);
                     
                     programDetails.innerHTML = `
                         <h3>${program.className}</h3>
@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         <p>Date: ${program.classDate}</p>
                         <p>Time: ${program.time}</p>
                         <p>Location: ${program.location}</p>
-                        <p>Instructor: ${instructorName}</p>
+                        <p>Instructor: ${program.instructorId}</p>
                         <p>Prerequisite(s): ${program.prerequisites}</p>
                         <p>Max capacity: ${program.capacity}</p>
                         <p>Member Fee: $${program.memberFee}</p>

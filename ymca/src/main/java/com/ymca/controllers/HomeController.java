@@ -21,10 +21,10 @@ public class HomeController {
        return "admin-dashboard";
     }
 
-    @GetMapping("/instructor-dashboard")
-    public String instructorDashboard() {
-        return "instructor-dashboard"; // Redirects to the instructor dashboard template
-    }
+    // @GetMapping("/instructor-dashboard")
+    // public String instructorDashboard(Authentication authentication) {
+    //     return "instructor-dashboard"; // Redirects to the instructor dashboard template
+    // }
 
     @GetMapping("/front-desk-dashboard")
     public String frontDeskDashboard() {

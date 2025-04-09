@@ -42,4 +42,11 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
        "WHERE p.classId = :classId")
         Optional<Program> findProgramWithInstructor(@Param("classId") Integer classId);
 
+    @Query("SELECT p FROM Program p " +
+        "JOIN FETCH p.teaches t " +
+        "JOIN FETCH t.staff s " +
+        "WHERE s.staffId = :staffId")
+        List<Program> findProgramsByInstructor(@Param("staffId") Integer staffId);
+
+
 }

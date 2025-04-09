@@ -50,15 +50,21 @@ public class MySimpleUrlAuthenticationSuccessHandler
 
     //maps the user to target url
     protected String determineTargetUrl(final Authentication authentication) {
-
+        System.out.println("Authentication authorities: " + authentication.getAuthorities());
+    
+        
         Map<String, String> roleTargetUrlMap = new HashMap<>();
         roleTargetUrlMap.put("ROLE_USER", "/user-dashboard"); 
         roleTargetUrlMap.put("ROLE_ADMIN", "/admin-dashboard");
+        roleTargetUrlMap.put("ROLE_INSTRUCTOR", "/staff/instructor-dashboard");
+        roleTargetUrlMap.put("ROLE_FRONT-DESK", "/front-desk-dashboard");
 
         final Collection<? extends GrantedAuthority> authorities = authentication.getAuthorities();
         for (final GrantedAuthority grantedAuthority : authorities) {
             String authorityName = grantedAuthority.getAuthority();
             if(roleTargetUrlMap.containsKey(authorityName)) {
+                System.out.println("Redirecting to: " + roleTargetUrlMap.get(authorityName));
+            
                 return roleTargetUrlMap.get(authorityName);
             }
         }

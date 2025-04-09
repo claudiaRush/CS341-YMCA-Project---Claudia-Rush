@@ -1,13 +1,20 @@
 package com.ymca.services;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import com.ymca.models.Program;
 import com.ymca.models.Staff;
+import com.ymca.models.Teaches;
+import com.ymca.models.User;
+import com.ymca.repositories.ProgramRepository;
 import com.ymca.repositories.StaffRepository;
+import com.ymca.repositories.TeachesRepository;
 
 //Handle login and Staff data retrieval
 @Service
@@ -15,6 +22,13 @@ public class StaffService {
 
     @Autowired
     private StaffRepository staffRepository;
+
+    @Autowired
+    private ProgramRepository programRepository;
+
+    @Autowired
+    private TeachesRepository teachesRepository;
+
 
     private final PasswordEncoder passwordEncoder;
     
@@ -58,5 +72,18 @@ public class StaffService {
 
     public void updateStaff(Staff staff) {
         staffRepository.save(staff);
+    }
+
+    public List<Program> getProgramsForInstructor(Integer staffId) {
+        List<Program> programs = programRepository.findProgramsByInstructor(staffId); // Fetch programs by instructor
+        for (Program program : programs) {
+            List<Teaches> teachesList = teachesRepository.findById_ClassId(program.getClassId());
+            String instructorName = null;
+            if (!teachesList.isEmpty()) {
+                Staff instructor = teachesList.get(0).getStaff();  // Get the instructor
+                instructorName = instructor.getFirstName() + " " + instructor.getLastName(); // Build instructor's name
+            }
+        }
+        return programs;
     }
 }

@@ -1,9 +1,14 @@
 package com.ymca.controllers;
 
+import java.util.List;
 import java.util.Optional;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -11,22 +16,25 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
 
+import com.ymca.models.Program;
 import com.ymca.models.Staff;
+import com.ymca.services.ProgramService;
 import com.ymca.services.StaffService;
 
 
-@RestController
-@RequestMapping("/api/staff/update")
+// @RestController
+// @RequestMapping("/api/staff/update")
+@Controller // Use @Controller for Thymeleaf templates
+@RequestMapping("/staff") 
 //handle login and registration requests
 public class StaffController {
 
-    private final StaffService staffService;
+    @Autowired
+    private StaffService staffService;
 
-    public StaffController(StaffService staffService) {
-        this.staffService = staffService;
-    }
+    @Autowired
+    private ProgramService programService;
 
     // Login endpoint
     @PostMapping("/login")
@@ -51,5 +59,25 @@ public class StaffController {
     public ResponseEntity<String> updateStaff(@RequestBody Staff staff) {
         staffService.updateStaff(staff);
         return ResponseEntity.ok("Staff updated successfully");
+    }
+    
+    @GetMapping("/instructor-dashboard")
+    public String getInstructorDashboard(Authentication authentication, Model model) {
+        System.out.println("Getting dashboard...");
+        String username = authentication.getName();
+        Optional<Staff> staff = staffService.findByUsername(username); 
+    
+        if (staff.isPresent() && staff.get().isInstructor()) {
+            Staff instructor = staff.get();
+    
+            List<Program> programs = staffService.getProgramsForInstructor(instructor.getStaffId());
+            System.out.println("Programs found: " + programs.size());
+            model.addAttribute("programs", programs);
+            model.addAttribute("instructorName", instructor.getFirstName() + " " + instructor.getLastName());
+    
+            return "instructor-dashboard";
+        }
+    
+        return "redirect:/home";
     }
 }
