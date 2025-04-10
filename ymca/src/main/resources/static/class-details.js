@@ -46,8 +46,8 @@ document.addEventListener("DOMContentLoaded", function () {
                     const cancelButton = document.getElementById("delete");
                     cancelButton.addEventListener('click', function(){
                         if (confirm("Are you sure you want to cancel this class?")) {
-                            fetch(`/programs/${classId}`, {
-                                method: "DELETE",
+                            fetch(`/programs/${classId}/cancel`, {
+                                method: "PUT",
                                 headers: {
                                     "Content-Type": "application/json",
                                     "X-XSRF-TOKEN": csrfToken

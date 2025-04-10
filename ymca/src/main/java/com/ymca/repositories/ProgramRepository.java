@@ -25,10 +25,10 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
     void cancelClass(@Param("classId") Integer classId);
 
     @Query("SELECT p from Program p WHERE p.location = :location AND p.classDate = :classDate " +
-            "AND p.time = :time")
+            "AND p.time = :time AND p.className NOT LIKE 'CANCELLED%'")
     List<Program> findConflictingPrograms(@Param("location") String location, @Param("classDate") String classDate, @Param("time") String time);
 
-    @Query("SELECT p FROM Program p WHERE p.classDate >= :currentDate ORDER BY p.classDate ASC")
+    @Query("SELECT p FROM Program p WHERE p.className NOT LIKE 'CANCELLED%' AND p.classDate >= :currentDate ORDER BY p.classDate ASC")
     List<Program> findUpcomingPrograms(@Param("currentDate") String currentDate);
 
     @Modifying
@@ -39,16 +39,24 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
     @Query("SELECT p FROM Program p " +
        "JOIN FETCH p.teaches t " +
        "JOIN FETCH t.staff s " + 
-       "WHERE p.classId = :classId")
+       "WHERE p.classId = :classId " +
+       "AND p.className NOT LIKE 'CANCELLED%'")
         Optional<Program> findProgramWithInstructor(@Param("classId") Integer classId);
 
     @Query("SELECT p FROM Program p " +
         "JOIN FETCH p.teaches t " +
         "JOIN FETCH t.staff s " +
-        "WHERE s.staffId = :staffId")
+        "WHERE s.staffId = :staffId " +
+        "AND p.className NOT LIKE 'CANCELLED%'")
         List<Program> findProgramsByInstructor(@Param("staffId") Integer staffId);
 
-@Query("SELECT p FROM Program p JOIN p.enrollments e JOIN e.user u WHERE u.username = :username AND p.classDate > :currentDate")
+@Query("SELECT p FROM Program p JOIN p.enrollments e JOIN e.user u WHERE p.className NOT LIKE 'CANCELLED%' AND u.username = :username AND p.classDate > :currentDate")
     List<Program> findUpcomingProgramsForUser(@Param("username") String username, @Param("currentDate") String currentDate);
 
+    @Query("SELECT p FROM Program p JOIN p.enrollments e JOIN e.user u WHERE u.username = :username AND p.className LIKE 'CANCELLED%'")
+List<Program> findCancelledProgramsByUser(@Param("username") String username);
+
+
 }
+
+

@@ -22,7 +22,7 @@
 
         <section>
             <h1>Register for Class</h1>
-            <div>
+            <div th:if="${program != null}"> 
                 <h2>Confirm your registration</h2>
                 <p><strong>Class Name:</strong> <span th:text="${program.className}"></span></p>
                 <p><strong>Description:</strong> <span th:text="${program.description}"></span></p>

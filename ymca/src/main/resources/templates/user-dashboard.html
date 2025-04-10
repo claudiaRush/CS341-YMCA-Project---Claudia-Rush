@@ -23,6 +23,16 @@
         </header>
 
         <section>
+            <div th:if="${cancelledPrograms != null and !#lists.isEmpty(cancelledPrograms)}" class="cancelled-banner" id="cancelled-banner">
+                <h3>Important Notice!</h3>
+                <ul id="cancel-message">
+                    <li th:each="program : ${cancelledPrograms}">
+                        <span th:text="'The class ' + ${program.className.replace('CANCELLED: ', '')} + ' on ' + ${program.classDate} + ' has been cancelled.'"></span>
+                    </li>
+                </ul>
+                <button id="dismiss-banner" type="button">Dismiss</button>
+            </div>
+            
             <h1>My Schedule</h1>
             <div th:if="${param.success == 'true'}" class="success-message">
                 <p>Registration successful! You are now registered for the class.</p>
@@ -45,7 +55,19 @@
 
         <section>
             <h1>Available Programs</h1>
-            <div id="display-programs"></div> <!-- For displaying upcoming programs -->
+            <div id="display-programs">
+                <div th:each="program : ${availablePrograms}">
+                    <div class="program-card">
+                        <h3 th:text="${program.className}"></h3>
+                        <p><strong>Date:</strong> <span th:text="${program.classDate}"></span></p>
+                        <p><strong>Time:</strong> <span th:text="${program.time}"></span></p>
+                        <form th:action="@{/user/register}" method="post">
+                            <input type="hidden" name="id" th:value="${program.classId}" />
+                            <button type="submit">Register</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
         </section>
     </body>
 </html>

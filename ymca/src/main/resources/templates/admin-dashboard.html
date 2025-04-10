@@ -54,11 +54,32 @@
                         </select></td>
                     </tr>
                     <tr>
-                        <td><label for="date">Dates:</label></td>
-                        <td><div id="date-container">
-                            <input type="date" th:name="classDate" class="date-picker" required>
-                        </div>
-                        <button type="button" id="add-date">Add Another Date</button></td>
+                        <td><label for="start-date">Start Date:</label></td>
+                        <td><input type="date" id="start-date" name="startDate" class="date-picker" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="end-date">End Date:</label></td>
+                        <td><input type="date" id="end-date" name="endDate" class="date-picker" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="days-of-week">Days of the Week:</label></td>
+                        <td>
+                            <input type="checkbox" id="monday" name="daysOfWeek" value="Monday"> Monday
+                            <input type="checkbox" id="tuesday" name="daysOfWeek" value="Tuesday"> Tuesday
+                            <input type="checkbox" id="wednesday" name="daysOfWeek" value="Wednesday"> Wednesday
+                            <input type="checkbox" id="thursday" name="daysOfWeek" value="Thursday"> Thursday
+                            <input type="checkbox" id="friday" name="daysOfWeek" value="Friday"> Friday
+                            <input type="checkbox" id="saturday" name="daysOfWeek" value="Saturday"> Saturday
+                            <input type="checkbox" id="sunday" name="daysOfWeek" value="Sunday"> Sunday
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><label for="dates">Selected Dates:</label></td>
+                        <td>
+                            <ul id="selected-dates-list">
+                                <!-- Selected dates will be displayed here -->
+                            </ul>
+                        </td>
                     </tr>
                     <tr>
                         <td><label for="startTime">Start Time:</label></td>
@@ -67,7 +88,8 @@
                     <tr>
                         <td><label for="location">Location:</label></td>
                         <td><select th:name="location" id="location" required>
-                            <option value="Pool">Pool</option>
+                            <option value="Pool East">Pool East</option>
+                            <option value="Pool West">Pool West</option>
                             <option value="Arobics Room">Arobics Room</option>
                             <!-- add more later -->
                         </select></td>
@@ -106,8 +128,9 @@
         <section>
             <h1>Current Programs</h1>
             <div id="program-list">
-
+                
             </div>
+            
         </section>
     </body>
 </html>

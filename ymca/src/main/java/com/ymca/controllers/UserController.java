@@ -16,7 +16,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.ymca.models.Program;
 import com.ymca.models.User;
@@ -67,11 +66,18 @@ public String login(@RequestParam String username, @RequestParam String password
         String username = authentication.getName();
         List<Program> upcomingPrograms = userService.getUpcomingProgramsForUser(username);
 
+        List<Program> cancelledPrograms = userService.getCancelledProgramsForUser(username);
+
         System.out.println("Upcoming Programs: " + upcomingPrograms);
 
         // Add the list of upcoming programs to the model
         model.addAttribute("upcomingPrograms", upcomingPrograms);
+        model.addAttribute("cancelledPrograms", cancelledPrograms);
         model.addAttribute("username", username);
+
+        if (model.containsAttribute("availablePrograms")) {
+            model.addAttribute("availablePrograms", model.asMap().get("availablePrograms"));
+        }
 
         return "user-dashboard";
     }
@@ -113,22 +119,34 @@ public String login(@RequestParam String username, @RequestParam String password
 
     // Handle the actual registration of the user for the class
     @PostMapping("/register")
-    public String registerUserForProgram(@RequestParam("id") Integer classId, Authentication authentication, RedirectAttributes redirectAttributes) {
+    public String registerUserForProgram(@RequestParam("id") int classId, Authentication authentication, Model model) {
         String username = authentication.getName();
-        boolean isRegistered = userService.registerUserToProgram(username, classId);  // logic to enroll the user
+        
+        // Register the user for the class
+        boolean isRegistered = userService.registerUserToProgram(username, classId);
+        
+        // Fetch the updated list of available programs
+        List<Program> availablePrograms = userService.getUpcomingProgramsForUser(username);
 
-        // Fetch the updated list of programs for the user
+        // Fetch the updated list of upcoming programs (for "My Schedule")
         List<Program> upcomingPrograms = userService.getUpcomingProgramsForUser(username);
 
-        // Add the updated programs to the redirectAttributes to pass it back to the view
-        redirectAttributes.addFlashAttribute("upcomingPrograms", upcomingPrograms);
+        // Fetch any cancelled programs
+        List<Program> cancelledPrograms = userService.getCancelledProgramsForUser(username);
 
-        // Redirect based on registration success or failure
+        // Add updated data to the model
+        model.addAttribute("availablePrograms", availablePrograms);
+        model.addAttribute("upcomingPrograms", upcomingPrograms);
+        model.addAttribute("cancelledPrograms", cancelledPrograms);
+
+        // Redirect to dashboard page
         if (isRegistered) {
-            return "redirect:/user-dashboard?success=true";  // Redirect after successful registration
+            model.addAttribute("registrationSuccess", true);  // Add success flag for display
         } else {
-            return "redirect:/user-dashboard?error=true";  // Handle error (e.g., already enrolled)
+            model.addAttribute("registrationError", true);  // Add error flag for display
         }
-        }
+
+        return "user-dashboard";  // Return to the same page without redirect
+}
 
 }

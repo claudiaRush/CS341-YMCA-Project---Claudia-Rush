@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
@@ -101,10 +102,17 @@ public class ProgramController {
         return "class-details"; // will resolve to class-details.html
     }
 
-    @DeleteMapping("/programs/{classId}")
-    public ResponseEntity<Void> deleteProgram(@PathVariable Integer classId) {
-        programService.deleteProgram(classId);  // implement this in the service
+    // @DeleteMapping("/programs/{classId}")
+    // public ResponseEntity<Void> deleteProgram(@PathVariable Integer classId) {
+    //     programService.deleteProgram(classId);  // implement this in the service
+    //     return ResponseEntity.ok().build();
+    // }
+
+    @PutMapping("/programs/{classId}/cancel")
+    public ResponseEntity<Void> cancelProgram(@PathVariable Integer classId) {
+        programService.cancelProgram(classId); // make sure this exists in your service
         return ResponseEntity.ok().build();
     }
+
 
 }

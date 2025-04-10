@@ -109,4 +109,9 @@ public class ProgramService {
         return roster; // Return the roster of users
     }
 
+    public void cancelProgram(Integer classId) {
+        programRepository.cancelClass(classId);
+    }
+    
+
 }

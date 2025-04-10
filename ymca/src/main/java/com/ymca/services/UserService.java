@@ -122,13 +122,19 @@ public class UserService {
         enrollment.setProgram(program);
 
         enrollmentRepository.save(enrollment);
+    
         return true;
     }
 
     public List<Program> getUpcomingProgramsForUser(String username) {
         String currentDate = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
         return programRepository.findUpcomingProgramsForUser(username, currentDate);
-    }
+    }    
 
+    public List<Program> getCancelledProgramsForUser(String username) {
+        // Assuming you have an 'Enrollment' table that links Users to Programs
+        return programRepository.findCancelledProgramsByUser(username);
+    }
+    
     
 }
