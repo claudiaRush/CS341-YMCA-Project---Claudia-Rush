@@ -17,6 +17,7 @@ import com.ymca.models.EnrollmentId;
 import com.ymca.models.Program;
 import com.ymca.models.User;
 import com.ymca.repositories.EnrollmentRepository;
+import com.ymca.repositories.ProgramRepository;
 import com.ymca.repositories.UserRepository;
 
 //Handle login and User data retrieval
@@ -28,6 +29,9 @@ public class UserService {
 
     @Autowired
     private ProgramService programService;
+
+    @Autowired
+    private ProgramRepository programRepository;
 
     @Autowired
     private EnrollmentRepository enrollmentRepository;
@@ -95,7 +99,7 @@ public class UserService {
 
     public boolean registerUserToProgram(String username, Integer classId) {
         Optional<User> optionalUser = userRepository.findByUsername(username);
-        Program program = programService.getProgram(classId); // This returns Program, not Optional
+        Program program = programService.getProgram(classId);
 
         if (optionalUser.isEmpty() || program == null) {
             return false;
@@ -120,5 +124,11 @@ public class UserService {
         enrollmentRepository.save(enrollment);
         return true;
     }
+
+    public List<Program> getUpcomingProgramsForUser(String username) {
+        String currentDate = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+        return programRepository.findUpcomingProgramsForUser(username, currentDate);
+    }
+
     
 }

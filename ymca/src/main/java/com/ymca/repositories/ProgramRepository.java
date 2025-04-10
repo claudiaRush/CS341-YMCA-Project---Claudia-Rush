@@ -48,5 +48,7 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
         "WHERE s.staffId = :staffId")
         List<Program> findProgramsByInstructor(@Param("staffId") Integer staffId);
 
+@Query("SELECT p FROM Program p JOIN p.enrollments e JOIN e.user u WHERE u.username = :username AND p.classDate > :currentDate")
+    List<Program> findUpcomingProgramsForUser(@Param("username") String username, @Param("currentDate") String currentDate);
 
 }

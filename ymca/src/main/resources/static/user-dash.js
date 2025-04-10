@@ -6,6 +6,11 @@ document.addEventListener("DOMContentLoaded", () => {
         })
         .then(programs => {
             const container = document.getElementById("display-programs");
+            if (!container) {
+                console.error("Display programs container not found.");
+                return;
+            }
+
             container.innerHTML = "";  // Clear any existing content
 
             if (programs.length === 0) {
@@ -39,33 +44,3 @@ document.addEventListener("DOMContentLoaded", () => {
             console.error("Error loading programs:", error);
         });
 });
-
-
-// function registerForClass(classId) {
-
-//     console.log("Registering for class ID:", classId);
-
-//     // Perform the class registration via POST request to the correct endpoint
-//     fetch(`/user/register?id=${classId}`, {
-//         method: "POST",
-//         headers: {
-//             "Content-Type": "application/json",
-//             "X-XSRF-TOKEN": csrfToken
-//         },
-//         body: JSON.stringify({ classId }) // Send classId in the body
-//     })
-//     .then(res => {
-//         if (res.ok) {
-//             document.getElementById("registration-message").innerText = "Successfully registered for the class!";
-//             setTimeout(() => {
-//                 window.location.href = "/user-dashboard";  // Redirect to user dashboard after registration
-//             }, 1500);
-//         } else {
-//             alert("Failed to register for the class.");
-//         }
-//     })
-//     .catch(error => {
-//         console.error("Error registering for the class:", error);
-//         alert("Error occurred while registering for the class.");
-//     });
-// }

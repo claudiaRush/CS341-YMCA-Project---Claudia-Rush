@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.ymca.models.Program;
 import com.ymca.models.User;
@@ -44,16 +45,6 @@ public String login(@RequestParam String username, @RequestParam String password
     return user.map(u -> "Login successful!").orElse("Invalid username or password");
 }
 
-    // Register endpoint
-    // @PostMapping("/register")
-    // public String register(@RequestParam String username, @RequestParam String email, @RequestParam String password,
-    //     @RequestParam String firstName, @RequestParam String lastName, @RequestParam LocalDate birthdate) {
-    //     // Save user to database
-    //     userService.registerUser(username, password, email, firstName, lastName, birthdate);
-
-    //     return "redirect:/home";  // Redirect to home/login page after successful registration
-    // }
-
     // Get user by ID endpoint
     @GetMapping("/{id}")
     public Optional<User> getUserById(@PathVariable int id) {
@@ -68,6 +59,21 @@ public String login(@RequestParam String username, @RequestParam String password
     @PutMapping("/update")
     public void updateUser(@RequestBody User user) {
         userService.updateUser(user);
+    }
+
+    @GetMapping("/user-dashboard")
+    public String showUserSchedule(Model model, Authentication authentication, @RequestParam(required = false) String success) {
+        
+        String username = authentication.getName();
+        List<Program> upcomingPrograms = userService.getUpcomingProgramsForUser(username);
+
+        System.out.println("Upcoming Programs: " + upcomingPrograms);
+
+        // Add the list of upcoming programs to the model
+        model.addAttribute("upcomingPrograms", upcomingPrograms);
+        model.addAttribute("username", username);
+
+        return "user-dashboard";
     }
 
     @GetMapping("/upcoming-programs")
@@ -107,10 +113,22 @@ public String login(@RequestParam String username, @RequestParam String password
 
     // Handle the actual registration of the user for the class
     @PostMapping("/register")
-    public String registerUserForProgram(@RequestParam("id") Integer id, Authentication authentication) {
+    public String registerUserForProgram(@RequestParam("id") Integer classId, Authentication authentication, RedirectAttributes redirectAttributes) {
         String username = authentication.getName();
-        userService.registerUserToProgram(username, id);  // logic to enroll the user
-        return "redirect:/user/upcoming-programs?success";  // Redirect after successful registration
-    }
+        boolean isRegistered = userService.registerUserToProgram(username, classId);  // logic to enroll the user
+
+        // Fetch the updated list of programs for the user
+        List<Program> upcomingPrograms = userService.getUpcomingProgramsForUser(username);
+
+        // Add the updated programs to the redirectAttributes to pass it back to the view
+        redirectAttributes.addFlashAttribute("upcomingPrograms", upcomingPrograms);
+
+        // Redirect based on registration success or failure
+        if (isRegistered) {
+            return "redirect:/user-dashboard?success=true";  // Redirect after successful registration
+        } else {
+            return "redirect:/user-dashboard?error=true";  // Handle error (e.g., already enrolled)
+        }
+        }
 
 }

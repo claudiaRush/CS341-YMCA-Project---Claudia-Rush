@@ -37,7 +37,7 @@ public class SecurityConfig{
             .authorizeHttpRequests(authz -> authz
                 .requestMatchers("/home.css", "/home", "/", "/static/**", "/css/**", "/js/**", "/login").permitAll()  // Allow access to login and home pages
                 .requestMatchers("/admin-dashboard", "/addProgram", "/class-details", "/admin.css").hasRole("ADMIN")
-                .requestMatchers("/user-dashboard", "/user/register/**", "/user/register-class").hasRole("USER")
+                .requestMatchers("/user-dashboard", "/user/register/**", "/user/register-class", "/user/user-dashboard").hasRole("USER")
                 .requestMatchers("/instructor-dashboard", "/class-roster", "/staff/roster/**").hasRole("INSTRUCTOR")
                 .anyRequest().authenticated()  // Require authentication for other pages
             )

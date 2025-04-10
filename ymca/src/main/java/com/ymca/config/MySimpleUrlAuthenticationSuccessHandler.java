@@ -54,7 +54,7 @@ public class MySimpleUrlAuthenticationSuccessHandler
     
         
         Map<String, String> roleTargetUrlMap = new HashMap<>();
-        roleTargetUrlMap.put("ROLE_USER", "/user-dashboard"); 
+        roleTargetUrlMap.put("ROLE_USER", "/user/user-dashboard"); 
         roleTargetUrlMap.put("ROLE_ADMIN", "/admin-dashboard");
         roleTargetUrlMap.put("ROLE_INSTRUCTOR", "/staff/instructor-dashboard");
         roleTargetUrlMap.put("ROLE_FRONT-DESK", "/front-desk-dashboard");

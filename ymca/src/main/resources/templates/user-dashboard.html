@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-    <html>
-        <head>
-            <script src="/user-dash.js"></script>
-            <link rel="stylesheet" href="/home.css">
-            <title>Participant Dashboard</title>
-            <meta name="csrf-token" th:content="${_csrf.token}" />
-            
-        </head>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <script th:src="@{/user-dash.js}" defer></script> <!-- Only on dashboard page -->
+        <link rel="stylesheet" href="/home.css">
+        <title>Participant Dashboard</title>
+        <meta name="csrf-token" th:content="${_csrf.token}" />
+    </head>
     <body>
         <header>
             <a href="#"><div class="ymca"></div></a>
@@ -25,11 +24,28 @@
 
         <section>
             <h1>My Schedule</h1>
-            <div id="user-schedule"></div>
+            <div th:if="${param.success == 'true'}" class="success-message">
+                <p>Registration successful! You are now registered for the class.</p>
+            </div>
+            
+            <div th:if="${upcomingPrograms != null and !#lists.isEmpty(upcomingPrograms)}">
+                <ul>
+                    <li th:each="program : ${upcomingPrograms}">
+                        <p><strong>Class Name:</strong> <span th:text="${program.className}"></span></p>
+                        <p><strong>Date:</strong> <span th:text="${program.classDate}"></span></p>
+                        <p><strong>Time:</strong> <span th:text="${program.time}"></span></p>
+                        <p><strong>Location:</strong> <span th:text="${program.location}"></span></p>
+                    </li>
+                </ul>
+            </div>
+            <div th:if="${upcomingPrograms == null or #lists.isEmpty(upcomingPrograms)}">
+                <p>You have no upcoming programs.</p>
+            </div>
         </section>
+
         <section>
             <h1>Available Programs</h1>
-            <div id="display-programs"></div>
+            <div id="display-programs"></div> <!-- For displaying upcoming programs -->
         </section>
     </body>
 </html>
