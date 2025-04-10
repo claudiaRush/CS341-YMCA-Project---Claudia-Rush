@@ -1,43 +1,29 @@
 package com.ymca.models;
 
-import jakarta.persistence.*;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.MapsId;
+import lombok.Getter;
+import lombok.Setter;
 
 @Entity
+@Getter
+@Setter
 public class Enrollment {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer enrollmentId;
+    @EmbeddedId
+    private EnrollmentId id;
 
     @ManyToOne
-    @JoinColumn(name = "ClassId")  // Foreign key for Program
+    @MapsId("classId")
+    @JoinColumn(name = "ClassId", insertable = false, updatable = false)
     private Program program;
 
     @ManyToOne
-    @JoinColumn(name = "UserId")  // Foreign key for User
+    @MapsId("userId")
+    @JoinColumn(name = "UserId", insertable = false, updatable = false)
     private User user;
 
-    public Integer getEnrollmentId() {
-        return enrollmentId;
-    }
-
-    public void setEnrollmentId(Integer enrollmentId) {
-        this.enrollmentId = enrollmentId;
-    }
-
-    public Program getProgram() {
-        return program;
-    }
-
-    public void setProgram(Program program) {
-        this.program = program;
-    }
-
-    public User getUser() {
-        return user;
-    }
-
-    public void setUser(User user) {
-        this.user = user;
-    }
 }

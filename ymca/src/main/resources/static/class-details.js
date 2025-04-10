@@ -10,12 +10,24 @@ document.addEventListener("DOMContentLoaded", function () {
             fetch(`/programs/${classId}`)
                 .then(response => response.json())
                 .then(program => {
-                    const programDetails = document.getElementById("program-details");
 
-                    // const instructorName = program.teaches && program.teaches[0] && program.teaches[0].staff 
-                    // ? `${program.teaches[0].staff.firstName} ${program.teaches[0].staff.lastName}` 
-                    // : 'Unknown';
-                    // console.log("Instructor Name:", instructorName);
+                    console.log("Class ID:", classId);
+
+                    //for registration
+                    const registerButton = document.getElementById("register");
+                    if (registerButton) {
+                        registerButton.addEventListener("click", function() {
+                            console.log("Button clicked");
+                            // Simulate the registration process
+                            alert("Registering for class");
+                        });
+                    } else {
+                        console.error("Register button not found!");
+                    }
+    
+                    console.log("Class ID retrieved:", classId);
+
+                    const programDetails = document.getElementById("program-details");
                     
                     programDetails.innerHTML = `
                         <h3>${program.className}</h3>
@@ -57,9 +69,37 @@ document.addEventListener("DOMContentLoaded", function () {
                             });
                         }
                     });
+
                 })
                 .catch(error => {
                     console.error("Error fetching program details:", error);
                 });
         }
 });
+
+function registerForClass(classId) {
+    console.log("Registering for class ID:", classId);
+
+    fetch(`/user/register/${classId}`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "X-XSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+        }
+    })
+    .then(res => {
+        if (res.ok) {
+            document.getElementById("registration-message").innerText = "Successfully registered for the class!";
+            // Optionally redirect the user to another page after successful registration
+            setTimeout(() => {
+                window.location.href = "/user-dashboard";  // Redirect to user dashboard or another page
+            }, 1500);
+        } else {
+            alert("Failed to register for the class.");
+        }
+    })
+    .catch(error => {
+        console.error("Error registering for the class:", error);
+        alert("Error occurred while registering for the class.");
+    });
+}

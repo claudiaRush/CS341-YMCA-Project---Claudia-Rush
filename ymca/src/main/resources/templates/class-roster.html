@@ -7,28 +7,24 @@
         <div>
             <h2>Class Roster</h2>
         
-            <h3>Roster for Class ID: ${classId}</h3>
-        
-            <table>
+            <h3>Roster for Class "[[${className}]]"</h3>
+            <div th:if="${#lists.isEmpty(roster)}">
+                <p>No students enrolled in this class yet.</p>
+            </div>
+            <table th:unless="${#lists.isEmpty(roster)}">
                 <thead>
                     <tr>
                         <th>Member Name</th>
-                        <th>Email</th>
-                        <th>Phone Number</th>
                         <!-- Add other columns as needed -->
                     </tr>
                 </thead>
                 <tbody>
                     <tr th:each="user : ${roster}">
                         <td th:text="${user.firstName} + ' ' + ${user.lastName}"></td>
-                        <td th:text="${user.email}"></td>
-                        <td th:text="${user.phoneNumber}"></td>
-                        <!-- Add other fields as needed -->
                     </tr>
                 </tbody>
             </table>
         
-            <!-- Optionally, add a back button -->
             <a href="#" onclick="window.history.back()">Back to Dashboard</a>
         </div>
         

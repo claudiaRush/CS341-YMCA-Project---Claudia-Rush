@@ -19,7 +19,7 @@
                 <p th:text="'Time: ' + ${program.time}">Program Time</p>
                 <p th:text="'Location: ' + ${program.location}">Program Location</p>
 
-                <a th:href="@{'/roster/' + ${program.classId}}" class="btn btn-primary">View Roster</a>
+                <a th:href="@{'/staff/roster/' + ${program.classId}}" class="btn btn-primary">View Roster</a>
             </div>
             <div th:if="${#lists.isEmpty(programs)}">
                 <p>You are not currently teaching any programs.</p>

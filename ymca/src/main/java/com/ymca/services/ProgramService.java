@@ -4,7 +4,6 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -16,8 +15,10 @@ import com.ymca.models.Program;
 import com.ymca.models.Staff;
 import com.ymca.models.Teaches;
 import com.ymca.models.User;
+import com.ymca.repositories.EnrollmentRepository;
 import com.ymca.repositories.ProgramRepository;
 import com.ymca.repositories.TeachesRepository;
+
 
 @Service
 public class ProgramService {
@@ -27,6 +28,9 @@ public class ProgramService {
     
     @Autowired
     private TeachesRepository teachesRepository;
+
+    @Autowired
+    private EnrollmentRepository enrollmentRepository;
 
     // Get a program by ID
     public Program getProgram(int classId) {
@@ -95,18 +99,14 @@ public class ProgramService {
     }
 
     public List<User> getRosterForClass(int classId) {
-    // Fetch the program by classId
-        Program program = programRepository.findById(classId).orElse(null);
-        
-        // If the program exists, get the users from the enrollments
-        if (program != null) {
-            return program.getEnrollments().stream()
-                    .map(Enrollment::getUser) // Get the user from each enrollment
-                    .collect(Collectors.toList());
-        }
-        
-        return new ArrayList<>();
-    }
+        List<Enrollment> enrollments = enrollmentRepository.findById_ClassId(classId);
 
+        // Extract the list of users from the enrollments
+        List<User> roster = enrollments.stream()
+                                       .map(Enrollment::getUser)  // Get the User from each Enrollment
+                                       .collect(Collectors.toList()); // Collect them into a list
+
+        return roster; // Return the roster of users
+    }
 
 }

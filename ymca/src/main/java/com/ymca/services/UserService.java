@@ -12,8 +12,11 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import com.ymca.models.Enrollment;
+import com.ymca.models.EnrollmentId;
 import com.ymca.models.Program;
 import com.ymca.models.User;
+import com.ymca.repositories.EnrollmentRepository;
 import com.ymca.repositories.UserRepository;
 
 //Handle login and User data retrieval
@@ -22,6 +25,12 @@ public class UserService {
 
     @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    private ProgramService programService;
+
+    @Autowired
+    private EnrollmentRepository enrollmentRepository;
 
     private final PasswordEncoder passwordEncoder;
 
@@ -84,5 +93,32 @@ public class UserService {
         userRepository.save(user);
     }
 
+    public boolean registerUserToProgram(String username, Integer classId) {
+        Optional<User> optionalUser = userRepository.findByUsername(username);
+        Program program = programService.getProgram(classId); // This returns Program, not Optional
+
+        if (optionalUser.isEmpty() || program == null) {
+            return false;
+        }
+
+        User user = optionalUser.get();
+
+        EnrollmentId enrollmentId = new EnrollmentId();
+        enrollmentId.setUserId(user.getUserId());
+        enrollmentId.setClassId(classId);
+
+        boolean alreadyEnrolled = enrollmentRepository.existsById(enrollmentId);
+        if (alreadyEnrolled) {
+            return false; // Already registered
+        }
+
+        Enrollment enrollment = new Enrollment();
+        enrollment.setId(enrollmentId);
+        enrollment.setUser(user);
+        enrollment.setProgram(program);
+
+        enrollmentRepository.save(enrollment);
+        return true;
+    }
     
 }

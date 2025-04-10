@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Class Registration</title>
+        <link rel="stylesheet" href="/home.css">
+    </head>
+    <body>
+        <header>
+            <a href="#"><div class="ymca"></div></a>
+            <a href="#">YMCA</a>
+            <nav>
+                <ul>
+                    <li><a href="#">Add a Program</a></li>
+                    <li><a href="#">Manage Staff</a></li>
+                </ul>
+                <form th:action="@{/logout}" method="POST"> 
+                    <input type="submit" value="Sign Out"/> 
+                 </form>
+            </nav>
+        </header>
+
+        <section>
+            <h1>Register for Class</h1>
+            <div>
+                <h2 th:text="${program.className}">Class Name</h2> <!-- Display class name -->
+                <p th:text="${program.description}">Class Description</p> <!-- Display class description -->
+                <p><strong>Date:</strong> <span th:text="${program.classDate}">Date</span></p> <!-- Display class date -->
+                <p><strong>Time:</strong> <span th:text="${program.time}">Time</span></p> <!-- Display class time -->
+                <form th:action="@{/user/register}" method="POST">
+                    <input type="hidden" name="id" th:value="${program.classId}" />
+                    <button type="submit">Submit Registration</button>
+                </form>
+            </div>
+            <div id="registration-message"></div>
+        </section>
+
+        <script th:src="@{/user-dash.js}" defer></script>
+    </body>
+</html>

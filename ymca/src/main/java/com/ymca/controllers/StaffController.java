@@ -84,17 +84,23 @@ public class StaffController {
     }
 
     @GetMapping("/roster/{classId}")
-    public String viewRoster(@PathVariable int classId, Model model) {
-        // Fetch the roster for the class
-        List<User> roster = programService.getRosterForClass(classId); // Get the roster using the service
+    public String viewRoster(@PathVariable Integer classId, Model model) {
+        System.out.println("Inside viewRoster with classId: " + classId);
 
-        // Add the roster to the model
-        model.addAttribute("roster", roster);
-        model.addAttribute("classId", classId); // Pass the classId to the view
+        Program program = programService.getProgram(classId);
+       
+        if (program != null) {
 
-        // Return the roster view
-        return "class-roster"; // Create this view to display the roster
+            List<User> roster = programService.getRosterForClass(classId);
+
+            model.addAttribute("roster", roster);
+            model.addAttribute("className", program.getClassName()); // or .getClassName(), whatever your field is called
+            model.addAttribute("classId", classId); // still pass this if needed
+
+            return "class-roster";
+        }
+
+        return "redirect:/staff/instructor-dashboard";
     }   
-
 
 }

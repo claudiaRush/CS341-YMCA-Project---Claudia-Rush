@@ -1,8 +1,13 @@
 package com.ymca.controllers;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -10,41 +15,29 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.ResponseBody;
 
+import com.ymca.models.Program;
 import com.ymca.models.User;
+import com.ymca.services.ProgramService;
 import com.ymca.services.UserService;
 
-@RestController
-@RequestMapping("/api/users/update")
+@Controller
+//@RequestMapping("/api/users/update")
+@RequestMapping("/user")
 //handle login and registration requests
 public class UserController {
 
-    private final UserService userService;
+    @Autowired
+    private UserService userService;
 
-    public UserController(UserService userService) {
-        this.userService = userService;
-    }
+    @Autowired
+    private ProgramService programService;
 
-// 
-// Login endpoint
-// @PostMapping("/login")
-// public String login(@RequestParam String username, @RequestParam String password) {
-//     Optional<User> userOptional = userService.findByUsername(username);
+    // public UserController(UserService userService) {
+    //     this.userService = userService;
+    // }
 
-//     if (userOptional.isEmpty()) {
-//         return "Invalid username"; // First check: username does not exist
-//     }
-
-//     User user = userOptional.get();
-    
-//     if (!user.getPassword().equals(password)) {
-//         return "Invalid password"; // Second check: password is incorrect
-//     }
-
-//     return "Login successful!"; // If both checks pass, return success
-// }
-// old
 @PostMapping("/login")
 public String login(@RequestParam String username, @RequestParam String password) {
     Optional<User> user = userService.validateUser(username, password);
@@ -76,4 +69,48 @@ public String login(@RequestParam String username, @RequestParam String password
     public void updateUser(@RequestBody User user) {
         userService.updateUser(user);
     }
+
+    @GetMapping("/upcoming-programs")
+    @ResponseBody
+    public List<Program> getUpcomingPrograms() {
+        return programService.findUpcomingPrograms(); // Make sure this method returns a list of programs
+    }
+
+    @GetMapping("/program-details/{id}")
+    public String viewProgramDetails(@PathVariable int id, Model model) {
+        Program program = programService.getProgram(id);
+        if (program != null) {
+            model.addAttribute("program", program);
+            return "program-details";
+        } else {
+            return "redirect:/user/upcoming-programs";
+        }
+    }
+
+    @GetMapping("/register-class")
+    public String showClassRegistrationPage(@RequestParam("id") int classId, Model model) {
+        Program program = programService.getProgram(classId);
+        
+        if (program == null) {
+            System.out.println("No program found with classId: " + classId);
+            // Handle the case where the class is not found (optional: redirect or show error page)
+            return "error-page"; // You can create a custom error page template
+        }
+
+        // Add the class details to the model
+        model.addAttribute("program", program);
+        System.out.println("Rendering register-class page with program: " + program); // Log the program data
+        // Return the Thymeleaf template name for the registration page
+        return "register-class"; 
+    }
+
+
+    // Handle the actual registration of the user for the class
+    @PostMapping("/register")
+    public String registerUserForProgram(@RequestParam("id") Integer id, Authentication authentication) {
+        String username = authentication.getName();
+        userService.registerUserToProgram(username, id);  // logic to enroll the user
+        return "redirect:/user/upcoming-programs?success";  // Redirect after successful registration
+    }
+
 }

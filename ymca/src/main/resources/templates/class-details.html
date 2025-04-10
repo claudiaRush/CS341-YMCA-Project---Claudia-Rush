@@ -2,8 +2,7 @@
     <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
         <head>
             <script th:src="@{/class-details.js}" defer></script>
-            <link rel="stylesheet" href="home.css">
-            <link rel="stylesheet" href="admin.css">
+            <link rel="stylesheet" href="/home.css">
             <meta name="csrf-token" th:content="${_csrf.token}" />
 
             <title>Admin Dashboard</title>
@@ -14,8 +13,9 @@
             <a href="#">YMCA</a>
             <nav>
                 <ul>
-                    <li><a href="#">Add a Program</a></li>
-                    <li><a href="#">Manage Staff</a></li>
+                    <li><a href="#">My Schedule</a></li>
+                    <li><a href="#">Register</a></li>
+                    <li><a href="#">Account</a></li>
                 </ul>
                 <form th:action="@{/logout}" method="POST"> 
                     <input type="submit" value="Sign Out"/> 
