@@ -1,7 +1,6 @@
 package com.ymca.repositories;
 
 import java.time.LocalDate;
-import java.time.LocalTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -42,8 +41,8 @@ public interface UserRepository extends JpaRepository<User, Integer> {
                         AND c.Time = :startTime
                         """, nativeQuery = true)
         List<User> findConflictingClassesForUser(@Param("userId") Integer userId,
-                        @Param("classDate") LocalDate classDate,
-                        @Param("startTime") LocalTime startTime);
+                        @Param("classDate") String classDate,
+                        @Param("startTime") String startTime);
 
         // CURRENTLY NOT ENFORCED ELSEWHERE
         // disallow registration where user does not meet prereq

@@ -18,12 +18,12 @@ public class Enrollment {
 
     @ManyToOne
     @MapsId("classId")
-    @JoinColumn(name = "ClassId", insertable = false, updatable = false)
+    @JoinColumn(name = "ClassId")
     private Program program;
 
     @ManyToOne
     @MapsId("userId")
-    @JoinColumn(name = "UserId", insertable = false, updatable = false)
+    @JoinColumn(name = "UserId")
     private User user;
 
 }

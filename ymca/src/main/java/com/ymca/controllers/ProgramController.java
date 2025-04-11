@@ -8,7 +8,6 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -85,7 +84,6 @@ public class ProgramController {
     @GetMapping("/check-conflict")
     @ResponseBody
     public boolean checkConflict(@RequestParam String location, @RequestParam String date, @RequestParam String time) {
-        System.out.println("Checking for time conflicts...");
         return programService.checkTimeConflict(location, date, time);
     }
 
@@ -101,12 +99,6 @@ public class ProgramController {
     public String classDetailsPage() {
         return "class-details"; // will resolve to class-details.html
     }
-
-    // @DeleteMapping("/programs/{classId}")
-    // public ResponseEntity<Void> deleteProgram(@PathVariable Integer classId) {
-    //     programService.deleteProgram(classId);  // implement this in the service
-    //     return ResponseEntity.ok().build();
-    // }
 
     @PutMapping("/programs/{classId}/cancel")
     public ResponseEntity<Void> cancelProgram(@PathVariable Integer classId) {

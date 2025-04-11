@@ -97,12 +97,12 @@ public class UserService {
         userRepository.save(user);
     }
 
-    public boolean registerUserToProgram(String username, Integer classId) {
+    public String registerUserToProgram(String username, Integer classId) {
         Optional<User> optionalUser = userRepository.findByUsername(username);
         Program program = programService.getProgram(classId);
 
         if (optionalUser.isEmpty() || program == null) {
-            return false;
+            return "Invalid user or program";
         }
 
         User user = optionalUser.get();
@@ -113,7 +113,20 @@ public class UserService {
 
         boolean alreadyEnrolled = enrollmentRepository.existsById(enrollmentId);
         if (alreadyEnrolled) {
-            return false; // Already registered
+            return "You are already enrolled for this class";
+        }
+
+        String classDate = program.getClassDate();
+        String startTime = program.getTime();
+
+        boolean timeConflict = !userRepository.findConflictingClassesForUser(user.getUserId(), classDate, startTime).isEmpty();
+        if (timeConflict) {
+            return "You are already registered for another class at this time"; // Already taking a class at same time and date
+        }
+        
+        int enrolledCount = enrollmentRepository.countByProgram_ClassId(classId); 
+        if (enrolledCount >= program.getCapacity()) {
+            return "Sorry, this class is full"; // Class is full
         }
 
         Enrollment enrollment = new Enrollment();
@@ -123,7 +136,7 @@ public class UserService {
 
         enrollmentRepository.save(enrollment);
     
-        return true;
+        return null;
     }
 
     public List<Program> getUpcomingProgramsForUser(String username) {

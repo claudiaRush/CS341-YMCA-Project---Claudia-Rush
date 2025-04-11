@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.ymca.models.Program;
 import com.ymca.models.User;
@@ -61,32 +61,39 @@ public String login(@RequestParam String username, @RequestParam String password
     }
 
     @GetMapping("/user-dashboard")
-    public String showUserSchedule(Model model, Authentication authentication, @RequestParam(required = false) String success) {
+    public String userDashboard(Model model, Authentication authentication, 
+        @RequestParam(required = false) String success, 
+        @RequestParam(required = false) String error) {
         
         String username = authentication.getName();
-        List<Program> upcomingPrograms = userService.getUpcomingProgramsForUser(username);
+
+        List<Program> availablePrograms = programService.findUpcomingPrograms();
+        model.addAttribute("availablePrograms", availablePrograms);
+
+        List<Program> registeredPrograms = userService.getUpcomingProgramsForUser(username);
+        model.addAttribute("registeredPrograms", registeredPrograms);
 
         List<Program> cancelledPrograms = userService.getCancelledProgramsForUser(username);
-
-        System.out.println("Upcoming Programs: " + upcomingPrograms);
-
-        // Add the list of upcoming programs to the model
-        model.addAttribute("upcomingPrograms", upcomingPrograms);
         model.addAttribute("cancelledPrograms", cancelledPrograms);
+
         model.addAttribute("username", username);
 
-        if (model.containsAttribute("availablePrograms")) {
-            model.addAttribute("availablePrograms", model.asMap().get("availablePrograms"));
+        if (success != null) {
+            model.addAttribute("registrationSuccess", true);
+        }
+    
+        if (error != null) {
+            model.addAttribute("registrationError", error); 
         }
 
         return "user-dashboard";
     }
 
-    @GetMapping("/upcoming-programs")
-    @ResponseBody
-    public List<Program> getUpcomingPrograms() {
-        return programService.findUpcomingPrograms(); // Make sure this method returns a list of programs
-    }
+    // @GetMapping("/upcoming-programs")
+    // @ResponseBody
+    // public List<Program> getUpcomingPrograms() {
+    //     return programService.findUpcomingPrograms(); // Make sure this method returns a list of programs
+    // }
 
     @GetMapping("/program-details/{id}")
     public String viewProgramDetails(@PathVariable int id, Model model) {
@@ -119,34 +126,17 @@ public String login(@RequestParam String username, @RequestParam String password
 
     // Handle the actual registration of the user for the class
     @PostMapping("/register")
-    public String registerUserForProgram(@RequestParam("id") int classId, Authentication authentication, Model model) {
+    public String registerUserForProgram(@RequestParam("id") int classId, Authentication authentication, RedirectAttributes redirect) {
         String username = authentication.getName();
         
-        // Register the user for the class
-        boolean isRegistered = userService.registerUserToProgram(username, classId);
-        
-        // Fetch the updated list of available programs
-        List<Program> availablePrograms = userService.getUpcomingProgramsForUser(username);
-
-        // Fetch the updated list of upcoming programs (for "My Schedule")
-        List<Program> upcomingPrograms = userService.getUpcomingProgramsForUser(username);
-
-        // Fetch any cancelled programs
-        List<Program> cancelledPrograms = userService.getCancelledProgramsForUser(username);
-
-        // Add updated data to the model
-        model.addAttribute("availablePrograms", availablePrograms);
-        model.addAttribute("upcomingPrograms", upcomingPrograms);
-        model.addAttribute("cancelledPrograms", cancelledPrograms);
-
-        // Redirect to dashboard page
-        if (isRegistered) {
-            model.addAttribute("registrationSuccess", true);  // Add success flag for display
-        } else {
-            model.addAttribute("registrationError", true);  // Add error flag for display
+        String failureReason = userService.registerUserToProgram(username, classId);
+        if (failureReason != null) {
+            redirect.addFlashAttribute("error", failureReason);
+            return "redirect:/user-dashboard";
         }
-
-        return "user-dashboard";  // Return to the same page without redirect
-}
+        
+        redirect.addFlashAttribute("success", true);
+        return "redirect:/user-dashboard";
+    }
 
 }

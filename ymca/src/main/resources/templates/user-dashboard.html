@@ -32,24 +32,29 @@
                 </ul>
                 <button id="dismiss-banner" type="button">Dismiss</button>
             </div>
+
+            <div th:if="${success}" class="success-banner">
+                Successfully registered for the class!
+            </div>
             
-            <h1>My Schedule</h1>
+            <div th:if="${error}" class="error-banner">
+                <p th:text="${error}"></p>
+            </div>            
+            
             <div th:if="${param.success == 'true'}" class="success-message">
                 <p>Registration successful! You are now registered for the class.</p>
             </div>
             
-            <div th:if="${upcomingPrograms != null and !#lists.isEmpty(upcomingPrograms)}">
+            <div th:if="${registeredPrograms != null and !#lists.isEmpty(registeredPrograms)}">
+                <h1>My Schedule</h1>
                 <ul>
-                    <li th:each="program : ${upcomingPrograms}">
+                    <li th:each="program : ${registeredPrograms}">
                         <p><strong>Class Name:</strong> <span th:text="${program.className}"></span></p>
                         <p><strong>Date:</strong> <span th:text="${program.classDate}"></span></p>
                         <p><strong>Time:</strong> <span th:text="${program.time}"></span></p>
                         <p><strong>Location:</strong> <span th:text="${program.location}"></span></p>
                     </li>
                 </ul>
-            </div>
-            <div th:if="${upcomingPrograms == null or #lists.isEmpty(upcomingPrograms)}">
-                <p>You have no upcoming programs.</p>
             </div>
         </section>
 
@@ -59,12 +64,10 @@
                 <div th:each="program : ${availablePrograms}">
                     <div class="program-card">
                         <h3 th:text="${program.className}"></h3>
+                        <p th:text="${program.description}"></p>
                         <p><strong>Date:</strong> <span th:text="${program.classDate}"></span></p>
                         <p><strong>Time:</strong> <span th:text="${program.time}"></span></p>
-                        <form th:action="@{/user/register}" method="post">
-                            <input type="hidden" name="id" th:value="${program.classId}" />
-                            <button type="submit">Register</button>
-                        </form>
+                        <button th:attr="data-class-id=${program.classId}" class="register-button">Register</button>
                     </div>
                 </div>
             </div>
