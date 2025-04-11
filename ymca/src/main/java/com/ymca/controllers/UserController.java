@@ -128,15 +128,15 @@ public String login(@RequestParam String username, @RequestParam String password
     @PostMapping("/register")
     public String registerUserForProgram(@RequestParam("id") int classId, Authentication authentication, RedirectAttributes redirect) {
         String username = authentication.getName();
-        
         String failureReason = userService.registerUserToProgram(username, classId);
+
         if (failureReason != null) {
             redirect.addFlashAttribute("error", failureReason);
-            return "redirect:/user-dashboard";
+            return "redirect:/user/user-dashboard";
         }
         
         redirect.addFlashAttribute("success", true);
-        return "redirect:/user-dashboard";
+        return "redirect:/user/user-dashboard";
     }
 
 }
