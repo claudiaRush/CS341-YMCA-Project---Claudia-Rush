@@ -1,0 +1,50 @@
+.cancelled-banner{
+    display: none;
+    background-color: wheat;
+    border: 2px solid #fbc02d;
+    padding: .5em;
+    position: relative;
+    margin: 1em 0;
+}
+
+#cancel-message {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+#cancel-message li {
+    display: block;
+    margin-bottom: 1em;
+    line-height: 1.5;
+}
+
+#dismiss-button{
+    background-color: orangered;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    font-size: 14px;
+}
+
+#dismiss-button:hover {
+    background-color: red;
+}
+
+.registered-class-list, #display-programs{
+    display: flex;
+    flex-wrap: wrap;
+} 
+
+.registered-class, .program-card {
+    border-style: solid;
+    border-color: #006b6b;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 1em;
+    padding: 1em;
+}

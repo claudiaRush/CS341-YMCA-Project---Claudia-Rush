@@ -1,5 +1,7 @@
 package com.ymca.controllers;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -75,8 +77,21 @@ public String login(@RequestParam String username, @RequestParam String password
         model.addAttribute("registeredPrograms", registeredPrograms);
         
         List<Program> cancelledPrograms = userService.getCancelledProgramsForUser(username);
-        model.addAttribute("cancelledPrograms", cancelledPrograms);
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd"); // match your date format
+        LocalDate today = LocalDate.now();
 
+        List<Program> upcomingCancelledPrograms = cancelledPrograms.stream()
+            .filter(program -> {
+                try {
+                    LocalDate date = LocalDate.parse(program.getClassDate(), formatter);
+                    return !date.isBefore(today); // keep today and future dates
+                } catch (Exception e) {
+                    return false; // skip if parsing fails
+                }
+            })
+            .collect(Collectors.toList());
+            
+        model.addAttribute("cancelledPrograms", upcomingCancelledPrograms);
         List<Integer> cancelledProgramIds = cancelledPrograms.stream()
             .map(Program::getClassId)
             .collect(Collectors.toList());

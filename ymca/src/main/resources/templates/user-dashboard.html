@@ -3,6 +3,7 @@
     <head>
         <script th:src="@{/user-dash.js}" defer></script>   
         <link rel="stylesheet" href="/home.css">
+        <link rel="stylesheet" href="/user.css">
         <title>Participant Dashboard</title>
         <meta name="csrf-token" th:content="${_csrf.token}" />
     </head>
@@ -32,7 +33,7 @@
                         <span th:text="'The class ' + ${program.className.replace('CANCELLED: ', '')} + ' on ' + ${program.classDate} + ' has been cancelled.'"></span>
                     </li>
                 </ul>
-                <button id="dismiss-banner" type="button">Dismiss</button>
+                <button id="dismiss-button" type="button">Dismiss</button>
             </div>
 
             <div th:if="${success}" class="success-banner">
@@ -49,14 +50,14 @@
             
             <div th:if="${registeredPrograms != null and !#lists.isEmpty(registeredPrograms)}">
                 <h1>My Schedule</h1>
-                <ul>
-                    <li th:each="program : ${registeredPrograms}">
+                <div class="registered-class-list">
+                    <div th:each="program : ${registeredPrograms}" class="registered-class">
                         <p><strong>Class Name:</strong> <span th:text="${program.className}"></span></p>
                         <p><strong>Date:</strong> <span th:text="${program.classDate}"></span></p>
                         <p><strong>Time:</strong> <span th:text="${program.time}"></span></p>
                         <p><strong>Location:</strong> <span th:text="${program.location}"></span></p>
-                    </li>
-                </ul>
+                    </div>
+                </div>
             </div>
         </section>
 

@@ -11,15 +11,12 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    console.log("Cancelled program IDs:", cancelledProgramIds);
-
-
     const dismissed = localStorage.getItem("bannerDismissed") === "true";
     const cancelledPrograms = document.getElementById("cancelled-banner");
 
+    //shows up at every login (for now)
     if (cancelledPrograms) {
-        cancelledPrograms.style.display = "block"; // 🧪 FORCE SHOWING
-
+        cancelledPrograms.style.display = "block";
         const currentCancelHash = JSON.stringify(cancelledProgramIds);
         const previousHash = localStorage.getItem("cancelledHash");
 
@@ -30,11 +27,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const successParam = new URLSearchParams(window.location.search).get("success");
     if (successParam === "true") {
-        // Fetch the updated available programs from the backend (use AJAX)
         fetch("/user-dashboard")
             .then(response => response.text())
             .then(html => {
-                // Update the #display-programs element with the updated list
                 const displayProgramsElement = document.getElementById("display-programs");
                 const parser = new DOMParser();
                 const doc = parser.parseFromString(html, "text/html");
@@ -55,12 +50,11 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    const dismissButton = document.getElementById("dismiss-banner");
+    //banner will reappear on next login, for now
+    const dismissButton = document.getElementById("dismiss-button");
     if (dismissButton) {
         dismissButton.addEventListener("click", function() {
-            // Hide the banner
             cancelledPrograms.style.display = "none";
-            // Save the dismissal in localStorage
             localStorage.setItem("bannerDismissed", "true");
         });
     }
