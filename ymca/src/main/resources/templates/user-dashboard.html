@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
     <head>
-        <script th:src="@{/user-dash.js}" defer></script> <!-- Only on dashboard page -->
+        <script th:src="@{/user-dash.js}" defer></script>   
         <link rel="stylesheet" href="/home.css">
         <title>Participant Dashboard</title>
         <meta name="csrf-token" th:content="${_csrf.token}" />
@@ -16,13 +16,15 @@
                     <li><a href="#">Register</a></li>
                     <li><a href="#">Account</a></li>
                 </ul>
-                <form th:action="@{/logout}" method="post"> 
+                <form th:action="@{/logout}" method="post">
                     <input type="submit" value="Sign Out"/> 
                  </form>
             </nav>
         </header>
 
         <section>
+            <div id="cancelled-data" th:attr="data-ids=${cancelledProgramIds}"></div>
+
             <div th:if="${cancelledPrograms != null and !#lists.isEmpty(cancelledPrograms)}" class="cancelled-banner" id="cancelled-banner">
                 <h3>Important Notice!</h3>
                 <ul id="cancel-message">

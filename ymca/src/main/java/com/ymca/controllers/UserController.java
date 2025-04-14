@@ -3,6 +3,7 @@ package com.ymca.controllers;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
@@ -72,28 +73,28 @@ public String login(@RequestParam String username, @RequestParam String password
 
         List<Program> registeredPrograms = userService.getUpcomingProgramsForUser(username);
         model.addAttribute("registeredPrograms", registeredPrograms);
-
+        
         List<Program> cancelledPrograms = userService.getCancelledProgramsForUser(username);
         model.addAttribute("cancelledPrograms", cancelledPrograms);
+
+        List<Integer> cancelledProgramIds = cancelledPrograms.stream()
+            .map(Program::getClassId)
+            .collect(Collectors.toList());
+        model.addAttribute("cancelledProgramIds", cancelledProgramIds);
+
+        System.out.println("Cancelled programs: " + cancelledPrograms.size());
 
         model.addAttribute("username", username);
 
         if (success != null) {
             model.addAttribute("registrationSuccess", true);
         }
-    
         if (error != null) {
             model.addAttribute("registrationError", error); 
         }
 
         return "user-dashboard";
     }
-
-    // @GetMapping("/upcoming-programs")
-    // @ResponseBody
-    // public List<Program> getUpcomingPrograms() {
-    //     return programService.findUpcomingPrograms(); // Make sure this method returns a list of programs
-    // }
 
     @GetMapping("/program-details/{id}")
     public String viewProgramDetails(@PathVariable int id, Model model) {

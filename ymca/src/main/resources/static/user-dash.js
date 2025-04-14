@@ -1,16 +1,31 @@
 document.addEventListener("DOMContentLoaded", () => {
 
+    const dataDiv = document.getElementById("cancelled-data");
+    let cancelledProgramIds = [];
+
+    if (dataDiv) {
+        try {
+            cancelledProgramIds = JSON.parse(dataDiv.dataset.ids);
+        } catch (e) {
+            console.error("Failed to parse cancelled program IDs:", e);
+        }
+    }
+
+    console.log("Cancelled program IDs:", cancelledProgramIds);
+
+
+    const dismissed = localStorage.getItem("bannerDismissed") === "true";
     const cancelledPrograms = document.getElementById("cancelled-banner");
 
     if (cancelledPrograms) {
-        const bannerDismissed = localStorage.getItem("bannerDismissed");
+        cancelledPrograms.style.display = "block"; // 🧪 FORCE SHOWING
 
-        // Check if the banner was dismissed in a previous session
-        if (bannerDismissed === "true") {
-            cancelledPrograms.style.display = "none"; // Hide banner if dismissed
-        } else {
-            cancelledPrograms.style.display = "block"; // Show banner if not dismissed
-        }
+        const currentCancelHash = JSON.stringify(cancelledProgramIds);
+        const previousHash = localStorage.getItem("cancelledHash");
+
+        if (!dismissed) {
+            cancelledPrograms.style.display = "block";
+        }        
     }
 
     const successParam = new URLSearchParams(window.location.search).get("success");
@@ -41,59 +56,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     const dismissButton = document.getElementById("dismiss-banner");
-        const banner = document.getElementById("cancelled-banner");
-
-        if (dismissButton && banner) {
-            // Check if the banner was already dismissed in a previous session
-            if (localStorage.getItem("bannerDismissed") === "true") {
-                banner.style.display = "none";
-            }
-
-            dismissButton.addEventListener("click", function() {
-                // Hide the banner
-                banner.style.display = "none";
-                // Save the dismissal in localStorage
-                localStorage.setItem("bannerDismissed", "true");
-            });
-        }
-
-
-    // fetch("/user/upcoming-programs")
-    //     .then(response => {
-    //         if (!response.ok) throw new Error("Failed to fetch programs");
-    //         return response.json();
-    //     })
-    //     .then(programs => {
-    //         const container = document.getElementById("display-programs");
-    //         if (!container) {
-    //             console.error("Display programs container not found.");
-    //             return;
-    //         }
-
-    //         container.innerHTML = "";  // Clear any existing content
-
-    //         if (programs.length === 0) {
-    //             container.textContent = "No upcoming programs available.";
-    //             return;
-    //         }
-
-    //         programs.forEach(program => {
-    //             const div = document.createElement("div");
-    //             div.className = "program-card";
-    //             div.innerHTML = `
-    //                 <h3>${program.className}</h3>
-    //                 <p>${program.description}</p>
-    //                 <p><strong>Date:</strong> ${program.classDate}</p>
-    //                 <p><strong>Time:</strong> ${program.time}</p>
-    //                 <button class="register-button" data-class-id="${program.classId}">Register</button>
-    //             `;
-    //             container.appendChild(div);
-    //         });
-
-    
-        // })
-        // catch(error => {
-        //     console.error("Error loading programs:", error);
-        // });
+    if (dismissButton) {
+        dismissButton.addEventListener("click", function() {
+            // Hide the banner
+            cancelledPrograms.style.display = "none";
+            // Save the dismissal in localStorage
+            localStorage.setItem("bannerDismissed", "true");
+        });
+    }
 
 });
