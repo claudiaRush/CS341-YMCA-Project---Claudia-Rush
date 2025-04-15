@@ -70,7 +70,7 @@ CREATE TABLE enrollment (
 -- TEST DATA --
 -- all password are "password"
 INSERT INTO user (UserId, Username, Password, Birthdate, Membership, FirstName,
-                  LastName, UserEmail)
+                  LastName, UserEmail, AccountStatus)
 VALUES (0, 'jdoe', '$2a$10$QdzjV79SZTgiR1iurHLgvOy5749qH.1pzvlkjCq/KKmVjey.QF3tu', 1, 'Jane', 'Doe', 'jdoe@yahoo.com');
 
 INSERT INTO user (Username, Password, Birthdate, Membership, FirstName,
@@ -86,6 +86,8 @@ SELECT * FROM class;
 SELECT * FROM user;
 SELECT * FROM staff;
 SELECT * FROM dependent;
+SELECT * FROM enrollment;
+
 
 
 
