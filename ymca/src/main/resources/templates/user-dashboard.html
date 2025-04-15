@@ -10,7 +10,7 @@
     <body>
         <header>
             <a href="#"><div class="ymca"></div></a>
-            <a href="#">YMCA</a>
+            <a th:href="@{/user/user-dashboard}">YMCA</a>
             <nav>
                 <ul>
                     <li><a href="#">My Schedule</a></li>
@@ -34,15 +34,7 @@
                     </li>
                 </ul>
                 <button id="dismiss-button" type="button">Dismiss</button>
-            </div>
-
-            <div th:if="${success}" class="success-banner">
-                Successfully registered for the class!
-            </div>
-            
-            <div th:if="${error}" class="error-banner">
-                <p th:text="${error}"></p>
-            </div>            
+            </div>       
             
             <div th:if="${param.success == 'true'}" class="success-message">
                 <p>Registration successful! You are now registered for the class.</p>
@@ -70,6 +62,7 @@
                         <p th:text="${program.description}"></p>
                         <p><strong>Date:</strong> <span th:text="${program.classDate}"></span></p>
                         <p><strong>Time:</strong> <span th:text="${program.time}"></span></p>
+                        <p><strong>Capacity:</strong> <span th:text="${program.capacity}"></span></p>
                         <button th:attr="data-class-id=${program.classId}" class="register-button">Register</button>
                     </div>
                 </div>

@@ -48,3 +48,15 @@
     margin: 1em;
     padding: 1em;
 }
+
+.success-banner{
+    background-color: green;
+    color: white;
+    padding: 1em;
+}
+
+.error-banner{
+    background-color: red;
+    color: white;
+    padding: 1em;
+}

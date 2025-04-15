@@ -4,11 +4,12 @@
         <meta charset="UTF-8">
         <title>Class Registration</title>
         <link rel="stylesheet" href="/home.css">
+        <link rel="stylesheet" href="/user.css">
     </head>
     <body>
         <header>
             <a href="#"><div class="ymca"></div></a>
-            <a href="#">YMCA</a>
+            <a th:href="@{/user/user-dashboard}">YMCA</a>
             <nav>
                 <ul>
                     <li><a href="#">Add a Program</a></li>
@@ -39,8 +40,20 @@
                     <input type="hidden" name="id" th:value="${program.classId}" />
                     <button type="submit" id="confirmButton">Confirm Registration</button>
                 </form>
+
+                <a href="/user/user-dashboard">
+                    <button type="button">Go back</button>
+                </a>                
             </div>
         </section>
+
+        <div th:if="${success}" class="success-banner">
+            Successfully registered for the class!
+        </div>
+        
+        <div th:if="${error}" class="error-banner">
+            <p th:text="${error}"></p>
+        </div>     
 
         <script th:src="@{/class-registration.js}" defer></script>
     </body>
