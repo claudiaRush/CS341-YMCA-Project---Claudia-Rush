@@ -2,12 +2,19 @@
     <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
         <head>
             <link rel="stylesheet" href="/home.css">
-            <title>YMCA Dashboard</title>
+            <title>YMCA</title>
         </head>
     <body>
         <header>
             <a href="#"><div class="ymca"></div></a>
-            <a href="#">YMCA</a>
+            <a th:href="@{/home}">YMCA</a>
+            <nav>
+                <ul>
+                    <li><a th:href="@{/login}">Login</a></li>
+                    <li><a th:href="@{/register}">Register</a></li>
+                    <li><a th:href="@{/programs}">View Programs</a></li>
+                </ul>
+            </nav>
         </header>
         <h1>Welcome!</h1>
         <div th:if="${param.error}">

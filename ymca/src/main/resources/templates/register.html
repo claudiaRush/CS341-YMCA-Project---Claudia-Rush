@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
+        <head>
+            <link rel="stylesheet" href="/home.css">
+            <title>Register</title>
+        </head>
+    <body>
+        <header>
+            <a href="#"><div class="ymca"></div></a>
+            <a th:href="@{/home}">YMCA</a>
+            <nav>
+                <ul>
+                    <li><a th:href="@{/login}">Login</a></li>
+                    <li><a th:href="@{/register}">Register</a></li>
+                    <li><a th:href="@{/programs}">View Programs</a></li>
+                </ul>
+            </nav>
+        </header>
+    </body>
+</html>
