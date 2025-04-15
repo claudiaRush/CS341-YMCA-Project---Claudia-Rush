@@ -2,6 +2,7 @@
     <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
         <head>
             <link rel="stylesheet" href="/home.css">
+            <link rel="stylesheet" href="/instructor.css">
             <title>Instructor Dashboard</title>
         </head>
     <body>
@@ -13,13 +14,15 @@
              </form>
         </header>
         <h1>My Classes:</h1>
-            <div th:each="program : ${programs}">
-                <h3 th:text="${program.className}">Program Name</h3>
-                <p th:text="'Date: ' + ${program.classDate}">Program Date</p>
-                <p th:text="'Time: ' + ${program.time}">Program Time</p>
-                <p th:text="'Location: ' + ${program.location}">Program Location</p>
-
-                <a th:href="@{'/staff/roster/' + ${program.classId}}" class="btn btn-primary">View Roster</a>
+            <div id="program-list">
+                <div th:each="program : ${programs}" class="program-item">
+                    <h3 th:text="${program.className}">Program Name</h3>
+                    <p th:text="'Date: ' + ${program.classDate}">Program Date</p>
+                    <p th:text="'Time: ' + ${program.time}">Program Time</p>
+                    <p th:text="'Location: ' + ${program.location}">Program Location</p>
+    
+                    <a th:href="@{'/staff/roster/' + ${program.classId}}" class="btn btn-primary">View Roster</a>
+                </div>
             </div>
             <div th:if="${#lists.isEmpty(programs)}">
                 <p>You are not currently teaching any programs.</p>

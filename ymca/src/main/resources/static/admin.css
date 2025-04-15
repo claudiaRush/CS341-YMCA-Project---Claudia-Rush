@@ -6,3 +6,8 @@
     margin: 1em;
     padding: 1em;
 }
+
+#program-list{
+    display: flex;
+    flex-wrap: wrap;
+}

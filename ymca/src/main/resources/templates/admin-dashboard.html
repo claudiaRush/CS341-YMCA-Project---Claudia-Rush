@@ -9,7 +9,7 @@
     <body>
         <header>
             <a href="#"><div class="ymca"></div></a>
-            <a href="#">YMCA</a>
+            <a th:href="@{/admin-dashboard}">YMCA</a>
             <nav>
                 <ul>
                     <li><a href="#">Add a Program</a></li>
@@ -104,9 +104,9 @@
                     </tr>
                     <tr>
                         <td><label for="prerequisites">Prerequisites:</label></td>
-                        <td><select th:name="prerequisites" id="prerequisites" placeholder="Select prerequisites (optional)" multiple>
+                        <td><select th:name="prerequisites" id="prerequisites" placeholder="Select prerequisites (optional)">
+                            <option value="">-- None --</option>
                             <option value="Pike">Pike</option>
-                            <option value="None">--</option>
                             <!-- add more later -->
                         </select></td>
                     </tr>
