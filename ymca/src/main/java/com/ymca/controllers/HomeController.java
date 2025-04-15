@@ -30,4 +30,14 @@ public class HomeController {
     public String frontDeskDashboard() {
         return "front-desk-dashboard"; // Redirects to the front desk dashboard template
     }
+
+    @GetMapping("/login")
+    public String showLoginPage() {
+        return "login"; // should point to login.html
+    }
+
+    @GetMapping("/register")
+    public String showRegisterPage() {
+        return "register"; // should point to register.html
+    }
 }

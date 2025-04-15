@@ -35,7 +35,7 @@ public class SecurityConfig{
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests(authz -> authz
-                .requestMatchers("/home.css", "/home", "/", "/static/**", "/css/**", "/js/**", "/login").permitAll()  // Allow access to login and home pages
+                .requestMatchers("/home.css", "/home", "/", "/static/**", "/css/**", "/js/**", "/login", "/register", "/programs").permitAll()  // Allow access to login and home pages
                 .requestMatchers("/admin-dashboard", "/addProgram", "/class-details", "/admin.css").hasRole("ADMIN")
                 .requestMatchers("/user-dashboard", "/user/register/**", "/user/register-class", "/user/user-dashboard", "/user.css").hasRole("USER")
                 .requestMatchers("/instructor-dashboard", "/class-roster", "/staff/roster/**", "/instructor.css").hasRole("INSTRUCTOR")
