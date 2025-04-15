@@ -34,10 +34,10 @@ public class ProgramController {
     }
 
     // Endpoint to get all programs
-    @GetMapping("/programs")
-    public List<Program> getAllPrograms() {
-        return programService.getAllPrograms();
-    }
+    // @GetMapping("/programs")
+    // public List<Program> getAllPrograms() {
+    //     return programService.getAllPrograms();
+    // }
 
     @GetMapping("/addProgram")
     public String showProgramForm() {

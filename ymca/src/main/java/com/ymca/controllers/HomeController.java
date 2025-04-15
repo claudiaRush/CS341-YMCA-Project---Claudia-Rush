@@ -40,4 +40,9 @@ public class HomeController {
     public String showRegisterPage() {
         return "register"; // should point to register.html
     }
+
+    @GetMapping("/programs")
+    public String showProgramsPage() {
+        return "programs"; // should point to programs.html
+    }
 }
