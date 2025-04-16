@@ -49,14 +49,18 @@
     padding: 1em;
 }
 
-.success-banner{
-    background-color: green;
+.success-message{
+    background-color: black;
     color: white;
     padding: 1em;
+    display: block;
+    font-weight: bold;
 }
 
-.error-banner{
-    background-color: red;
+#error-banner{
+    background-color: black;
     color: white;
     padding: 1em;
+    display: block;
+    font-weight: bold;
 }

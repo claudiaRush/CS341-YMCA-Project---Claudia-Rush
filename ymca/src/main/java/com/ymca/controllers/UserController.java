@@ -2,6 +2,8 @@ package com.ymca.controllers;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -18,10 +20,12 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.ymca.models.Program;
 import com.ymca.models.User;
+import com.ymca.repositories.EnrollmentRepository;
 import com.ymca.services.ProgramService;
 import com.ymca.services.UserService;
 
@@ -37,9 +41,8 @@ public class UserController {
     @Autowired
     private ProgramService programService;
 
-    // public UserController(UserService userService) {
-    //     this.userService = userService;
-    // }
+    @Autowired
+    private EnrollmentRepository enrollmentRepository;
 
 @PostMapping("/login")
 public String login(@RequestParam String username, @RequestParam String password) {
@@ -69,17 +72,29 @@ public String login(@RequestParam String username, @RequestParam String password
         @RequestParam(required = false) String error) {
         
         String username = authentication.getName();
-
+    
+        // Fetching the list of available programs
         List<Program> availablePrograms = programService.findUpcomingPrograms();
         model.addAttribute("availablePrograms", availablePrograms);
-
+    
+        // Create a map for enrolled count of each program
+        Map<Integer, Integer> programEnrollmentMap = new LinkedHashMap<>();
+        for (Program program : availablePrograms) {
+            int enrolledCount = enrollmentRepository.countByProgram_ClassId(program.getClassId());
+            programEnrollmentMap.put(program.getClassId(), enrolledCount);
+        }
+    
+        // Send the program enrollment map separately to Thymeleaf
+        model.addAttribute("programEnrollmentMap", programEnrollmentMap);
+    
+        // Fetch registered and cancelled programs
         List<Program> registeredPrograms = userService.getUpcomingProgramsForUser(username);
         model.addAttribute("registeredPrograms", registeredPrograms);
-        
+    
         List<Program> cancelledPrograms = userService.getCancelledProgramsForUser(username);
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd"); // match your date format
         LocalDate today = LocalDate.now();
-
+    
         List<Program> upcomingCancelledPrograms = cancelledPrograms.stream()
             .filter(program -> {
                 try {
@@ -90,26 +105,27 @@ public String login(@RequestParam String username, @RequestParam String password
                 }
             })
             .collect(Collectors.toList());
-            
+    
         model.addAttribute("cancelledPrograms", upcomingCancelledPrograms);
         List<Integer> cancelledProgramIds = cancelledPrograms.stream()
             .map(Program::getClassId)
             .collect(Collectors.toList());
         model.addAttribute("cancelledProgramIds", cancelledProgramIds);
-
+    
         System.out.println("Cancelled programs: " + cancelledPrograms.size());
-
+    
         model.addAttribute("username", username);
-
+    
         if (success != null) {
             model.addAttribute("registrationSuccess", true);
         }
         if (error != null) {
             model.addAttribute("registrationError", error); 
         }
-
+    
         return "user-dashboard";
     }
+    
 
     @GetMapping("/program-details/{id}")
     public String viewProgramDetails(@PathVariable int id, Model model) {
@@ -132,10 +148,7 @@ public String login(@RequestParam String username, @RequestParam String password
             return "error-page"; // You can create a custom error page template
         }
 
-        // Add the class details to the model
         model.addAttribute("program", program);
-        System.out.println("Rendering register-class page with program: " + program); // Log the program data
-        // Return the Thymeleaf template name for the registration page
         return "register-class"; 
     }
 
@@ -151,8 +164,30 @@ public String login(@RequestParam String username, @RequestParam String password
             return "redirect:/user/user-dashboard";
         }
         
-        redirect.addFlashAttribute("success", true);
+        Program program = programService.getProgram(classId);
+        String successMessage = "Registration successful for " + program.getClassName() + 
+                            " on " + program.getClassDate() + 
+                            " at " + program.getTime() + ".";
+
+        redirect.addFlashAttribute("success", successMessage);
         return "redirect:/user/user-dashboard";
     }
+
+    @GetMapping("/check-conflict")
+    @ResponseBody
+    public Map<String, Object> checkConflict(@RequestParam("id") int classId, Authentication auth) {
+        String username = auth.getName();
+        String result = userService.checkConflictOnly(username, classId);
+
+        Map<String, Object> response = new HashMap<>();
+        if (result != null) {
+            response.put("conflict", true);
+            response.put("message", result);
+        } else {
+            response.put("conflict", false);
+        }
+        return response;
+    }
+
 
 }

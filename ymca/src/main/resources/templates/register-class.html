@@ -35,7 +35,8 @@
                 <p><strong>Member Fee: $</strong> <span th:text="${program.memberFee}"></span></p>
                 <p><strong>Non-member Fee: $</strong> <span th:text="${program.nonMemberFee}"></span></p>
                 
-                <!-- Button to confirm registration -->
+                <div id="error-banner" style="display: none;"></div>
+                
                 <form id="registrationForm" th:action="@{/user/register}" method="post">
                     <input type="hidden" name="id" th:value="${program.classId}" />
                     <button type="submit" id="confirmButton">Confirm Registration</button>
@@ -46,14 +47,6 @@
                 </a>                
             </div>
         </section>
-
-        <div th:if="${success}" class="success-banner">
-            Successfully registered for the class!
-        </div>
-        
-        <div th:if="${error}" class="error-banner">
-            <p th:text="${error}"></p>
-        </div>     
 
         <script th:src="@{/class-registration.js}" defer></script>
     </body>

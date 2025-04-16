@@ -36,9 +36,10 @@
                 <button id="dismiss-button" type="button">Dismiss</button>
             </div>       
             
-            <div th:if="${param.success == 'true'}" class="success-message">
-                <p>Registration successful! You are now registered for the class.</p>
-            </div>
+            <div th:if="${success}" class="success-message">
+                <p th:text="${success}"></p>
+                <button id="dismiss-success" type="button">Dismiss</button>
+            </div>    
             
             <div th:if="${registeredPrograms != null and !#lists.isEmpty(registeredPrograms)}">
                 <h1>My Schedule</h1>
@@ -62,7 +63,9 @@
                         <p th:text="${program.description}"></p>
                         <p><strong>Date:</strong> <span th:text="${program.classDate}"></span></p>
                         <p><strong>Time:</strong> <span th:text="${program.time}"></span></p>
-                        <p><strong>Capacity:</strong> <span th:text="${program.capacity}"></span></p>
+                        <p><strong>Capacity:</strong>
+                            <span th:text="${programEnrollmentMap[program.classId]} + '/' + ${program.capacity}"></span>
+                        </p>
                         <button th:attr="data-class-id=${program.classId}" class="register-button">Register</button>
                     </div>
                 </div>

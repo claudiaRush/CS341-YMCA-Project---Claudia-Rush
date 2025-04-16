@@ -25,20 +25,13 @@ document.addEventListener("DOMContentLoaded", () => {
         }        
     }
 
-    const successParam = new URLSearchParams(window.location.search).get("success");
-    if (successParam === "true") {
-        fetch("/user-dashboard")
-            .then(response => response.text())
-            .then(html => {
-                const displayProgramsElement = document.getElementById("display-programs");
-                const parser = new DOMParser();
-                const doc = parser.parseFromString(html, "text/html");
-                const updatedPrograms = doc.getElementById("display-programs");
-                displayProgramsElement.innerHTML = updatedPrograms.innerHTML; // Update the program list
-            })
-            .catch(error => {
-                console.error("Error updating programs list:", error);
-            });
+    const dismissSuccess = document.getElementById("dismiss-success");
+    const successBanner = document.getElementById("success-banner");
+
+    if (dismissSuccess && successBanner) {
+        dismissSuccess.addEventListener("click", () => {
+            successBanner.style.display = "none";
+        });
     }
 
     const registerButtons = document.querySelectorAll(".register-button");

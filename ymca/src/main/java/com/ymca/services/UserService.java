@@ -113,7 +113,7 @@ public class UserService {
 
         boolean alreadyEnrolled = enrollmentRepository.existsById(enrollmentId);
         if (alreadyEnrolled) {
-            return "You are already enrolled for this class";
+            return "You are already enrolled for this class.";
         }
 
         String classDate = program.getClassDate();
@@ -121,12 +121,12 @@ public class UserService {
 
         boolean timeConflict = !userRepository.findConflictingClassesForUser(user.getUserId(), classDate, startTime).isEmpty();
         if (timeConflict) {
-            return "You are already registered for another class at this time"; // Already taking a class at same time and date
+            return "You are already registered for another class at this time.";
         }
         
         int enrolledCount = enrollmentRepository.countByProgram_ClassId(classId); 
         if (enrolledCount >= program.getCapacity()) {
-            return "Sorry, this class is full"; // Class is full
+            return "Sorry, this class is full.";
         }
 
         Enrollment enrollment = new Enrollment();
@@ -138,6 +138,42 @@ public class UserService {
     
         return null;
     }
+
+    public String checkConflictOnly(String username, Integer classId) {
+        Optional<User> optionalUser = userRepository.findByUsername(username);
+        Program program = programService.getProgram(classId);
+    
+        if (optionalUser.isEmpty() || program == null) {
+            return "Invalid user or program";
+        }
+    
+        User user = optionalUser.get();
+    
+        EnrollmentId enrollmentId = new EnrollmentId();
+        enrollmentId.setUserId(user.getUserId());
+        enrollmentId.setClassId(classId);
+    
+        boolean alreadyEnrolled = enrollmentRepository.existsById(enrollmentId);
+        if (alreadyEnrolled) {
+            return "You are already enrolled for this class";
+        }
+    
+        String classDate = program.getClassDate();
+        String startTime = program.getTime();
+    
+        boolean timeConflict = !userRepository.findConflictingClassesForUser(user.getUserId(), classDate, startTime).isEmpty();
+        if (timeConflict) {
+            return "You are already registered for another class at this time";
+        }
+    
+        int enrolledCount = enrollmentRepository.countByProgram_ClassId(classId); 
+        if (enrolledCount >= program.getCapacity()) {
+            return "Sorry, this class is full";
+        }
+    
+        return null;
+    }
+    
 
     public List<Program> getUpcomingProgramsForUser(String username) {
         String currentDate = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
