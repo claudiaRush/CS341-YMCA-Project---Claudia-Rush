@@ -32,3 +32,11 @@ form{
     background-color: #20bdbe;
     padding: 1em;
 }
+
+.logo{
+    width: 60px;
+    height: auto;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+}
