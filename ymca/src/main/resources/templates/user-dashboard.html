@@ -22,6 +22,9 @@
                  </form>
             </nav>
         </header>
+        <div class="welcome-message">
+            <h1>Welcome, <span th:text="${username}"></span>!</h1>
+        </div>        
 
         <section>
             <div id="cancelled-data" th:attr="data-ids=${cancelledProgramIds}"></div>
@@ -44,14 +47,18 @@
             <div th:if="${registeredPrograms != null and !#lists.isEmpty(registeredPrograms)}">
                 <h1>My Schedule</h1>
                 <div class="registered-class-list">
-                    <div th:each="program : ${registeredPrograms}" class="registered-class">
-                        <p><strong>Class Name:</strong> <span th:text="${program.className}"></span></p>
-                        <p><strong>Date:</strong> <span th:text="${program.classDate}"></span></p>
-                        <p><strong>Time:</strong> <span th:text="${program.time}"></span></p>
-                        <p><strong>Location:</strong> <span th:text="${program.location}"></span></p>
+                    <div th:each="program : ${registeredPrograms}">
+                        <a th:href="@{/user/user-class-details/{id}(id=${program.classId})}" class="registered-class-link">
+                            <div class="registered-class">
+                                <p><strong>Class Name:</strong> <span th:text="${program.className}"></span></p>
+                                <p><strong>Date:</strong> <span th:text="${program.classDate}"></span></p>
+                                <p><strong>Time:</strong> <span th:text="${program.time}"></span></p>
+                                <p><strong>Location:</strong> <span th:text="${program.location}"></span></p>
+                            </div>
+                        </a>
                     </div>
                 </div>
-            </div>
+            </div>            
         </section>
 
         <section>

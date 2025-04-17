@@ -184,6 +184,21 @@ public class UserService {
         // Assuming you have an 'Enrollment' table that links Users to Programs
         return programRepository.findCancelledProgramsByUser(username);
     }
+
+    public boolean unregisterUserFromProgram(String username, Integer classId) {
+        Optional<User> user = userRepository.findByUsername(username);
+        Program program = programRepository.findByClassId(classId);
+        
+        if (user != null && program != null) {
+            Enrollment enrollment = enrollmentRepository.findByUserAndProgram(user, program);
+            if (enrollment != null) {
+                enrollmentRepository.delete(enrollment);
+                return true;
+            }
+        }
+        return false;
+    }
+    
     
     
 }

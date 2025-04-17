@@ -41,4 +41,18 @@ document.addEventListener("DOMContentLoaded", () => {
             bannerElement.style.display = "block";
         }
     }
+
+    //unregister logic
+    const unregisterButton = document.getElementById("unregister-button");
+    if (unregisterButton) {
+        unregisterButton.addEventListener("click", () => {
+            const classId = unregisterButton.getAttribute("data-class-id");
+
+            const confirmUnregister = confirm("Are you sure you want to unregister from this class?");
+            if (confirmUnregister && classId) {
+                window.location.href = `/user/unregister?id=${classId}`;
+            }
+        });
+    }
+
 });

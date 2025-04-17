@@ -144,7 +144,6 @@ public String login(@RequestParam String username, @RequestParam String password
         
         if (program == null) {
             System.out.println("No program found with classId: " + classId);
-            // Handle the case where the class is not found (optional: redirect or show error page)
             return "error-page"; // You can create a custom error page template
         }
 
@@ -189,5 +188,26 @@ public String login(@RequestParam String username, @RequestParam String password
         return response;
     }
 
+    @GetMapping("/user-class-details/{id}")
+    public String showClassDetails(@PathVariable("id") Integer id, Model model) {
+        Program program = programService.getProgram(id);
+        model.addAttribute("program", program);
+        return "user-class-details";
+    }
+
+    @GetMapping("/unregister")
+    public String unregisterUserFromProgram(@RequestParam("id") Integer classId, Authentication authentication, RedirectAttributes redirect) {
+        String username = authentication.getName();
+        boolean removed = userService.unregisterUserFromProgram(username, classId);
+
+        if (removed) {
+            redirect.addAttribute("success", "You have been unregistered from the class.");
+
+        } else {
+            redirect.addAttribute("error", "Could not remove registration.");
+        }
+
+        return "redirect:/user/user-dashboard";
+    }
 
 }

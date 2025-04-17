@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Program Details</title>
+        <link rel="stylesheet" href="/home.css">
+        <link rel="stylesheet" href="/user.css">
+        <script th:src="@{/class-registration.js}" defer></script>
+    </head>
+    <body>
+        <header>
+            <a href="#"><div class="ymca"></div></a>
+            <a th:href="@{/user/user-dashboard}">YMCA</a>
+            <nav>
+                <ul>
+                    <li><a href="#">Add a Program</a></li>
+                    <li><a href="#">Manage Staff</a></li>
+                </ul>
+                <form th:action="@{/logout}" method="POST"> 
+                    <input type="submit" value="Sign Out"/> 
+                 </form>
+            </nav>
+        </header>
+
+            <div th:if="${program != null}"> 
+                <h1><strong>Class Name:</strong> <span th:text="${program.className}"></span></h1>
+                <p><strong>Description:</strong> <span th:text="${program.description}"></span></p>
+                <p><strong>Category:</strong> <span th:text="${program.classCategory}"></span></p>
+                <p><strong>Date:</strong> <span th:text="${program.classDate}"></span></p>
+                <p><strong>Time:</strong> <span th:text="${program.time}"></span></p>
+                <p><strong>Location:</strong> <span th:text="${program.location}"></span></p>
+                <p><strong>Prerequisite(s):</strong> <span th:text="${program.prerequisites}"></span></p>
+                <p><strong>Member Fee: $</strong> <span th:text="${program.memberFee}"></span></p>
+                <p><strong>Non-member Fee: $</strong> <span th:text="${program.nonMemberFee}"></span></p>
+                
+                <button id="unregister-button" th:attr="data-class-id=${program.classId}" class="confirm-button">
+                    Unregister
+                </button>                
+
+                <a href="/user/user-dashboard"><button type="button">Go back</button></a>                
+            </div>
+    </body>
+</html>

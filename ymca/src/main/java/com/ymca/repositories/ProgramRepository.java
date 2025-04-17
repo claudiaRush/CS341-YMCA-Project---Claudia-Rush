@@ -15,6 +15,8 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
 
     List<Program> findByClassName(String className);
 
+    Program findByClassId(Integer classId);
+
     // cancel a class by creating a cancellation message
     @Modifying
     @Transactional
@@ -50,11 +52,11 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
         "AND p.className NOT LIKE 'CANCELLED%'")
         List<Program> findProgramsByInstructor(@Param("staffId") Integer staffId);
 
-@Query("SELECT p FROM Program p JOIN p.enrollments e JOIN e.user u WHERE p.className NOT LIKE 'CANCELLED%' AND u.username = :username AND p.classDate > :currentDate")
-    List<Program> findUpcomingProgramsForUser(@Param("username") String username, @Param("currentDate") String currentDate);
+    @Query("SELECT p FROM Program p JOIN p.enrollments e JOIN e.user u WHERE p.className NOT LIKE 'CANCELLED%' AND u.username = :username AND p.classDate > :currentDate")
+        List<Program> findUpcomingProgramsForUser(@Param("username") String username, @Param("currentDate") String currentDate);
 
-    @Query("SELECT p FROM Program p JOIN p.enrollments e JOIN e.user u WHERE u.username = :username AND p.className LIKE 'CANCELLED%'")
-List<Program> findCancelledProgramsByUser(@Param("username") String username);
+        @Query("SELECT p FROM Program p JOIN p.enrollments e JOIN e.user u WHERE u.username = :username AND p.className LIKE 'CANCELLED%'")
+    List<Program> findCancelledProgramsByUser(@Param("username") String username);
 
 
 }
