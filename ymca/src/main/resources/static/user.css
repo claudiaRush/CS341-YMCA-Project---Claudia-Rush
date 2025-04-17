@@ -49,6 +49,10 @@
     padding: 1em;
 }
 
+.registered-class p{
+    text-decoration: none;
+}
+
 .success-message{
     background-color: black;
     color: white;

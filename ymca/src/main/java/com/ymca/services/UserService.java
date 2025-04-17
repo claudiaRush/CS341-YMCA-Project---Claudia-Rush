@@ -129,6 +129,17 @@ public class UserService {
             return "Sorry, this class is full.";
         }
 
+        Integer userId = user.getUserId();
+        //prerequisite check
+        String prerequisiteName = program.getPrerequisites();
+
+        if (prerequisiteName != null && !prerequisiteName.isBlank()) {
+            boolean passedPrerequisite = enrollmentRepository.hasPassedPrerequisite(userId, classId);
+            if (!passedPrerequisite) {
+                return "You must pass the prerequisite in order to register for this class.";
+            }
+        }
+
         Enrollment enrollment = new Enrollment();
         enrollment.setId(enrollmentId);
         enrollment.setUser(user);

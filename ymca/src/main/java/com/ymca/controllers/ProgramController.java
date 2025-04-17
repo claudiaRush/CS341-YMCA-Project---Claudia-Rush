@@ -53,7 +53,7 @@ public class ProgramController {
                              @RequestParam("location") String location,
                              @RequestParam("memberFee") double memberFee,
                              @RequestParam("nonMemberFee") double nonMemberFee,
-                             @RequestParam("prerequisites") String prerequisites,
+                             @RequestParam("prerequisite") String prerequisite,
                              @RequestParam("capacity") int capacity,
                              @RequestParam("instructorId") Integer instructorId){
 
@@ -70,7 +70,7 @@ public class ProgramController {
             program.setLocation(location);
             program.setMemberFee(memberFee);
             program.setNonMemberFee(nonMemberFee);
-            program.setPrerequisites(prerequisites);
+            program.setPrerequisites(prerequisite);
             program.setCapacity(capacity);
 
             System.out.println("Received: " + date + ", " + className);

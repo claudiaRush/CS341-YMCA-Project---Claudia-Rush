@@ -1,5 +1,6 @@
 package com.ymca.models;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
@@ -25,5 +26,8 @@ public class Enrollment {
     @MapsId("userId")
     @JoinColumn(name = "UserId")
     private User user;
+
+    @Column(name = "HasPassed")
+    private boolean passed;
 
 }
