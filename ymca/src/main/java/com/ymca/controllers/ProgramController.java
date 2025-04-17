@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.ymca.models.Program;
 import com.ymca.services.ProgramService;
@@ -33,12 +34,6 @@ public class ProgramController {
         return programService.getProgramWithInstructor(classId);
     }
 
-    // Endpoint to get all programs
-    // @GetMapping("/programs")
-    // public List<Program> getAllPrograms() {
-    //     return programService.getAllPrograms();
-    // }
-
     @GetMapping("/addProgram")
     public String showProgramForm() {
         return "admin-dashboard"; //the page that the form goes on
@@ -55,7 +50,8 @@ public class ProgramController {
                              @RequestParam("nonMemberFee") double nonMemberFee,
                              @RequestParam("prerequisite") String prerequisite,
                              @RequestParam("capacity") int capacity,
-                             @RequestParam("instructorId") Integer instructorId){
+                             @RequestParam("instructorId") Integer instructorId,
+                             RedirectAttributes redirectAttributes){
 
         DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
         DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
@@ -78,7 +74,8 @@ public class ProgramController {
             programService.createProgram(program, instructorId); // Save each date separately
         }
 
-        return "redirect:/admin-dashboard"; // Redirect to admin page
+        redirectAttributes.addFlashAttribute("success", "Successfully added the program(s)!");
+        return "redirect:/admin-dashboard";
     }
 
     @GetMapping("/check-conflict")
@@ -101,10 +98,9 @@ public class ProgramController {
     }
 
     @PutMapping("/programs/{classId}/cancel")
-    public ResponseEntity<Void> cancelProgram(@PathVariable Integer classId) {
+    public ResponseEntity<String> cancelProgram(@PathVariable Integer classId) {
         programService.cancelProgram(classId); // make sure this exists in your service
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok("Class canceled successfully.");
     }
-
 
 }

@@ -11,3 +11,8 @@
     display: flex;
     flex-wrap: wrap;
 }
+
+.success-message{
+    background-color: black;
+    color: white;
+}

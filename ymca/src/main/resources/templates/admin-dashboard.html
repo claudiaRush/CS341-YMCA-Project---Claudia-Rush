@@ -2,6 +2,7 @@
     <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
         <head>
             <script src="/admin-dash.js" defer></script>
+            <script src="/class-details.js" defer></script>
             <link rel="stylesheet" th:href="@{/home.css}">
             <link rel="stylesheet" href="/admin.css">
             <title>Admin Dashboard</title>
@@ -22,6 +23,16 @@
         </header>
 
         <section>
+            <div th:if="${success}" class="success-message">
+                <p th:text="${success}"></p>
+                <button id="dismiss-success" type="button">Dismiss</button>
+            </div>   
+
+            <div th:if="${param.success}" class="success-message">
+                <p th:text="${param.success}"></p>
+                <button id="dismiss-success" type="button">Dismiss</button>
+            </div>            
+
             <h1>Add a New Program</h1>
             <form th:action="@{/addProgram}" method="POST" id="programForm">
                 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
@@ -44,7 +55,6 @@
                             <option value="Pilates">Pilates</option>
                             <option value="Yoga">Yoga</option>
                             <option value="Zumba">Zumba</option>
-                            <!-- add more later -->
                         </select></td>
                     </tr>
                     <tr>
@@ -77,7 +87,6 @@
                         <td><label for="dates">Selected Dates:</label></td>
                         <td>
                             <ul id="selected-dates-list">
-                                <!-- Selected dates will be displayed here -->
                             </ul>
                         </td>
                     </tr>
@@ -91,7 +100,6 @@
                             <option value="Pool East">Pool East</option>
                             <option value="Pool West">Pool West</option>
                             <option value="Arobics Room">Arobics Room</option>
-                            <!-- add more later -->
                         </select></td>
                     </tr>
                     <tr>

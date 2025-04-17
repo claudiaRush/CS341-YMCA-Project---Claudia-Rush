@@ -22,7 +22,7 @@ import lombok.Setter;
 @Setter
 @Table(name = "class")
 @JsonIgnoreProperties({"teaches"})
-public class Program {
+public class Program{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY) // Auto-incrementing primary key

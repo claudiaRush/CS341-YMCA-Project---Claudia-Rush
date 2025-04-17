@@ -24,7 +24,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @Table(name = "user") // Maps to 'user' table in MySQL
-public class User implements UserDetails {
+public class User implements UserDetails{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY) // Auto-incrementing primary key
@@ -46,12 +46,14 @@ public class User implements UserDetails {
     @Column(name = "LastName", nullable = false)
     private String lastName;
 
-    // TODO: fix for sqlite compatability
     @Column(name = "Membership", nullable = false)
     private boolean isMember;
 
     @Column(name = "BirthDate")
     private String birthdate;
+
+    @Column(name = "AccountStatus")
+    private boolean accountStatus;
 
     public LocalDate getBirthdate() {
         return LocalDate.parse(this.birthdate);

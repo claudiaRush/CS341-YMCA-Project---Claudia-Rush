@@ -55,10 +55,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             })
                             .then(response => {
                                 if (response.ok) {
-                                    document.getElementById("cancel-message").innerText = "Class cancelled successfully.";
-                                    setTimeout(() => {
-                                        window.location.href = "/admin-dashboard";
-                                    }, 1500);
+                                    window.location.href = "/admin-dashboard?success=Class cancelled successfully.";
                                 } else {
                                     alert("Failed to cancel the class.");
                                 }
