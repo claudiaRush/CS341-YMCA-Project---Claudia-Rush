@@ -184,11 +184,16 @@ public class UserService {
     
         return null;
     }
-    
 
     public List<Program> getUpcomingProgramsForUser(String username) {
         String currentDate = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+        System.out.println("Fetching programs for " + username + " with date > " + currentDate);
+        List<Program> programs = programRepository.findUpcomingProgramsForUser(username, currentDate);
+        for (Program p : programs) {
+            System.out.println("Found class: " + p.getClassName() + " - Date: " + p.getClassDate());
+        }
         return programRepository.findUpcomingProgramsForUser(username, currentDate);
+
     }    
 
     public List<Program> getCancelledProgramsForUser(String username) {

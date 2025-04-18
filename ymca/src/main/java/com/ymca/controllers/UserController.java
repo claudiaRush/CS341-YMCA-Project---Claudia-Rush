@@ -90,6 +90,8 @@ public String login(@RequestParam String username, @RequestParam String password
         // Fetch registered and cancelled programs
         List<Program> registeredPrograms = userService.getUpcomingProgramsForUser(username);
         model.addAttribute("registeredPrograms", registeredPrograms);
+        System.out.println("Registered programs: " + registeredPrograms.size());
+
     
         List<Program> cancelledPrograms = userService.getCancelledProgramsForUser(username);
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd"); // match your date format

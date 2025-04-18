@@ -12,7 +12,7 @@
     flex-wrap: wrap;
 }
 
-.success-message{
+#success-message{
     background-color: black;
     color: white;
 }

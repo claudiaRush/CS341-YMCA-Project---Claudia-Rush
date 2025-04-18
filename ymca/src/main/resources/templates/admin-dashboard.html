@@ -23,15 +23,11 @@
         </header>
 
         <section>
-            <div th:if="${success}" class="success-message">
-                <p th:text="${success}"></p>
+            <div th:if="${success != null or param.success != null}" id="success-message">
+                <p th:text="${success != null ? success : param.success}"></p>
                 <button id="dismiss-success" type="button">Dismiss</button>
-            </div>   
-
-            <div th:if="${param.success}" class="success-message">
-                <p th:text="${param.success}"></p>
-                <button id="dismiss-success" type="button">Dismiss</button>
-            </div>            
+            </div>
+                 
 
             <h1>Add a New Program</h1>
             <form th:action="@{/addProgram}" method="POST" id="programForm">

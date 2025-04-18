@@ -52,7 +52,7 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
         "AND p.className NOT LIKE 'CANCELLED%'")
         List<Program> findProgramsByInstructor(@Param("staffId") Integer staffId);
 
-    @Query("SELECT p FROM Program p JOIN p.enrollments e JOIN e.user u WHERE p.className NOT LIKE 'CANCELLED%' AND u.username = :username AND p.classDate > :currentDate")
+    @Query("SELECT p FROM Program p JOIN p.enrollments e JOIN e.user u WHERE p.className NOT LIKE 'CANCELLED%' AND u.username = :username AND p.classDate >= :currentDate")
         List<Program> findUpcomingProgramsForUser(@Param("username") String username, @Param("currentDate") String currentDate);
 
         @Query("SELECT p FROM Program p JOIN p.enrollments e JOIN e.user u WHERE u.username = :username AND p.className LIKE 'CANCELLED%'")
