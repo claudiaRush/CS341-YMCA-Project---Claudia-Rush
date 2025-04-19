@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <script th:src="@{/user-dash.js}" defer></script>   
+        <link rel="stylesheet" href="/home.css">
+        <link rel="stylesheet" href="/user.css">
+        <title>My Account</title>
+        <meta name="csrf-token" th:content="${_csrf.token}" />
+    </head>
+    <body>
+        <header>
+            <a href="#"><div class="ymca"></div></a>
+            <a th:href="@{/user/user-dashboard}">YMCA</a>
+            <nav>
+                <ul>
+                    <li><a href="#">My Schedule</a></li>
+                    <li><a href="#">Register</a></li>
+                    <li><a th:href="@{/user/account-details}">Account</a></li>
+                </ul>
+                <form th:action="@{/logout}" method="post">
+                    <input type="submit" value="Sign Out"/> 
+                 </form>
+            </nav>
+        </header>
+        <section>
+            <h1><span th:text="${user.username}"></span> account information</h1>
+        </section>
+        
+    </body>
+</html>

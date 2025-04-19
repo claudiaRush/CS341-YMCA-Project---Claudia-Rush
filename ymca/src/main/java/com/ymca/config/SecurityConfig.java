@@ -39,9 +39,8 @@ public class SecurityConfig{
                 "/js/**", "/images/**", "/login", "/register", "/programs", "/programs.js", "/upcoming-programs").permitAll()  // Allow access to login and home pages
                 .requestMatchers("/admin-dashboard", "/addProgram", "/class-details", "/admin.css").hasRole("ADMIN")
                 .requestMatchers("user-dashboard", "/user/register-class", 
-                    "/user/user-dashboard", "/user-class-details", "/user.css").hasRole("USER") //URLs
-                .requestMatchers("/user/unregister/**", "/user/register/**")
-                    .hasRole("USER") // Register paths
+                    "/user/user-dashboard", "/user-class-details", "/user/account-details", "/user.css").hasRole("USER") //URLs
+                .requestMatchers("/user/unregister/**", "/user/register/**").hasRole("USER") // Register paths
                 .requestMatchers("/instructor-dashboard", "/class-roster", "/staff/roster/**", "/instructor.css").hasRole("INSTRUCTOR")
                 .anyRequest().authenticated()  // Require authentication for other pages
             )

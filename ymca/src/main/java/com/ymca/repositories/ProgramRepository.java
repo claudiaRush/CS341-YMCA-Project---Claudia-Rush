@@ -24,6 +24,7 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
             "p.description = 'Apologies, this class has been cancelled. Check the calendar to register for another time/date!' "
             +
             "WHERE p.id = :classId")
+            //" AND DELETE FROM Enrollment e WHERE e.classId = :classId")
     void cancelClass(@Param("classId") Integer classId);
 
     @Query("SELECT p from Program p WHERE p.location = :location AND p.classDate = :classDate " +

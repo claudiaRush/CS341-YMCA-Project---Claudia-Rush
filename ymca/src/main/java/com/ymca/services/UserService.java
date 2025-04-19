@@ -26,13 +26,10 @@ public class UserService {
 
     @Autowired
     private UserRepository userRepository;
-
     @Autowired
     private ProgramService programService;
-
     @Autowired
     private ProgramRepository programRepository;
-
     @Autowired
     private EnrollmentRepository enrollmentRepository;
 

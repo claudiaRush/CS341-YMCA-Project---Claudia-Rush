@@ -24,15 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
             cancelledPrograms.style.display = "block";
         }        
     }
-
-    const dismissSuccess = document.getElementById("dismiss-success");
-    const successBanner = document.getElementById("success-banner");
-
-    if (dismissSuccess && successBanner) {
-        dismissSuccess.addEventListener("click", () => {
-            successBanner.style.display = "none";
-        });
-    }
+    
 
     const registerButtons = document.querySelectorAll(".register-button");
         registerButtons.forEach(button => {
@@ -43,7 +35,14 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    //banner will reappear on next login, for now
+
+    const dismissSuccess = document.getElementById("dismiss-success-button");
+    const successBanner = document.getElementById("success-message");
+    dismissSuccess.addEventListener("click", function () {
+        successBanner.style.display = "none";
+    });
+
+    //dismiss the cancellation notice. it will reappear on next login (for now)
     const dismissButton = document.getElementById("dismiss-button");
     if (dismissButton) {
         dismissButton.addEventListener("click", function() {

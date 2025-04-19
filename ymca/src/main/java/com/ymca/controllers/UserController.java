@@ -212,4 +212,14 @@ public String login(@RequestParam String username, @RequestParam String password
         return "redirect:/user/user-dashboard";
     }
 
+    @GetMapping("/account-details")
+    public String viewUserAccount(Authentication authentication, Model model) {
+        String username = authentication.getName(); // Gets the logged-in username
+        Optional<User> user = userService.findByUsername(username); // You need this method in your service
+
+        if (user.isPresent()) {
+            model.addAttribute("user", user.get());
+        }
+        return "account-details";
+    }
 }
