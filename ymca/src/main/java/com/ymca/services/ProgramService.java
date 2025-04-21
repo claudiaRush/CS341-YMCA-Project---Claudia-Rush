@@ -77,9 +77,9 @@ public class ProgramService {
         return programRepository.findUpcomingPrograms(currentDate);
     }
 
-    public void deleteProgram(Integer classId) {
-        programRepository.deleteClass(classId);
-    }    
+    // public void deleteProgram(Integer classId) {
+    //     programRepository.deleteClass(classId);
+    // }    
 
     public Program getProgramWithInstructor(Integer classId) {
         Program program = programRepository.findById(classId).orElse(null);

@@ -127,9 +127,7 @@ public class UserService {
         }
 
         Integer userId = user.getUserId();
-        //prerequisite check
         String prerequisiteName = program.getPrerequisites();
-
         if (prerequisiteName != null && !prerequisiteName.isBlank()) {
             boolean passedPrerequisite = enrollmentRepository.hasPassedPrerequisite(userId, classId);
             if (!passedPrerequisite) {
@@ -177,6 +175,14 @@ public class UserService {
         int enrolledCount = enrollmentRepository.countByProgram_ClassId(classId); 
         if (enrolledCount >= program.getCapacity()) {
             return "Sorry, this class is full";
+        }
+
+        String prerequisiteName = program.getPrerequisites();
+        if (prerequisiteName != null && !prerequisiteName.isBlank()) {
+            boolean passedPrerequisite = enrollmentRepository.hasPassedPrerequisite(user.getUserId(), classId);
+            if (!passedPrerequisite) {
+                return "You must pass the prerequisite in order to register for this class.";
+            }
         }
     
         return null;

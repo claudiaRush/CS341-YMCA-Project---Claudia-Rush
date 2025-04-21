@@ -10,8 +10,10 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.ymca.models.Enrollment;
 import com.ymca.models.EnrollmentId;
@@ -33,15 +35,9 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, Enrollme
     FROM Enrollment e
     WHERE e.user.userId = :userId
       AND e.passed = true
-      AND e.program.className = (
-          SELECT p.className
-          FROM Program p
-          WHERE p.classId = :classId
-      )
+      AND e.program.classId = :classId
     """)
     boolean hasPassedPrerequisite(@Param("userId") Integer userId, @Param("classId") Integer classId);
-
-
 
 
 }

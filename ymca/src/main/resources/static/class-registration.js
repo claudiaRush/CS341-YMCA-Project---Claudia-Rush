@@ -35,7 +35,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function showBanner(bannerElement, message) {
-        console.log("Displaying banner with message:", message);
         if (bannerElement) {
             bannerElement.innerHTML = `<p>${message}</p>`;
             bannerElement.style.display = "block";

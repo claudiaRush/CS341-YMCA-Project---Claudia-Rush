@@ -39,13 +39,12 @@ public interface UserRepository extends JpaRepository<User, Integer> {
                         WHERE u.UserId = :userId
                         AND c.Date = :classDate
                         AND c.Time = :startTime
+                        AND c.ClassName NOT LIKE 'CANCELLED:%'
                         """, nativeQuery = true)
         List<User> findConflictingClassesForUser(@Param("userId") Integer userId,
                         @Param("classDate") String classDate,
                         @Param("startTime") String startTime);
 
-        // CURRENTLY NOT ENFORCED ELSEWHERE
-        // disallow registration where user does not meet prereq
         @Query(value = """
                         SELECT e.*
                         FROM enrollment e

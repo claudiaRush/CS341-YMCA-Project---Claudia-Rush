@@ -14,16 +14,23 @@ document.addEventListener("DOMContentLoaded", () => {
     const dismissed = localStorage.getItem("bannerDismissed") === "true";
     const cancelledPrograms = document.getElementById("cancelled-banner");
 
-    //shows up at every login (for now)
+    
     if (cancelledPrograms) {
-        cancelledPrograms.style.display = "block";
         const currentCancelHash = JSON.stringify(cancelledProgramIds);
         const previousHash = localStorage.getItem("cancelledHash");
-
+    
+        if (currentCancelHash !== previousHash) {
+            localStorage.setItem("bannerDismissed", "false");
+            localStorage.setItem("cancelledHash", currentCancelHash);
+        }
+    
+        const dismissed = localStorage.getItem("bannerDismissed") === "true";
         if (!dismissed) {
             cancelledPrograms.style.display = "block";
-        }        
+        }
     }
+    
+    
     
 
     const registerButtons = document.querySelectorAll(".register-button");
@@ -38,9 +45,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const dismissSuccess = document.getElementById("dismiss-success-button");
     const successBanner = document.getElementById("success-message");
-    dismissSuccess.addEventListener("click", function () {
-        successBanner.style.display = "none";
-    });
+    
+    if (dismissSuccess && successBanner) {
+        dismissSuccess.addEventListener("click", function () {
+            successBanner.style.display = "none";
+        });
+    }
 
     //dismiss the cancellation notice. it will reappear on next login (for now)
     const dismissButton = document.getElementById("dismiss-button");

@@ -119,8 +119,8 @@ public String login(@RequestParam String username, @RequestParam String password
         model.addAttribute("username", username);
     
         if (success != null) {
-            model.addAttribute("registrationSuccess", true);
-        }
+            model.addAttribute("success", success);
+        }        
         if (error != null) {
             model.addAttribute("registrationError", error); 
         }
@@ -162,7 +162,8 @@ public String login(@RequestParam String username, @RequestParam String password
 
         if (failureReason != null) {
             redirect.addFlashAttribute("error", failureReason);
-            return "redirect:/user/user-dashboard";
+            redirect.addAttribute("id", classId); // So the program can be reloaded
+            return "redirect:/user/class-registration";
         }
         
         Program program = programService.getProgram(classId);

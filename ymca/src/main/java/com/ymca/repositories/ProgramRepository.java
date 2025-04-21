@@ -24,7 +24,6 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
             "p.description = 'Apologies, this class has been cancelled. Check the calendar to register for another time/date!' "
             +
             "WHERE p.id = :classId")
-            //" AND DELETE FROM Enrollment e WHERE e.classId = :classId")
     void cancelClass(@Param("classId") Integer classId);
 
     @Query("SELECT p from Program p WHERE p.location = :location AND p.classDate = :classDate " +
@@ -34,10 +33,10 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
     @Query("SELECT p FROM Program p WHERE p.className NOT LIKE 'CANCELLED%' AND p.classDate >= :currentDate ORDER BY p.classDate ASC")
     List<Program> findUpcomingPrograms(@Param("currentDate") String currentDate);
 
-    @Modifying
-    @Transactional
-    @Query("DELETE FROM Program p WHERE p.id = :classId")
-    void deleteClass(@Param("classId") Integer classId);
+    // @Modifying
+    // @Transactional
+    // @Query("DELETE FROM Program p WHERE p.id = :classId")
+    // void deleteClass(@Param("classId") Integer classId);
 
     @Query("SELECT p FROM Program p " +
        "JOIN FETCH p.teaches t " +
@@ -56,7 +55,7 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
     @Query("SELECT p FROM Program p JOIN p.enrollments e JOIN e.user u WHERE p.className NOT LIKE 'CANCELLED%' AND u.username = :username AND p.classDate >= :currentDate")
         List<Program> findUpcomingProgramsForUser(@Param("username") String username, @Param("currentDate") String currentDate);
 
-        @Query("SELECT p FROM Program p JOIN p.enrollments e JOIN e.user u WHERE u.username = :username AND p.className LIKE 'CANCELLED%'")
+    @Query("SELECT p FROM Program p JOIN p.enrollments e JOIN e.user u WHERE u.username = :username AND p.className LIKE 'CANCELLED%'")
     List<Program> findCancelledProgramsByUser(@Param("username") String username);
 
 
