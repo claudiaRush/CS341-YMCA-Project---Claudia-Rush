@@ -88,7 +88,6 @@ public class ProgramService {
             if (!teachesList.isEmpty()) {
                 Staff instructor = teachesList.get(0).getStaff();
                 System.out.println("Instructor: " + instructor.getFirstName() + " " + instructor.getLastName());
-                //program.setInstructorName(instructor.getFirstName() + " " + instructor.getLastName());
             } else {
                 System.out.println("No instructor found for classId: " + classId);
             }

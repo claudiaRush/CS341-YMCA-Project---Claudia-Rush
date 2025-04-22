@@ -24,7 +24,45 @@
         </header>
         <section>
             <h1><span th:text="${user.username}"></span> account information</h1>
+            <p>Email: <span th:text="${user.email}"></span></p>
+            <p>First Name: <span th:text="${user.firstName}"></span></p>
+            <p>Last Name: <span th:text="${user.lastName}"></span></p>
+            <p>Birthdate: <span th:text="${user.birthdate}"></span></p>
+            <p>Membership Status: <span th:text="${user.isMember}"></span></p>
         </section>
+        <section>
+            <h2>Your Dependents</h2>
+            <div th:if="${dependents != null and !dependents.isEmpty()}">
+                <ul>
+                    <li th:each="dep : ${dependents}">
+                        <span th:text="${dep.firstName} + ' ' + ${dep.lastName} + ' (' + ${dep.birthdate} + ')'"></span>
+                        - Member: <span th:text="${dep.isMember}"></span>
+                        <form th:action="@{/user/remove-dependent}" method="post" style="display: inline;">
+                            <input type="hidden" name="dependentId" th:value="${dep.dependentId}" />
+                            <button type="submit">Remove</button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+            <div th:if="${dependents == null or dependents.isEmpty()}">
+                <p>You have no dependents yet.</p>
+            </div>
         
+            <h3>Add a Dependent</h3>
+            <form th:action="@{/user/add-dependent}" method="post">
+                <label for="firstName">First Name:</label>
+                <input type="text" name="firstName" required />
+                <label for="lastName">Last Name:</label>
+                <input type="text" name="lastName" required />
+                <label for="birthdate">Birthdate:</label>
+                <input type="date" name="birthdate" required />
+                <label for="isMember">Is a Member?</label>
+                <select name="isMember">
+                    <option value="true">Yes</option>
+                    <option value="false">No</option>
+                </select>
+                <button type="submit">Add Dependent</button>
+            </form>
+        </section>        
     </body>
 </html>

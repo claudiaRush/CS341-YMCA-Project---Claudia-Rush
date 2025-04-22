@@ -1,1 +1,0 @@
-The models map the database columns to the entity objects, also automatically create getter and setter methods.

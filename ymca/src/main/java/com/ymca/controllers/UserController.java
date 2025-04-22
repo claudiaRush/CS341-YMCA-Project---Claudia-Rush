@@ -14,6 +14,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -23,8 +24,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.ymca.models.Dependent;
 import com.ymca.models.Program;
 import com.ymca.models.User;
+import com.ymca.repositories.DependentRepository;
 import com.ymca.repositories.EnrollmentRepository;
 import com.ymca.services.ProgramService;
 import com.ymca.services.UserService;
@@ -44,11 +47,14 @@ public class UserController {
     @Autowired
     private EnrollmentRepository enrollmentRepository;
 
-@PostMapping("/login")
-public String login(@RequestParam String username, @RequestParam String password) {
-    Optional<User> user = userService.validateUser(username, password);
-    return user.map(u -> "Login successful!").orElse("Invalid username or password");
-}
+    @Autowired
+    private DependentRepository dependentRepository;
+
+    @PostMapping("/login")
+    public String login(@RequestParam String username, @RequestParam String password) {
+        Optional<User> user = userService.validateUser(username, password);
+        return user.map(u -> "Login successful!").orElse("Invalid username or password");
+    }
 
     // Get user by ID endpoint
     @GetMapping("/{id}")
@@ -216,11 +222,52 @@ public String login(@RequestParam String username, @RequestParam String password
     @GetMapping("/account-details")
     public String viewUserAccount(Authentication authentication, Model model) {
         String username = authentication.getName(); // Gets the logged-in username
-        Optional<User> user = userService.findByUsername(username); // You need this method in your service
+        Optional<User> optionalUser = userService.findByUsername(username); // You need this method in your service
 
-        if (user.isPresent()) {
-            model.addAttribute("user", user.get());
+        if (optionalUser.isPresent()) {
+            User user = optionalUser.get();
+            model.addAttribute("user", user);
+            model.addAttribute("dependents", dependentRepository.findByUser(user));
         }
         return "account-details";
     }
+
+    @PostMapping("/add-dependent")
+    public String addDependent(@ModelAttribute Dependent dependent,Authentication authentication,
+        RedirectAttributes redirectAttributes) {
+
+        String username = authentication.getName();
+        Optional<User> optionalUser = userService.findByUsername(username);
+
+        if (optionalUser.isEmpty()) {
+            redirectAttributes.addFlashAttribute("error", "User not found.");
+            return "redirect:/user/account-details";
+        }
+
+        User user = optionalUser.get();
+
+        // 10 dependents limit
+        List<Dependent> dependents = dependentRepository.findByUser(user);
+        if (dependents.size() >= 10) {
+            redirectAttributes.addFlashAttribute("error", "You can only add up to 10 dependents.");
+            return "redirect:/user/account-details";
+        }
+
+        dependent.setUser(user);
+        dependentRepository.save(dependent);
+        redirectAttributes.addFlashAttribute("success", "Dependent added successfully!");
+
+        return "redirect:/user/account-details";
+    }
+
+    @PostMapping("/delete-dependent")
+    public String deleteDependent(@RequestParam("dependentId") Integer dependentId,
+        RedirectAttributes redirectAttributes) {
+        
+        
+        redirectAttributes.addFlashAttribute("success", "Dependent removed.");
+        return "redirect:/user/account-details";
+    }
+
+
 }

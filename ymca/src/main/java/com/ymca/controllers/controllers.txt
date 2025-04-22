@@ -1,2 +1,0 @@
-The controller classes handle the HTTP requests/responses using GET and POST mappings, 
-such as logging in and registration and creating programs. 
