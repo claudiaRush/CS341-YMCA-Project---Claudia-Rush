@@ -1,37 +1,71 @@
 <!DOCTYPE html>
-    <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
-        <head>
-            <link rel="stylesheet" href="/home.css">
-            <title>YMCA</title>
-        </head>
-    <body>
-        <header>
-            <a href="#"><img th:src="@{/images/ymcaLogo.jpg}" alt="YMCA Logo" class="logo"/></a>            
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" href="/home.css" />
+    <title>YMCA</title>
+</head>
+
+<body>
+    <header>
+        <div class="logo-container">
+            <a href="#"><img th:src="@{/images/ymcaLogo.jpg}" alt="YMCA Logo" class="logo" /></a>
             <a th:href="@{/home}">YMCA</a>
-            <nav>
-                <ul>
-                    <li><a th:href="@{/login}">Login</a></li>
-                    <li><a th:href="@{/register}">Register</a></li>
-                    <li><a th:href="@{/programs}">View Programs</a></li>
-                </ul>
-            </nav>
-        </header>
-        <h1>Welcome!</h1>
-        <div th:if="${param.error}">
-            Invalid username and password.
         </div>
-        <form th:action="@{/login}" method="post" id="loginForm">
-            <div class="container">
-                <div>
+        <nav>
+            <ul>
+                <li><a th:href="@{/login}">Login</a></li>
+                <li><a th:href="@{/register}">Register</a></li>
+                <li><a th:href="@{/programs}">View Programs  </a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main class="content-wrapper">
+        <section class="background-images">
+            <div class="bg-img" th:style="'background-image: url(' + @{/images/fitnessClass.png} + ')'"></div>
+            <div class="bg-img" th:style="'background-image: url(' + @{/images/people.png} + ')'"></div>
+        </section>
+        <section class="left-column">
+            <h1>Welcome to the La Crosse YMCA!</h1>
+            <div class="slideshow-container">
+                <img class="slide" th:src="@{/images/pool.png}" alt="Facility Pool" />
+                <img class="slide" th:src="@{/images/weightRoom.jpg}" alt="Fitness Center" />
+            </div>
+            <p>Explore our programs, fitness classes, and community events.</p>
+        </section>
+    
+        <section class="right-column">
+            <div th:if="${param.error}" class="error-message">
+                Invalid username and password.
+            </div>
+            <h1>Account Login</h1>
+            <form th:action="@{/login}" method="post" id="loginForm">
+                <div class="form-group">
                     <label for="username"><b>Username</b></label>
                     <input type="text" placeholder="Enter Username" name="username" required>
                 </div>
-                <div>
+                <div class="form-group">
                     <label for="password"><b>Password</b></label>
-                <input type="password" placeholder="Enter Password" name="password" required>
+                    <input type="password" placeholder="Enter Password" name="password" required>
                 </div>
-                <input type="submit" value = "Login">
-            </div>
-        </form>
-    </body>
+                <input type="submit" value="Login">
+            </form>
+        </section>
+    </main> 
+    <script>
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+    
+        function showSlide() {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+            });
+            slides[slideIndex].classList.add('active');
+            slideIndex = (slideIndex + 1) % slides.length;
+        }
+    
+        showSlide(); 
+        setInterval(showSlide, 3000); 
+    </script>   
+</body>
 </html>
