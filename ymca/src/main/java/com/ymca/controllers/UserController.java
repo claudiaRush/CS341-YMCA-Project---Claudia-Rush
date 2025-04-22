@@ -260,12 +260,21 @@ public class UserController {
         return "redirect:/user/account-details";
     }
 
-    @PostMapping("/delete-dependent")
+    @PostMapping("/delete-dependent") //soft delete
     public String deleteDependent(@RequestParam("dependentId") Integer dependentId,
         RedirectAttributes redirectAttributes) {
         
+         Optional<Dependent> optionalDependent = dependentRepository.findById(dependentId);
+
+        if (optionalDependent.isPresent()) {
+            Dependent dependent = optionalDependent.get();
+            dependent.setActive(false);
+            dependentRepository.save(dependent);
+           redirectAttributes.addFlashAttribute("success", "Dependent removed.");
+        } else {
+            redirectAttributes.addFlashAttribute("error", "Dependent not found.");
+        }
         
-        redirectAttributes.addFlashAttribute("success", "Dependent removed.");
         return "redirect:/user/account-details";
     }
 
