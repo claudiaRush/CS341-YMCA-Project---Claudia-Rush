@@ -171,7 +171,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         `;
 
                         programElement.addEventListener('click', function() {
-                            window.location.href = `class-details?id=${program.classId}`;
+                            window.location.href = `/programs/${program.classId}`;
                         });
 
                         programListDiv.appendChild(programElement);

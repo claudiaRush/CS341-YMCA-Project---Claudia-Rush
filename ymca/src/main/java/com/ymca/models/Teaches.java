@@ -34,7 +34,7 @@ public class Teaches {
     @JoinColumn(name = "InstructorId", referencedColumnName = "StaffId")
     private Staff staff;
 
-    @JsonBackReference  // This will be the "back" side of the relationship (teaches -> program)
+    @JsonBackReference
     public Program getProgram() {
         return program;
     }

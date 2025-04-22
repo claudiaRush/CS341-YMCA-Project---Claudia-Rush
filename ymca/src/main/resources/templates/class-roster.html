@@ -1,9 +1,18 @@
 <!DOCTYPE html>
     <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
         <head>
+            <link rel="stylesheet" href="/home.css">
+            <link rel="stylesheet" href="/instructor.css">
             <title>Class Roster</title>
         </head>
     <body>
+        <header>
+            <a href="#"><div class="ymca"></div></a>
+            <a th:href="@{/staff/instructor-dashboard}">YMCA</a>
+            <form th:action="@{/logout}" method="post"> 
+                <input type="submit" value="Sign Out"/> 
+             </form>
+        </header>
         <div>
             <h2>Class Roster</h2>
         

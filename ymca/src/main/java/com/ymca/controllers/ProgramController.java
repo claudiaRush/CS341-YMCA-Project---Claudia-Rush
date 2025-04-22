@@ -8,6 +8,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,6 +18,9 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.ymca.models.Program;
+import com.ymca.models.Staff;
+import com.ymca.models.Teaches;
+import com.ymca.repositories.TeachesRepository;
 import com.ymca.services.ProgramService;
 
 @Controller
@@ -25,18 +29,27 @@ public class ProgramController {
 
     @Autowired
     private ProgramService programService;
+    @Autowired
+    private TeachesRepository teachesRepository;
 
     // Endpoint to get a program by ID
     @GetMapping("/programs/{classId}")
-    @ResponseBody
-    public Program getProgram(@PathVariable Integer classId) {
-        System.out.println("getting info from class Id...");
-        return programService.getProgramWithInstructor(classId);
+    public String getProgramDetails(@PathVariable Integer classId, Model model) {
+        Program program = programService.getProgramWithInstructor(classId);
+        model.addAttribute("program", program);
+
+        List<Teaches> teachesList = teachesRepository.findById_ClassId(classId);
+        if (!teachesList.isEmpty()) {
+            Staff instructor = teachesList.get(0).getStaff();
+            model.addAttribute("instructor", instructor);
+        }
+
+        return "class-details";
     }
 
     @GetMapping("/addProgram")
     public String showProgramForm() {
-        return "admin-dashboard"; //the page that the form goes on
+        return "admin-dashboard"; //the page that the form goes on (for now)
     }
 
     @PostMapping("/addProgram")
@@ -92,10 +105,10 @@ public class ProgramController {
         return programs;
     }
 
-    @GetMapping("/class-details")
-    public String classDetailsPage() {
-        return "class-details"; // will resolve to class-details.html
-    }
+    // @GetMapping("/class-details")
+    // public String classDetailsPage() {
+    //     return "class-details"; // will resolve to class-details.html
+    // }
 
     @PutMapping("/programs/{classId}/cancel")
     public ResponseEntity<String> cancelProgram(@PathVariable Integer classId) {

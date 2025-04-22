@@ -8,7 +8,7 @@
     <body>
         <header>
             <a href="#"><div class="ymca"></div></a>
-            <a href="#">YMCA</a>
+            <a th:href="@{/staff/instructor-dashboard}">YMCA</a>
             <form th:action="@{/logout}" method="post"> 
                 <input type="submit" value="Sign Out"/> 
              </form>
