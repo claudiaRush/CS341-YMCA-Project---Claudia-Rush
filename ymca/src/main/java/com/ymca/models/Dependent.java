@@ -36,9 +36,13 @@ public class Dependent {
     private String birthdate;
 
     @Column(name = "Membership", nullable = false)
-    private boolean isMember;
+    private boolean member;
 
     @Column(name = "IsActive", nullable = false)
-    private boolean isActive;
+    private boolean active;
+
+    public String getMembershipStatus() {
+        return member ? "Yes" : "No";
+    }    
 
 }

@@ -227,7 +227,13 @@ public class UserController {
         if (optionalUser.isPresent()) {
             User user = optionalUser.get();
             model.addAttribute("user", user);
-            model.addAttribute("dependents", dependentRepository.findByUser(user));
+
+            List<Dependent> dependents = dependentRepository.findByUser(user)
+            .stream()
+            .filter(Dependent::isActive) // only active ones
+            .collect(Collectors.toList());
+            model.addAttribute("dependents", dependents);
+        
         }
         return "account-details";
     }
@@ -254,13 +260,14 @@ public class UserController {
         }
 
         dependent.setUser(user);
+        dependent.setActive(true);
         dependentRepository.save(dependent);
         redirectAttributes.addFlashAttribute("success", "Dependent added successfully!");
 
         return "redirect:/user/account-details";
     }
 
-    @PostMapping("/delete-dependent") //soft delete
+    @PostMapping("/remove-dependent") //soft delete
     public String deleteDependent(@RequestParam("dependentId") Integer dependentId,
         RedirectAttributes redirectAttributes) {
         

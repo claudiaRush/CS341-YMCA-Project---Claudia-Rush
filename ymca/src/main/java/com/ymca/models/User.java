@@ -67,4 +67,7 @@ public class User implements UserDetails{
     @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
     private List<Enrollment> enrollments; // List of programs the user is enrolled in
 
+    public String getMembershipStatus() {
+        return isMember ? "Yes" : "No";
+    }   
 }
