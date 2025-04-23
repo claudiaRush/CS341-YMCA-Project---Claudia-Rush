@@ -147,15 +147,31 @@ public class UserController {
     }
 
     @GetMapping("/register-class")
-    public String showClassRegistrationPage(@RequestParam("id") int classId, Model model) {
+    public String showClassRegistrationPage(@RequestParam("id") int classId, 
+            Authentication authentication, Model model) {
         Program program = programService.getProgram(classId);
         
         if (program == null) {
-            System.out.println("No program found with classId: " + classId);
             return "error-page"; // You can create a custom error page template
         }
 
+        String username = authentication.getName();
+        Optional<User> optionalUser = userService.findByUsername(username);
+
+        if (optionalUser.isEmpty()) {
+            return "error-page";
+        }
+
+        User user = optionalUser.get();
+        List<Dependent> dependents = dependentRepository.findByUser(user)
+            .stream()
+            .filter(Dependent::isActive)
+            .toList();
+
         model.addAttribute("program", program);
+        model.addAttribute("user", user);
+        model.addAttribute("dependents", dependents);
+        
         return "register-class"; 
     }
 

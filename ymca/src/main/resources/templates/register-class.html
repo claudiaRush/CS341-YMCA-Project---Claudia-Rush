@@ -39,6 +39,16 @@
                 
                 <form id="registrationForm" th:action="@{/user/register}" method="post">
                     <input type="hidden" name="id" th:value="${program.classId}" />
+                    <div th:if="${dependents != null and !dependents.isEmpty()}">
+                        <label for="dependent">Select Member:</label>
+                        <select name="dependentId" id="dependent" required>
+                            <option th:text="${user.firstName} + ' ' + ${user.lastName}"></option>
+                            <option th:each="dep : ${dependents}" 
+                                    th:value="${dep.dependentId}" 
+                                    th:text="${dep.firstName} + ' ' + ${dep.lastName}">
+                            </option>
+                        </select>
+                    </div>
                     <button type="submit" id="confirmButton">Confirm Registration</button>
                 </form>
 
