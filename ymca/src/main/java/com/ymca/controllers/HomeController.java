@@ -13,12 +13,12 @@ public class HomeController {
 
     @GetMapping("/user-dashboard")
     public String userDashboard() {
-        return "user-dashboard"; // Redirects to the user dashboard template
+        return "user/user-dashboard"; // Redirects to the user dashboard template
     }
 
     @GetMapping("/admin-dashboard")
     public String adminDashboard(Authentication authentication) {
-       return "admin-dashboard";
+       return "admin/admin-dashboard";
     }
 
     // @GetMapping("/instructor-dashboard")
@@ -28,7 +28,7 @@ public class HomeController {
 
     @GetMapping("/front-desk-dashboard")
     public String frontDeskDashboard() {
-        return "front-desk-dashboard"; // Redirects to the front desk dashboard template
+        return "front-desk/front-desk-dashboard"; // Redirects to the front desk dashboard template
     }
 
     @GetMapping("/login")

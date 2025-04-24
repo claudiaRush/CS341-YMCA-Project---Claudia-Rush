@@ -77,7 +77,7 @@ public class StaffController {
             model.addAttribute("programs", programs);
             model.addAttribute("instructorName", instructor.getFirstName() + " " + instructor.getLastName());
     
-            return "instructor-dashboard";
+            return "instructor/instructor-dashboard";
         }
     
         return "redirect:/home";
@@ -97,7 +97,7 @@ public class StaffController {
             model.addAttribute("className", program.getClassName()); // or .getClassName(), whatever your field is called
             model.addAttribute("classId", classId); // still pass this if needed
 
-            return "class-roster";
+            return "instructor/class-roster";
         }
 
         return "redirect:/staff/instructor-dashboard";

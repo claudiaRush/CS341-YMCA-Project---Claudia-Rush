@@ -131,7 +131,7 @@ public class UserController {
             model.addAttribute("registrationError", error); 
         }
     
-        return "user-dashboard";
+        return "user/user-dashboard";
     }
     
 
@@ -172,7 +172,7 @@ public class UserController {
         model.addAttribute("user", user);
         model.addAttribute("dependents", dependents);
         
-        return "register-class"; 
+        return "user/register-class"; 
     }
 
 
@@ -217,7 +217,7 @@ public class UserController {
     public String showClassDetails(@PathVariable("id") Integer id, Model model) {
         Program program = programService.getProgram(id);
         model.addAttribute("program", program);
-        return "user-class-details";
+        return "user/user-class-details";
     }
 
     @GetMapping("/unregister")
@@ -251,7 +251,7 @@ public class UserController {
             model.addAttribute("dependents", dependents);
         
         }
-        return "account-details";
+        return "user/account-details";
     }
 
     @PostMapping("/add-dependent")

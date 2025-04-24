@@ -44,12 +44,12 @@ public class ProgramController {
             model.addAttribute("instructor", instructor);
         }
 
-        return "class-details";
+        return "admin/class-details";
     }
 
     @GetMapping("/addProgram")
     public String showProgramForm() {
-        return "admin-dashboard"; //the page that the form goes on (for now)
+        return "admin/admin-dashboard"; //the page that the form goes on (for now)
     }
 
     @PostMapping("/addProgram")
