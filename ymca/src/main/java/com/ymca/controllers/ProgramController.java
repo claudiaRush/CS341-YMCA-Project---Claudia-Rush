@@ -37,6 +37,7 @@ public class ProgramController {
     public String getProgramDetails(@PathVariable Integer classId, Model model) {
         Program program = programService.getProgramWithInstructor(classId);
         model.addAttribute("program", program);
+        model.addAttribute("classId", classId);
 
         List<Teaches> teachesList = teachesRepository.findById_ClassId(classId);
         if (!teachesList.isEmpty()) {
@@ -105,15 +106,10 @@ public class ProgramController {
         return programs;
     }
 
-    // @GetMapping("/class-details")
-    // public String classDetailsPage() {
-    //     return "class-details"; // will resolve to class-details.html
-    // }
-
     @PutMapping("/programs/{classId}/cancel")
     public ResponseEntity<String> cancelProgram(@PathVariable Integer classId) {
         programService.cancelProgram(classId); // make sure this exists in your service
-        return ResponseEntity.ok("Class canceled successfully.");
+        return ResponseEntity.ok("Class cancelled successfully.");
     }
 
 }
