@@ -20,19 +20,17 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, Enrollme
     List<Enrollment> findById_ClassId(Integer classId);
     List<Enrollment> findById_UserId(Integer userId);
 
+    Optional<Enrollment> findById_UserIdAndProgram_ClassId(Integer userId, Integer classId);
+
     int countByProgram_ClassId(Integer classId);
-
-    Enrollment findByUserAndProgram(Optional<User> user, Program program);
-
 
     @Query("""
     SELECT COUNT(e) > 0
     FROM Enrollment e
-    WHERE e.user.userId = :userId
+    WHERE e.id.userId = :userId
       AND e.passed = true
       AND e.program.classId = :classId
     """)
     boolean hasPassedPrerequisite(@Param("userId") Integer userId, @Param("classId") Integer classId);
-
 
 }

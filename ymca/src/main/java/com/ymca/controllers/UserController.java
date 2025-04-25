@@ -170,6 +170,7 @@ public class UserController {
 
         model.addAttribute("program", program);
         model.addAttribute("user", user);
+        model.addAttribute("userId", user.getUserId());
         model.addAttribute("dependents", dependents);
         
         return "user/register-class"; 
@@ -178,13 +179,33 @@ public class UserController {
 
     // Handle the actual registration of the user for the class
     @PostMapping("/register")
-    public String registerUserForProgram(@RequestParam("id") int classId, Authentication authentication, RedirectAttributes redirect) {
+    public String registerUserForProgram(@RequestParam("classId") Integer classId, 
+            @RequestParam("userId") Integer participantId, Authentication authentication, 
+            RedirectAttributes redirect) {
         String username = authentication.getName();
-        String failureReason = userService.registerUserToProgram(username, classId);
+
+        Optional<User> optionalUser = userService.findByUsername(username);
+        if (optionalUser.isEmpty()) {
+            redirect.addFlashAttribute("error", "User not found.");
+            return "redirect:/user/user-dashboard";
+        }
+
+        //check if registering a dependent or self
+        User user = optionalUser.get();
+        boolean isUser = (user.getUserId() == participantId);
+
+        // Check if there is a reason the user cannot register for the class
+        String failureReason;
+        if (isUser) {
+            failureReason = userService.registerUserToProgram(username, classId);
+        } else {
+            failureReason = userService.registerDependentToProgram(user, participantId, classId);
+        }
+        //String failureReason = userService.registerUserToProgram(username, classId);
 
         if (failureReason != null) {
             redirect.addFlashAttribute("error", failureReason);
-            redirect.addAttribute("id", classId); // So the program can be reloaded
+            redirect.addAttribute("classId", classId); // So the program can be reloaded
             return "redirect:/user/class-registration";
         }
         

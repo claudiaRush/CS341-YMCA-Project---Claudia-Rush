@@ -91,11 +91,11 @@ public class StaffController {
        
         if (program != null) {
 
-            List<User> roster = programService.getRosterForClass(classId);
+            List<String> roster = programService.getRosterForClass(classId);
 
             model.addAttribute("roster", roster);
-            model.addAttribute("className", program.getClassName()); // or .getClassName(), whatever your field is called
-            model.addAttribute("classId", classId); // still pass this if needed
+            model.addAttribute("className", program.getClassName());
+            model.addAttribute("classId", classId);
 
             return "instructor/class-roster";
         }

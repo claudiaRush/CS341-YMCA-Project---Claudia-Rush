@@ -38,11 +38,13 @@
                 <div id="error-banner" style="display: none;"></div>
                 
                 <form id="registrationForm" th:action="@{/user/register}" method="post">
-                    <input type="hidden" name="id" th:value="${program.classId}" />
+                    <input type="hidden" name="classId" th:value="${program.classId}" />
+                    <input type="hidden" name="userId" th:value="${userId}" />
                     <div th:if="${dependents != null and !dependents.isEmpty()}">
                         <label for="dependent">Select Member:</label>
                         <select name="dependentId" id="dependent" required>
-                            <option th:text="${user.firstName} + ' ' + ${user.lastName}"></option>
+                            <option th:value="${user.userId}" 
+                                    th:text="${user.firstName} + ' ' + ${user.lastName}"></option>
                             <option th:each="dep : ${dependents}" 
                                     th:value="${dep.dependentId}" 
                                     th:text="${dep.firstName} + ' ' + ${dep.lastName}">

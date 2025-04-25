@@ -22,7 +22,7 @@ public class EnrollmentId implements Serializable {
 
     public EnrollmentId() {}
 
-    public EnrollmentId(Integer classId, Integer userId) {
+    public EnrollmentId(Integer userId, Integer classId) {
         this.classId = classId;
         this.userId = userId;
     }

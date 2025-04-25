@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
         registrationForm.addEventListener("submit", async function (event) {
             event.preventDefault(); // Stop form for now
 
-            const classId = document.querySelector('input[name="id"]').value;
+            const classId = document.querySelector('input[name="classId"]').value;
 
             try {
                 const res = await fetch(`/user/check-conflict?id=${classId}`);

@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -15,10 +16,11 @@ import com.ymca.models.Program;
 import com.ymca.models.Staff;
 import com.ymca.models.Teaches;
 import com.ymca.models.User;
+import com.ymca.repositories.DependentRepository;
 import com.ymca.repositories.EnrollmentRepository;
 import com.ymca.repositories.ProgramRepository;
 import com.ymca.repositories.TeachesRepository;
-
+import com.ymca.repositories.UserRepository;
 
 @Service
 public class ProgramService {
@@ -31,6 +33,12 @@ public class ProgramService {
 
     @Autowired
     private EnrollmentRepository enrollmentRepository;
+
+    @Autowired
+    private UserRepository userRepository;
+    
+    @Autowired
+    private DependentRepository dependentRepository;
 
     // Get a program by ID
     public Program getProgram(int classId) {
@@ -97,15 +105,23 @@ public class ProgramService {
         return program;
     }
 
-    public List<User> getRosterForClass(int classId) {
+    public List<String> getRosterForClass(int classId) {
         List<Enrollment> enrollments = enrollmentRepository.findById_ClassId(classId);
 
-        // Extract the list of users from the enrollments
-        List<User> roster = enrollments.stream()
-                                       .map(Enrollment::getUser)  // Get the User from each Enrollment
-                                       .collect(Collectors.toList()); // Collect them into a list
+        List<String> roster = new ArrayList<>();
 
-        return roster; // Return the roster of users
+        for (Enrollment enrollment : enrollments) {
+            Integer id = enrollment.getId().getUserId();
+
+            userRepository.findById(id).ifPresentOrElse(
+                user -> roster.add(user.getFirstName() + " " + user.getLastName()),
+                () -> dependentRepository.findById(id).ifPresent(
+                    dependent -> roster.add(dependent.getFirstName() + " " + dependent.getLastName())
+                )
+            );
+        }
+
+        return roster;
     }
 
     public void cancelProgram(Integer classId) {
