@@ -42,7 +42,7 @@
                     <input type="hidden" name="userId" th:value="${userId}" />
                     <div th:if="${dependents != null and !dependents.isEmpty()}">
                         <label for="dependent">Select Member:</label>
-                        <select name="dependentId" id="dependent" required>
+                        <select name="userId" id="dependent" required>
                             <option th:value="${user.userId}" 
                                     th:text="${user.firstName} + ' ' + ${user.lastName}"></option>
                             <option th:each="dep : ${dependents}" 

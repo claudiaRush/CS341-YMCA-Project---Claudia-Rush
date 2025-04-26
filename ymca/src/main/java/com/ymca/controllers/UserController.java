@@ -190,18 +190,10 @@ public class UserController {
             return "redirect:/user/user-dashboard";
         }
 
-        //check if registering a dependent or self
-        User user = optionalUser.get();
-        boolean isUser = (user.getUserId() == participantId);
-
         // Check if there is a reason the user cannot register for the class
-        String failureReason;
-        if (isUser) {
-            failureReason = userService.registerUserToProgram(username, classId);
-        } else {
-            failureReason = userService.registerDependentToProgram(user, participantId, classId);
-        }
-        //String failureReason = userService.registerUserToProgram(username, classId);
+        User user = optionalUser.get();
+        boolean isUser = (user.getUserId().equals(participantId));
+        String failureReason = userService.registerParticipantToProgram(user, participantId, classId, !isUser);
 
         if (failureReason != null) {
             redirect.addFlashAttribute("error", failureReason);

@@ -20,10 +20,14 @@ public class EnrollmentId implements Serializable {
     @Column(name = "UserId")
     private Integer userId;
 
+    @Column(name = "DependentId")
+    private Integer dependentId;
+
     public EnrollmentId() {}
 
-    public EnrollmentId(Integer userId, Integer classId) {
+    public EnrollmentId(Integer userId, Integer classId, Integer dependentId) {
         this.classId = classId;
         this.userId = userId;
+        this.dependentId = dependentId;
     }
 }
