@@ -10,6 +10,10 @@ body {
     background-color: #deeef0; 
 }
 
+label {
+    color: rgb(0, 0, 0);
+}
+
 header {
     background-color: #006b6b;
     color: white;
@@ -109,4 +113,12 @@ input[type="submit"] {
     cursor: pointer;
     padding: 1em;
     background-color: white;
+}
+
+footer {
+    background-color: #006b6b;
+    color: white;
+    text-align: center;
+    padding: 1em;
+    margin-top: 2em;
 }
