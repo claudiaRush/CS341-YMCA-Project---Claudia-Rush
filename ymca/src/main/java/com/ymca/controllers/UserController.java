@@ -179,9 +179,10 @@ public class UserController {
 
     // Handle the actual registration of the user for the class
     @PostMapping("/register")
-    public String registerUserForProgram(@RequestParam("classId") Integer classId, 
-            @RequestParam("userId") Integer participantId, Authentication authentication, 
-            RedirectAttributes redirect) {
+    public String registerUserForProgram( @RequestParam Integer ownerId, 
+            @RequestParam("participantId") Integer participantId, @RequestParam("classId") Integer classId,
+                Authentication authentication, RedirectAttributes redirect) {
+
         String username = authentication.getName();
 
         Optional<User> optionalUser = userService.findByUsername(username);
@@ -212,9 +213,10 @@ public class UserController {
 
     @GetMapping("/check-conflict")
     @ResponseBody
-    public Map<String, Object> checkConflict(@RequestParam("id") int classId, Authentication auth) {
-        String username = auth.getName();
-        String result = userService.checkConflictOnly(username, classId);
+    public Map<String, Object> checkConflict(@RequestParam("id") int classId, 
+        @RequestParam("participantId") int participantId, Authentication auth) {
+
+        String result = userService.checkConflictOnly(participantId, classId);
 
         Map<String, Object> response = new HashMap<>();
         if (result != null) {
@@ -234,13 +236,17 @@ public class UserController {
     }
 
     @GetMapping("/unregister")
-    public String unregisterUserFromProgram(@RequestParam("id") Integer classId, Authentication authentication, RedirectAttributes redirect) {
+    public String unregisterUserFromProgram(@RequestParam("id") Integer classId, 
+        @RequestParam(value = "dependentId", required = false) Integer dependentId,
+        Authentication authentication, RedirectAttributes redirect) {
+
         String username = authentication.getName();
-        boolean removed = userService.unregisterUserFromProgram(username, classId);
+        
+        boolean removed = userService.unregisterUserFromProgram(username, classId, dependentId);
 
         if (removed) {
-            redirect.addAttribute("success", "You have been unregistered from the class.");
-
+            redirect.addAttribute("success", dependentId == null ? 
+                "You have been unregistered from the class." : "The dependent has been unregistered from the class.");
         } else {
             redirect.addAttribute("error", "Could not remove registration.");
         }

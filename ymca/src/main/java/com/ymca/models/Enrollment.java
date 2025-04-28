@@ -22,10 +22,6 @@ public class Enrollment {
     @JoinColumn(name = "ClassId")
     private Program program;
 
-    // @ManyToOne
-    // @MapsId("userId")
-    // @JoinColumn(name = "UserId")
-    // private User user;
 
     @Column(name = "HasPassed")
     private boolean passed;
