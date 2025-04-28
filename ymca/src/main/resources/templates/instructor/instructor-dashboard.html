@@ -7,23 +7,37 @@
         </head>
     <body>
         <header>
-            <a href="#"><div class="ymca"></div></a>
-            <a th:href="@{/staff/instructor-dashboard}">YMCA</a>
+            <div class="logo-container">
+                <a href="#"><img th:src="@{/images/ymcaLogo.jpg}" alt="YMCA Logo" class="logo" /></a>
+                <a th:href="@{/staff/instructor-dashboard}">YMCA</a>
+            </div>
             <form th:action="@{/logout}" method="post"> 
                 <input type="submit" value="Sign Out"/> 
              </form>
         </header>
         <h1>My Classes:</h1>
-            <div id="program-list">
-                <div th:each="program : ${programs}" class="program-item">
-                    <h3 th:text="${program.className}">Program Name</h3>
-                    <p th:text="'Date: ' + ${program.classDate}">Program Date</p>
-                    <p th:text="'Time: ' + ${program.time}">Program Time</p>
-                    <p th:text="'Location: ' + ${program.location}">Program Location</p>
-    
-                    <a th:href="@{'/staff/roster/' + ${program.classId}}" class="btn btn-primary">View Roster</a>
+        <div class="calendar">
+            <div class="calendar-header">
+                <div class="day">Sunday</div>
+                <div class="day">Monday</div>
+                <div class="day">Tuesday</div>
+                <div class="day">Wednesday</div>
+                <div class="day">Thursday</div>
+                <div class="day">Friday</div>
+                <div class="day">Saturday</div>
+            </div>
+            <div class="calendar-body">
+                <div class="day-column" th:each="day : ${week}">
+                    <div class="class-item" th:each="program : ${day.programs}">
+                        <h4 th:text="${program.className}"></h4>
+                        <p th:text="${program.time}"></p>
+                        <p th:text="${program.location}"></p>
+                        <a th:href="@{'/staff/roster/' + ${program.classId}}">View Roster</a>
+                    </div>
                 </div>
             </div>
+        </div>
+        
             <div th:if="${#lists.isEmpty(programs)}">
                 <p>You are not currently teaching any programs.</p>
             </div>

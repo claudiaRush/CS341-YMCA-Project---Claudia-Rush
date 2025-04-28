@@ -1,5 +1,11 @@
 package com.ymca.controllers;
 
+import java.security.Principal;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.YearMonth;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Optional;
 
@@ -61,27 +67,6 @@ public class StaffController {
         staffService.updateStaff(staff);
         return ResponseEntity.ok("Staff updated successfully");
     }
-    
-    @GetMapping("/instructor-dashboard")
-    public String getInstructorDashboard(Authentication authentication, Model model) {
-        System.out.println("Getting dashboard...");
-        String username = authentication.getName();
-        Optional<Staff> staff = staffService.findByUsername(username); 
-    
-        if (staff.isPresent() && staff.get().isInstructor()) {
-            System.out.println("Staff is instructor");
-            Staff instructor = staff.get();
-    
-            List<Program> programs = staffService.getProgramsForInstructor(instructor.getStaffId());
-            System.out.println("Programs found: " + programs.size());
-            model.addAttribute("programs", programs);
-            model.addAttribute("instructorName", instructor.getFirstName() + " " + instructor.getLastName());
-    
-            return "instructor/instructor-dashboard";
-        }
-    
-        return "redirect:/home";
-    }
 
     @GetMapping("/roster/{classId}")
     public String viewRoster(@PathVariable Integer classId, Model model) {
@@ -101,6 +86,27 @@ public class StaffController {
         }
 
         return "redirect:/staff/instructor-dashboard";
-    }   
+    }  
+
+    @GetMapping("/instructor-dashboard")
+    public String getInstructorDashboard(Authentication authentication, Model model) {
+        System.out.println("Getting dashboard...");
+        String username = authentication.getName();
+        Optional<Staff> staff = staffService.findByUsername(username);
+   
+        if (staff.isPresent() && staff.get().isInstructor()) {
+            System.out.println("Staff is instructor");
+            Staff instructor = staff.get();
+   
+            List<Program> programs = staffService.getProgramsForInstructor(instructor.getStaffId());
+            System.out.println("Programs found: " + programs.size());
+            model.addAttribute("programs", programs);
+            model.addAttribute("instructorName", instructor.getFirstName() + " " + instructor.getLastName());
+   
+            return "instructor/instructor-dashboard";
+        }
+   
+        return "redirect:/home";
+    }
 
 }
