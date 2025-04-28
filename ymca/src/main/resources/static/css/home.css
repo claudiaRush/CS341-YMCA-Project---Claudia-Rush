@@ -1,8 +1,9 @@
+
 /* General Body Styling */
 body {
-    font-family: Verdana, sans-serif;
     margin: 0;
-    background-color: #f4f4f4;
+    padding: 0;
+    font-family: Arial, sans-serif;
 }
 
 /* Header Styling */

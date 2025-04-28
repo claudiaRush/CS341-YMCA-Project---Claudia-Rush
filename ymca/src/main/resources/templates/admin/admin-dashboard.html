@@ -9,8 +9,10 @@
         </head>
     <body>
         <header>
-            <a href="#"><div class="ymca"></div></a>
-            <a th:href="@{/admin-dashboard}">YMCA</a>
+            <div class="logo-container">
+                <a href="#"><img th:src="@{/images/ymcaLogo.jpg}" alt="YMCA Logo" class="logo" /></a>
+                <a th:href="@{/admin-dashboard}">YMCA</a>
+            </div>
             <nav>
                 <ul>
                     <li><a href="#">Add a Program</a></li>
