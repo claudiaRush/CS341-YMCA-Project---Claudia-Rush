@@ -32,12 +32,7 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
 
     @Query("SELECT p FROM Program p WHERE p.className NOT LIKE 'CANCELLED%' AND p.classDate >= :currentDate ORDER BY p.classDate ASC")
     List<Program> findUpcomingPrograms(@Param("currentDate") String currentDate);
-
-    // @Modifying
-    // @Transactional
-    // @Query("DELETE FROM Program p WHERE p.id = :classId")
-    // void deleteClass(@Param("classId") Integer classId);
-
+    
     @Query("SELECT p FROM Program p " +
        "JOIN FETCH p.teaches t " +
        "JOIN FETCH t.staff s " + 

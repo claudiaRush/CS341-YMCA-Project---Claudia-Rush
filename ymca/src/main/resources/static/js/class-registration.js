@@ -4,14 +4,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (registrationForm) {
         registrationForm.addEventListener("submit", async function (event) {
-            event.preventDefault(); // Stop form for now
+            event.preventDefault(); // Prevent form submission for now
 
+            // Get URL parameters and form values
             const urlParams = new URLSearchParams(window.location.search);
             const classId = urlParams.get('id');
-            const participantId = document.querySelector('select[name="participantId"]').value;
+            const selectElement = document.querySelector('select[name="participantId"]');
+            const hiddenInput = document.querySelector('input[name="participantId"]');
+            const participantId = selectElement ? selectElement.value : (hiddenInput ? hiddenInput.value : null);
+
+            // Determine if participant is user or dependent
+            const participantTypeInput = document.getElementById("participantType");
+            const userId = parseInt(document.getElementById("registrationForm").getAttribute("data-user-id"));
+            if (participantTypeInput && participantId !== null) {
+                participantTypeInput.value = parseInt(participantId) === userId ? "user" : "dependent";
+            }
+
+            if (!participantId || !classId) {
+                alert("Missing participant or class information.");
+                return;
+            }
 
             try {
-                const res = await fetch(`/user/check-conflict?id=${classId}&participantId=${participantId}`);
+                // Make fetch request to check for conflicts
+                const res = await fetch(`/user/check-conflict?classId=${classId}&participantId=${participantId}&participantType=${participantTypeInput.value}`);
 
                 if (!res.ok) {
                     throw new Error("Server error while checking for conflict");
@@ -24,9 +40,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     return;
                 }
 
+                // Confirm registration
                 const confirmRegistration = confirm("Are you sure you want to register for this class?");
                 if (confirmRegistration) {
-                    registrationForm.submit();
+                    registrationForm.submit(); // Submit the form if no conflicts
                 }
 
             } catch (err) {
@@ -43,7 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    //unregister logic
+    // Unregister logic
     const unregisterButton = document.getElementById("unregister-button");
     const participantSelect = document.getElementById("participant-select");
 
@@ -63,7 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 // Check if unregistering a dependent
                 if (selectedValue !== "user") {
-                url += `&dependentId=${selectedValue}`;
+                    url += `&dependentId=${selectedValue}`;
                 }
                 
                 window.location.href = url; // Redirect to unregistration URL
@@ -72,3 +89,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 });
+
+// Set participant type (user or dependent)
+function setParticipantType() {
+    const participantSelect = document.getElementById('participantId');
+    const participantTypeInput = document.getElementById('participantType');
+
+    // Set participantType based on selection
+    const selectedOption = participantSelect.options[participantSelect.selectedIndex];
+    if (selectedOption.value == user.userId) {
+        participantTypeInput.value = 'user';  // Set to 'user' if selected participant is the user
+    } else {
+        participantTypeInput.value = 'dependent';  // Set to 'dependent' if a dependent is selected
+    }
+}

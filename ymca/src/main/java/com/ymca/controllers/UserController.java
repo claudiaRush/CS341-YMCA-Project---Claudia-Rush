@@ -8,7 +8,6 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -33,8 +32,10 @@ import com.ymca.models.Program;
 import com.ymca.models.User;
 import com.ymca.repositories.DependentRepository;
 import com.ymca.repositories.EnrollmentRepository;
+import com.ymca.services.EnrollmentService;
 import com.ymca.services.ProgramService;
 import com.ymca.services.UserService;
+import com.ymca.dto.RegistrationRequestDTO;
 
 @Controller
 //@RequestMapping("/api/users/update")
@@ -50,6 +51,8 @@ public class UserController {
 
     @Autowired
     private EnrollmentRepository enrollmentRepository;
+    @Autowired
+    private EnrollmentService enrollmentService;
 
     @Autowired
     private DependentRepository dependentRepository;
@@ -181,51 +184,38 @@ public class UserController {
 
     // Handle the actual registration of the user for the class
     @PostMapping("/register")
-    public String registerUserForProgram( @RequestParam Integer ownerId, 
-            @RequestParam("participantId") Integer participantId, @RequestParam("classId") Integer classId,
-                Authentication authentication, RedirectAttributes redirect) {
+    public String registerUserForProgram(@ModelAttribute RegistrationRequestDTO request,
+            RedirectAttributes redirectAttributes){
 
-        String username = authentication.getName();
-
-        Optional<User> optionalUser = userService.findByUsername(username);
-        if (optionalUser.isEmpty()) {
-            redirect.addFlashAttribute("error", "User not found.");
-            return "redirect:/user/user-dashboard";
-        }
-
-        // Check if there is a reason the user cannot register for the class
-        User user = optionalUser.get();
-        boolean isUser = (user.getUserId().equals(participantId));
-        String failureReason = userService.registerParticipantToProgram(user, participantId, classId, !isUser);
-
-        if (failureReason != null) {
-            redirect.addFlashAttribute("error", failureReason);
-            redirect.addAttribute("classId", classId); // So the program can be reloaded
-            return "redirect:/user/class-registration";
-        }
+        try {
+        String error = enrollmentService.registerParticipantToProgram(request);
         
-        Program program = programService.getProgram(classId);
-        String successMessage = "Registration successful for " + program.getClassName() + 
-                            " on " + program.getClassDate() + 
-                            " at " + program.getTime() + ".";
+        if (error != null) {
+            redirectAttributes.addFlashAttribute("error", error);
+            return "redirect:/user/dashboard";
+        }
 
-        redirect.addFlashAttribute("success", successMessage);
-        return "redirect:/user/user-dashboard";
+        redirectAttributes.addFlashAttribute("success", "Registration successful!");
+        return "redirect:/user/dashboard";
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            redirectAttributes.addFlashAttribute("error", "An error occurred during registration.");
+            return "redirect:/user/dashboard";
+        }
     }
 
     @GetMapping("/check-conflict")
     @ResponseBody
-    public Map<String, Object> checkConflict(@RequestParam("id") int classId, 
-        @RequestParam("participantId") int participantId, Authentication auth) {
+    public Map<String, Object> checkConflict(@ModelAttribute RegistrationRequestDTO request,
+                Authentication auth) {
 
-        String result = userService.checkConflictOnly(participantId, classId);
+        String result = enrollmentService.checkConflictOnly(request);
 
         Map<String, Object> response = new HashMap<>();
+        response.put("conflict", result != null);
         if (result != null) {
-            response.put("conflict", true);
             response.put("message", result);
-        } else {
-            response.put("conflict", false);
         }
         return response;
     }
@@ -252,9 +242,6 @@ public class UserController {
                 .map(Dependent::getDependentId)
                 .toList();
 
-        // Fetch enrollments where:
-        // - user is enrolled, or
-        // - one of their dependents is enrolled
         List<Enrollment> enrollments = enrollmentRepository.findByProgram_ClassIdAndUser_UserIdOrDependent_DependentIdIn(
             classId, user.getUserId(), dependentIds
         );
@@ -268,31 +255,6 @@ public class UserController {
         }
 
         List<Map<String, String>> participants = new ArrayList<>();
-
-        for (Enrollment enrollment : enrollments) {
-            if (enrollment == null) continue;
-
-            Map<String, String> participant = new HashMap<>();
-
-            if (enrollment.getDependent() != null) {
-                // It's a dependent
-                Dependent dependent = enrollment.getDependent();
-                participant.put("type", "dependent");
-                String name = dependent.getFirstName() + " " + dependent.getLastName();
-                participant.put("name", name);
-                participant.put("id", String.valueOf(dependent.getDependentId()));
-                System.out.println("Dependent: " + name);
-            } else if (enrollment.getUser() != null) {
-                // It's the user
-                User enrolledUser = enrollment.getUser();
-                participant.put("type", "user");
-                String name = enrolledUser.getFirstName() + " " + enrolledUser.getLastName();
-                participant.put("name", name);
-                participant.put("id", String.valueOf(enrolledUser.getUserId()));
-                System.out.println("User: " + name);
-            }
-            participants.add(participant);
-        }
 
         model.addAttribute("program", program);
         model.addAttribute("user", user);
@@ -310,7 +272,7 @@ public class UserController {
 
         String username = authentication.getName();
         
-        boolean removed = userService.unregisterUserFromProgram(username, classId, dependentId);
+        boolean removed = enrollmentService.unregisterUserFromProgram(username, classId, dependentId);
 
         if (removed) {
             redirect.addAttribute("success", dependentId == null ? 

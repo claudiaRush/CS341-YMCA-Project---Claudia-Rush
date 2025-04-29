@@ -1,3 +1,5 @@
+<!-- This is the page view of the program details when a user clicks on a program, 
+and includes a registration button -->
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
     <head>
@@ -8,12 +10,15 @@
     </head>
     <body>
         <header>
-            <a href="#"><div class="ymca"></div></a>
-            <a th:href="@{/user/user-dashboard}">YMCA</a>
+            <div class="logo-container">
+                <a href="#"><img th:src="@{/images/ymcaLogo.jpg}" alt="YMCA Logo" class="logo" /></a>
+                <a th:href="@{/user/user-dashboard}">YMCA</a>
+            </div>
             <nav>
                 <ul>
-                    <li><a href="#">Add a Program</a></li>
-                    <li><a href="#">Manage Staff</a></li>
+                    <li><a href="#">My Schedule</a></li>
+                    <li><a href="#">Register</a></li>
+                    <li><a th:href="@{/user/account-details}">Account</a></li>
                 </ul>
                 <form th:action="@{/logout}" method="POST"> 
                     <input type="submit" value="Sign Out"/> 
@@ -37,19 +42,26 @@
                 
                 <div id="error-banner" style="display: none;"></div>
                 
-                <form id="registrationForm" th:action="@{/user/register}" method="post">
+                <form id="registrationForm" th:action="@{/user/register}" method="post" th:attr="data-user-id=${userId}">
+                    <!-- Owner account/userID -->
                     <input type="hidden" name="ownerId" th:value="${userId}" />
-                    <input type="hidden" name="classId" th:value="${program.classId}" />
+                    <input type="hidden" id="participantType" name="participantType" value="user" />
+                <!-- This shows a drop down select menu if the user has dependents that are registered -->
                     <div th:if="${dependents != null and !dependents.isEmpty()}">
-                        <label for="dependent">Select Member:</label>
-                        <select name="participantId" id="dependent" required>
+                        <label for="participantId">Select Member:</label>
+                        <select name="participantId" id="participantId" required onchange="setParticipantType()">
                             <option th:value="${user.userId}" 
-                                    th:text="${user.firstName} + ' ' + ${user.lastName}"></option>
+                                    th:text="${user.firstName + ' ' + user.lastName}"></option>
                             <option th:each="dep : ${dependents}" 
                                     th:value="${dep.dependentId}" 
-                                    th:text="${dep.firstName} + ' ' + ${dep.lastName}">
+                                    th:text="${dep.firstName + ' ' + dep.lastName}">
                             </option>
                         </select>
+                    </div>
+                    <!-- If the user does not have any dependents -->
+                    <div th:if="${dependents == null or dependents.isEmpty()}">
+                        <input type="hidden" name="participantId" th:value="${user.userId}" />
+                        <input type="hidden" name="ownerId" th:value="${user.userId}" />
                     </div>
                     <button type="submit" id="confirmButton">Confirm Registration</button>
                 </form>

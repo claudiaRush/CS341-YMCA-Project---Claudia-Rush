@@ -1,3 +1,4 @@
+<!-- View a program that the user has already registered for, give them an option to unregister -->
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
     <head>
@@ -9,12 +10,15 @@
     </head>
     <body>
         <header>
-            <a href="#"><div class="ymca"></div></a>
-            <a th:href="@{/user/user-dashboard}">YMCA</a>
+            <div class="logo-container">
+                <a href="#"><img th:src="@{/images/ymcaLogo.jpg}" alt="YMCA Logo" class="logo" /></a>
+                <a th:href="@{/user/user-dashboard}">YMCA</a>
+            </div>
             <nav>
                 <ul>
-                    <li><a href="#">Add a Program</a></li>
-                    <li><a href="#">Manage Staff</a></li>
+                    <li><a href="#">My Schedule</a></li>
+                    <li><a href="#">Register</a></li>
+                    <li><a th:href="@{/user/account-details}">Account</a></li>
                 </ul>
                 <form th:action="@{/logout}" method="POST"> 
                     <input type="submit" value="Sign Out"/> 
