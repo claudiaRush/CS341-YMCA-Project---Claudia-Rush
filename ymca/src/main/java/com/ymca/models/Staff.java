@@ -83,4 +83,9 @@ public class Staff implements UserDetails{
     @OneToMany(mappedBy = "staff", fetch = FetchType.LAZY)
     @JsonBackReference
     private List<Teaches> teaches;
+
+    public void setStaffPassword(String string) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'setStaffPassword'");
+    }
 }

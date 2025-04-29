@@ -3,7 +3,9 @@ package com.ymca.controllers;
 import java.security.Principal;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.time.YearMonth;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -22,6 +24,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.ymca.models.Program;
 import com.ymca.models.Staff;
@@ -109,4 +112,42 @@ public class StaffController {
         return "redirect:/home";
     }
 
+    // admin special
+    @GetMapping("/manageStaff")
+    public String showProgramForm() {
+        return "admin/staff-manager"; //the page that the form goes on (for now)
+    }
+    @PostMapping("/addStaff")
+    public String addStaff(@RequestParam("staffEmail") String staffEmail,
+                           @RequestParam("staffUsername") String staffUsername,
+                           @RequestParam("firstName") String firstName,
+                           @RequestParam("lastName") String lastName,
+                           @RequestParam("role") String role,
+                           @RequestParam("birthdate") String birthdate,
+                           RedirectAttributes redirectAttributes) {
+    
+        Staff staff = new Staff();
+        staff.setStaffEmail(staffEmail);
+        staff.setStaffUsername(staffUsername);
+        staff.setStaffPassword("password"); // Default password
+        staff.setFirstName(firstName);
+        staff.setLastName(lastName);
+        staff.setRole(role);
+        staff.setBirthdate(birthdate); 
+    
+        staffService.createStaff(staff); 
+    
+        redirectAttributes.addFlashAttribute("success", "Successfully added new staff member!");
+        return "redirect:/admin/staff-manager";
+    }
+    
+    @Controller
+    public class AdminController {
+    
+        @GetMapping("/staff-manager")
+        public String showStaffManager() {
+            return "admin/staff-manager"; // staff-manager.html
+        }
+    }
+    
 }
