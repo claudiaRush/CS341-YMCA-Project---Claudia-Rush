@@ -86,4 +86,9 @@ public class StaffService {
         }
         return programs;
     }
+
+    public void createStaff(Staff staff) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'createStaff'");
+    }
 }
