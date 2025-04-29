@@ -1,4 +1,4 @@
--- class --
+-- class. stores the first(start) class and other info --
 CREATE TABLE class (
     ClassId INTEGER PRIMARY KEY AUTOINCREMENT,
     ClassName TEXT NOT NULL,
@@ -11,6 +11,15 @@ CREATE TABLE class (
     NonMemberFee INTEGER NOT NULL,
     Prerequisite TEXT,
     Capacity INTEGER NOT NULL
+);
+
+-- individual dates for recurring classes --
+CREATE TABLE classDate (
+    ClassId INTEGER NOT NULL,
+    ClassDateId INTEGER PRIMARY KEY AUTOINCREMENT,
+    Time TEXT NOT NULL, 
+    Date TEXT NOT NULL,   
+    FOREIGN KEY (ClassId) REFERENCES class(ClassId) ON DELETE CASCADE
 );
 
 -- staff --
