@@ -52,27 +52,27 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
         "AND p.className NOT LIKE 'CANCELLED%'")
         List<Program> findProgramsByInstructor(@Param("staffId") Integer staffId);
 
-    @Query("""
-        SELECT p FROM Program p
-        WHERE p.className NOT LIKE 'CANCELLED%'
-            AND p.classDate >= :currentDate
-            AND EXISTS (
-                SELECT 1 FROM Enrollment e
-                WHERE e.program = p AND e.id.userId = :userId
-            )
-    """)
-    List<Program> findUpcomingProgramsForUser(@Param("userId") Integer userId, @Param("currentDate") String currentDate);
-            
-    @Query("""
-    SELECT p FROM Program p
-    WHERE p.className LIKE 'CANCELLED%'
-        AND EXISTS (
-            SELECT 1 FROM Enrollment e
-            WHERE e.program = p AND e.id.userId = :userId
-        )
-    """)
-    List<Program> findCancelledProgramsByUser(@Param("userId") Integer userId);
-            
+        @Query("""
+            SELECT p FROM Program p
+            WHERE p.className NOT LIKE 'CANCELLED%'
+                AND p.classDate >= :currentDate
+                AND EXISTS (
+                    SELECT 1 FROM Enrollment e
+                    WHERE e.program = p AND e.user.userId = :userId
+                )
+        """)
+        List<Program> findUpcomingProgramsForUser(@Param("userId") Integer userId, @Param("currentDate") String currentDate);
+
+        @Query("""
+            SELECT p FROM Program p
+            WHERE p.className LIKE 'CANCELLED%'
+                AND EXISTS (
+                    SELECT 1 FROM Enrollment e
+                    WHERE e.program = p AND e.user.userId = :userId
+                )
+        """)
+        List<Program> findCancelledProgramsByUser(@Param("userId") Integer userId);
+        
 
 
 }

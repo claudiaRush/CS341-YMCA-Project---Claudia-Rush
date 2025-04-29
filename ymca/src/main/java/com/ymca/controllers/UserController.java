@@ -1,11 +1,14 @@
 package com.ymca.controllers;
 
+import java.security.Principal;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -25,6 +28,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.ymca.models.Dependent;
+import com.ymca.models.Enrollment;
 import com.ymca.models.Program;
 import com.ymca.models.User;
 import com.ymca.repositories.DependentRepository;
@@ -96,9 +100,7 @@ public class UserController {
         // Fetch registered and cancelled programs
         List<Program> registeredPrograms = userService.getUpcomingProgramsForUser(username);
         model.addAttribute("registeredPrograms", registeredPrograms);
-        System.out.println("Registered programs: " + registeredPrograms.size());
-
-    
+        
         List<Program> cancelledPrograms = userService.getCancelledProgramsForUser(username);
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd"); // match your date format
         LocalDate today = LocalDate.now();
@@ -134,10 +136,10 @@ public class UserController {
         return "user/user-dashboard";
     }
     
-
+    //show the program details before the user decides to register
     @GetMapping("/program-details/{id}")
-    public String viewProgramDetails(@PathVariable int id, Model model) {
-        Program program = programService.getProgram(id);
+    public String viewProgramDetails(@PathVariable("id") Integer classId, Model model) {
+        Program program = programService.getProgram(classId);
         if (program != null) {
             model.addAttribute("program", program);
             return "program-details";
@@ -228,12 +230,78 @@ public class UserController {
         return response;
     }
 
+    //shows the program details before the user decides to unregister
     @GetMapping("/user-class-details/{id}")
-    public String showClassDetails(@PathVariable("id") Integer id, Model model) {
-        Program program = programService.getProgram(id);
+    public String showClassDetails(@PathVariable("id") Integer classId, Model model, Principal principal) {
+        Program program = programService.getProgram(classId);
+
+        String username = principal.getName();
+        Optional<User> optionalUser = userService.findByUsername(username);
+
+        if (optionalUser.isEmpty()) {
+            return "redirect:/error";
+        }
+
+        User user = optionalUser.get();
+        System.out.println("Fetching enrollments for classId: " + classId);
+
+        // Fetch the user's dependents
+        List<Dependent> dependents = dependentRepository.findByUser(user);
+
+        List<Integer> dependentIds = dependents.stream()
+                .map(Dependent::getDependentId)
+                .toList();
+
+        // Fetch enrollments where:
+        // - user is enrolled, or
+        // - one of their dependents is enrolled
+        List<Enrollment> enrollments = enrollmentRepository.findByProgram_ClassIdAndUser_UserIdOrDependent_DependentIdIn(
+            classId, user.getUserId(), dependentIds
+        );
+
+        System.out.println("Enrollments: " + enrollments);
+
+        if (enrollments == null || enrollments.isEmpty()) {
+            System.out.println("No enrollments found for classId: " + classId + " and user: " + user.getUserId());
+        } else {
+            System.out.println("Enrollments found: " + enrollments.size());
+        }
+
+        List<Map<String, String>> participants = new ArrayList<>();
+
+        for (Enrollment enrollment : enrollments) {
+            if (enrollment == null) continue;
+
+            Map<String, String> participant = new HashMap<>();
+
+            if (enrollment.getDependent() != null) {
+                // It's a dependent
+                Dependent dependent = enrollment.getDependent();
+                participant.put("type", "dependent");
+                String name = dependent.getFirstName() + " " + dependent.getLastName();
+                participant.put("name", name);
+                participant.put("id", String.valueOf(dependent.getDependentId()));
+                System.out.println("Dependent: " + name);
+            } else if (enrollment.getUser() != null) {
+                // It's the user
+                User enrolledUser = enrollment.getUser();
+                participant.put("type", "user");
+                String name = enrolledUser.getFirstName() + " " + enrolledUser.getLastName();
+                participant.put("name", name);
+                participant.put("id", String.valueOf(enrolledUser.getUserId()));
+                System.out.println("User: " + name);
+            }
+            participants.add(participant);
+        }
+
         model.addAttribute("program", program);
+        model.addAttribute("user", user);
+        model.addAttribute("participants", participants);
+
         return "user/user-class-details";
     }
+
+
 
     @GetMapping("/unregister")
     public String unregisterUserFromProgram(@RequestParam("id") Integer classId, 

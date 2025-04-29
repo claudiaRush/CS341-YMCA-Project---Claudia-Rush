@@ -17,20 +17,30 @@ import com.ymca.models.User;
 
 public interface EnrollmentRepository extends JpaRepository<Enrollment, EnrollmentId> {
 
-    List<Enrollment> findById_ClassId(Integer classId);
-    List<Enrollment> findById_UserId(Integer userId);
-
-    Optional<Enrollment> findById_UserIdAndProgram_ClassId(Integer userId, Integer classId);
-
     int countByProgram_ClassId(Integer classId);
 
     @Query("""
     SELECT COUNT(e) > 0
     FROM Enrollment e
-    WHERE e.id.userId = :userId
+    WHERE e.user.userId = :userId
       AND e.passed = true
       AND e.program.classId = :classId
     """)
     boolean hasPassedPrerequisite(@Param("userId") Integer userId, @Param("classId") Integer classId);
+
+    @Query("SELECT e FROM Enrollment e WHERE e.user.userId = :userId AND e.program.classId = :classId AND (e.dependent.dependentId = :dependentId OR :dependentId IS NULL)")
+    Optional<Enrollment> findByUserIdAndClassIdAndOptionalDependentId(
+    @Param("userId") Integer userId, 
+    @Param("classId") Integer classId, 
+    @Param("dependentId") Integer dependentId);
+
+    @Query("SELECT e FROM Enrollment e WHERE e.user.userId = :userId AND e.program.classId = :classId AND e.dependent IS NULL")
+    List<Enrollment> findEnrollmentsByUserIdAndClassId(@Param("userId") Integer userId, @Param("classId") Integer classId);
+
+    List<Enrollment> findByProgram_ClassIdAndUser_UserIdOrDependent_DependentIdIn(
+      Integer classId, Integer userId, List<Integer> dependentIds
+    );
+
+    List<Enrollment> findByProgram_ClassId(Integer classId);
 
 }

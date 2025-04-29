@@ -85,10 +85,6 @@ public class ProgramService {
         return programRepository.findUpcomingPrograms(currentDate);
     }
 
-    // public void deleteProgram(Integer classId) {
-    //     programRepository.deleteClass(classId);
-    // }    
-
     public Program getProgramWithInstructor(Integer classId) {
         Program program = programRepository.findById(classId).orElse(null);
         if (program != null) {
@@ -106,19 +102,20 @@ public class ProgramService {
     }
 
     public List<String> getRosterForClass(int classId) {
-        List<Enrollment> enrollments = enrollmentRepository.findById_ClassId(classId);
+        List<Enrollment> enrollments = enrollmentRepository.findByProgram_ClassId(classId);
 
         List<String> roster = new ArrayList<>();
 
         for (Enrollment enrollment : enrollments) {
-            Integer id = enrollment.getId().getUserId();
-
-            userRepository.findById(id).ifPresentOrElse(
-                user -> roster.add(user.getFirstName() + " " + user.getLastName()),
-                () -> dependentRepository.findById(id).ifPresent(
-                    dependent -> roster.add(dependent.getFirstName() + " " + dependent.getLastName())
-                )
-            );
+            if (enrollment.getUser() != null) {
+                String name = enrollment.getUser().getFirstName() + " " + enrollment.getUser().getLastName();
+                roster.add(name);
+            } 
+            // Check if the dependent is not null and add to the roster
+            else if (enrollment.getDependent() != null) {
+                String name = enrollment.getDependent().getFirstName() + " " + enrollment.getDependent().getLastName();
+                roster.add(name);
+            }
         }
 
         return roster;

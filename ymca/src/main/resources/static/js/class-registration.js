@@ -45,19 +45,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
     //unregister logic
     const unregisterButton = document.getElementById("unregister-button");
-    if (unregisterButton) {
+    const participantSelect = document.getElementById("participant-select");
+
+    if (unregisterButton && participantSelect) {
         unregisterButton.addEventListener("click", () => {
             const classId = unregisterButton.getAttribute("data-class-id");
-            const isDependent = unregisterButton.getAttribute("data-is-dependent") === "true"; // Check if it's a dependent
-            const dependentId = unregisterButton.getAttribute("data-dependent-id"); // Get dependent ID (if applicable)
+            const selectedValue = participantSelect.value;
+
+            if (!classId || selectedValue === "none") {
+                alert("Please select a participant to unregister.");
+                return;
+            }
 
             const confirmUnregister = confirm("Are you sure you want to unregister from this class?");
             if (confirmUnregister && classId) {
                 let url = `/user/unregister?id=${classId}`;
-                
-                if (isDependent) {
-                    // Append dependent-specific data
-                    url += `&dependentId=${dependentId}`;
+
+                // Check if unregistering a dependent
+                if (selectedValue !== "user") {
+                url += `&dependentId=${selectedValue}`;
                 }
                 
                 window.location.href = url; // Redirect to unregistration URL

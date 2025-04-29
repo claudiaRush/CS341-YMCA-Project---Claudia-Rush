@@ -26,8 +26,8 @@ public class EnrollmentId implements Serializable {
     public EnrollmentId() {}
 
     public EnrollmentId(Integer userId, Integer classId, Integer dependentId) {
-        this.classId = classId;
         this.userId = userId;
+        this.classId = classId;
         this.dependentId = dependentId;
     }
 }

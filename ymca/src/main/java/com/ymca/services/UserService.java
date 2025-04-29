@@ -40,8 +40,9 @@ public class UserService {
 
     private final PasswordEncoder passwordEncoder;
 
+    @Autowired
     public UserService(PasswordEncoder passwordEncoder) {
-        this.passwordEncoder = new BCryptPasswordEncoder();
+        this.passwordEncoder = passwordEncoder;
     }
 
     public Optional<User> findByUsername(String username) {
@@ -99,21 +100,30 @@ public class UserService {
         userRepository.save(user);
     }
 
-    public String registerParticipantToProgram(User owner, Integer participantId, Integer classId, 
-            boolean isDependent) {
-        Program program = programService.getProgram(classId);
+    public List<Dependent> findDependentsByUserId(Integer userId) {
+        return dependentRepository.findByUser_UserId(userId);
+    }
 
+    public Optional<Dependent> findDependentByDependentId(Integer dependentId) {
+        return dependentRepository.findById(dependentId);  // Assuming you have a dependentRepository
+    }
+    
+
+    public String registerParticipantToProgram(User owner, Integer participantId, Integer classId, boolean isDependent) {
+        Program program = programService.getProgram(classId);
+    
         if (program == null) {
             return "Invalid user or program";
         }
-
+    
+        Dependent dependent = null;
         if (isDependent) {
             Optional<Dependent> optionalDependent = dependentRepository.findById(participantId);
             if (optionalDependent.isEmpty()) {
                 return "Dependent not found.";
             }
     
-            Dependent dependent = optionalDependent.get();
+            dependent = optionalDependent.get();
             if (!dependent.getUser().getUserId().equals(owner.getUserId())) {
                 return "Unauthorized attempt to register this dependent.";
             }
@@ -131,15 +141,26 @@ public class UserService {
     
         // Create Enrollment
         Enrollment enrollment = new Enrollment();
-        EnrollmentId enrollmentId = new EnrollmentId(owner.getUserId(), classId, isDependent ? participantId : null);
-        enrollment.setId(enrollmentId);
-        enrollment.setProgram(program);
+        enrollment.setProgram(program);   // Set the program
     
-        System.out.println("Saving enrollment: userId=" + owner.getUserId() + ", dependentId=" + (isDependent ? participantId : "null") + ", classId=" + classId);
+        if (isDependent) {
+            enrollment.setUser(null);         // no user, only dependent
+            enrollment.setDependent(dependent);
+        } else {
+            enrollment.setUser(owner);
+            enrollment.setDependent(null);
+        }
+    
+        enrollment.setPassed(false);   
+    
+        System.out.println("Saving enrollment: userId=" + (owner != null ? owner.getUserId() : "null") +
+                           ", dependentId=" + (dependent != null ? dependent.getDependentId() : "null") +
+                           ", classId=" + classId);
     
         enrollmentRepository.save(enrollment);
         return null;
     }
+    
 
     public String checkConflictOnly(Integer participantId, Integer classId) {
 
@@ -169,9 +190,8 @@ public class UserService {
         for (Program p : programs) {
             System.out.println("Found class: " + p.getClassName() + " - Date: " + p.getClassDate());
         }
-        return programRepository.findUpcomingProgramsForUser(userId, currentDate);
-
-    }    
+        return programs;
+    }
 
     public List<Program> getCancelledProgramsForUser(String username) {
         Optional<User> optionalUser = userRepository.findByUsername(username);
@@ -184,41 +204,35 @@ public class UserService {
     }
 
     public boolean unregisterUserFromProgram(String username, Integer classId, Integer dependentId) {
-        if (dependentId != null) {
-            Optional<Dependent> optionalDependent = dependentRepository.findById(dependentId);
-            if (optionalDependent.isPresent()) {
-                Dependent dependent = optionalDependent.get();
-                
-                EnrollmentId enrollmentId = new EnrollmentId(dependent.getUser().getUserId(), classId, dependent.getDependentId());
-                Optional<Enrollment> enrollment = enrollmentRepository.findById(enrollmentId);
-                if (enrollment.isPresent()) {
-                    enrollmentRepository.delete(enrollment.get());
-                    return true;
-                }
-            }
-        } else {
-            // Handle regular user unregistration logic
-            Optional<User> optionalUser = userRepository.findByUsername(username);
-            Program program = programRepository.findByClassId(classId);
-            
-            if (optionalUser.isPresent() && program != null) {
-                User user = optionalUser.get();
-                Optional<Enrollment> enrollment = enrollmentRepository.findById_UserIdAndProgram_ClassId(user.getUserId(), classId);
-                if (enrollment.isPresent()) {
-                    enrollmentRepository.delete(enrollment.get());
-                    return true;
-                }
-            }
+        Optional<User> optionalUser = userRepository.findByUsername(username);
+    
+        if (optionalUser.isEmpty()) {
+            System.out.println("User not found for username=" + username);
+            return false;
         }
-        
-        return false;
+
+        User user = optionalUser.get();
+
+        Optional<Enrollment> enrollment = enrollmentRepository.findByUserIdAndClassIdAndOptionalDependentId(
+            user.getUserId(), classId, dependentId);
+            
+        if (enrollment.isPresent()) {
+            enrollmentRepository.delete(enrollment.get());
+            return true;
+        } else {
+            System.out.println("Enrollment not found for userId=" + user.getUserId() + ", classId=" + classId + ", dependentId=" + dependentId);
+            return false;
+        }
     }
 
     //Helper method to check for conflicts
     private String checkForRegistrationConflict(Integer participantId, Integer classId, String classDate,
         String startTime, int capacity, String prerequisiteName, boolean isDependent) {
-        
-        EnrollmentId enrollmentId;
+
+        // Declare Enrollment object
+        Enrollment enrollment = new Enrollment();
+        Program program = programRepository.findByClassId(classId);  // Get the Program object
+        enrollment.setProgram(program);
 
         if (isDependent) {
             Optional<Dependent> optionalDependent = dependentRepository.findById(participantId);
@@ -226,37 +240,46 @@ public class UserService {
                 return "Dependent not found.";
             }
             Dependent dependent = optionalDependent.get();
-            Integer ownerId = dependent.getUser().getUserId();
-
-            enrollmentId = new EnrollmentId(ownerId, classId, participantId);
+            enrollment.setDependent(dependent);
+            enrollment.setUser(dependent.getUser());  // Set the owning user for the dependent
         } else {
-            enrollmentId = new EnrollmentId(participantId, classId, null);
+            Optional<User> optionalUser = userRepository.findById(participantId);
+            if (optionalUser.isEmpty()) {
+                return "User not found.";
+            }
+            User user = optionalUser.get();
+            enrollment.setUser(user);  // Set the user directly if not dependent
         }
 
-        if (enrollmentRepository.existsById(enrollmentId)) {
+        // Check if the user/dependent is already enrolled in the class
+        List<Enrollment> existingEnrollments = enrollmentRepository.findEnrollmentsByUserIdAndClassId(participantId, classId);
+        if (!existingEnrollments.isEmpty()) {
             return "You are already enrolled for this class.";
         }
 
         boolean timeConflict;
         if (isDependent) {
             timeConflict = !dependentRepository
-                .findConflictingClassesForDependent(participantId, classDate, startTime)
-                .isEmpty();
+                    .findConflictingClassesForDependent(participantId, classDate, startTime)
+                    .isEmpty();
         } else {
             timeConflict = !userRepository
-                .findConflictingClassesForUser(participantId, classDate, startTime)
-                .isEmpty();
+                    .findConflictingClassesForUser(participantId, classDate, startTime)
+                    .isEmpty();
         }
 
+        // Check if there's a time conflict
         if (timeConflict) {
             return "You are already registered for another class at this time.";
         }
 
+        // Check class capacity
         int enrolledCount = enrollmentRepository.countByProgram_ClassId(classId);
         if (enrolledCount >= capacity) {
             return "Sorry, this class is full.";
         }
 
+        // Check for prerequisite
         if (prerequisiteName != null && !prerequisiteName.isBlank()) {
             boolean passed = enrollmentRepository.hasPassedPrerequisite(participantId, classId);
             if (!passed) {
@@ -266,4 +289,6 @@ public class UserService {
 
         return null; // no conflicts
     }
+
+
 }

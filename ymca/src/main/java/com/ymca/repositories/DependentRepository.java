@@ -13,6 +13,8 @@ public interface DependentRepository extends JpaRepository<Dependent, Integer> {
     // Fetch all dependents for a specific user
     List<Dependent> findByUser(User user);
 
+    List<Dependent> findByUser_UserId(Integer userId);
+
     @Query(value = """
                         SELECT d.*
                         FROM dependent d

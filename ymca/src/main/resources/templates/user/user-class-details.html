@@ -33,6 +33,17 @@
                 <p><strong>Member Fee: $</strong> <span th:text="${program.memberFee}"></span></p>
                 <p><strong>Non-member Fee: $</strong> <span th:text="${program.nonMemberFee}"></span></p>
                 
+                <div>
+                    <label for="unregister-select"><strong>Select participant to unregister:</strong></label>
+                    <select name="participant" id="participant">
+                        <option value="" disabled selected>Select Participant</option>
+                        <th:block th:each="participant : ${participants}">
+                            <option th:value="${participant.userId}" th:text="${participant.firstName} + ' ' + ${participant.lastName}"></option>
+                        </th:block>
+                    </select>
+                    
+                </div>                
+
                 <button id="unregister-button" th:attr="data-class-id=${program.classId}" class="confirm-button">
                     Unregister
                 </button>                
