@@ -2,6 +2,7 @@ package com.ymca.services;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -101,20 +102,36 @@ public class UserService {
         return dependentRepository.findById(dependentId);  // Assuming you have a dependentRepository
     }
 
-    public List<Program> getUpcomingProgramsForUser(String username) {
+    public List<Map<String, Object>> getUpcomingProgramsForUserAndDependents(String username) {
         Optional<User> optionalUser = userRepository.findByUsername(username);
         if (optionalUser.isEmpty()) {
             return Collections.emptyList();
         }
 
-        Integer userId = optionalUser.get().getUserId();
+        User user = optionalUser.get();
         String currentDate = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
-        System.out.println("Fetching programs for " + username + " with date > " + currentDate);
-        List<Program> programs = programRepository.findUpcomingProgramsForUser(userId, currentDate);
-        for (Program p : programs) {
-            System.out.println("Found class: " + p.getClassName() + " - Date: " + p.getClassDate());
+        List<Map<String, Object>> schedule = new ArrayList<>();
+
+        List<Program> userPrograms = programRepository.findUpcomingProgramsForUser(user.getUserId(), currentDate);
+        for (Program program : userPrograms) {
+            Map<String, Object> map = new HashMap<>();
+            map.put("program", program);
+            map.put("participantName", user.getFirstName() + " " + user.getLastName());
+            schedule.add(map);
         }
-        return programs;
+
+        List<Dependent> dependents = dependentRepository.findByUser(user);
+        for (Dependent dep : dependents) {
+            List<Program> depPrograms = programRepository.findUpcomingProgramsForDependent(dep.getDependentId(), currentDate);
+            for (Program program : depPrograms) {
+                Map<String, Object> map = new HashMap<>();
+                map.put("program", program);
+                map.put("participantName", dep.getFirstName() + " " + dep.getLastName());
+                schedule.add(map);
+            }
+        }
+
+        return schedule;
     }
 
     public List<Program> getCancelledProgramsForUser(String username) {

@@ -33,6 +33,9 @@
                 <p><strong>Date:</strong> <span th:text="${program.classDate}"></span></p>
                 <p><strong>Time:</strong> <span th:text="${program.time}"></span></p>
                 <p><strong>Location:</strong> <span th:text="${program.location}"></span></p>
+                <p><strong>Instructor:</strong>
+                    <span th:text="${instructor != null} ? ${instructor.firstName + ' ' + instructor.lastName} : 'TBD'"></span>
+                </p>
                 <p><strong>Prerequisite(s):</strong> <span th:text="${program.prerequisites}"></span></p>
                 <p><strong>Member Fee: $</strong> <span th:text="${program.memberFee}"></span></p>
                 <p><strong>Non-member Fee: $</strong> <span th:text="${program.nonMemberFee}"></span></p>

@@ -5,7 +5,9 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -125,5 +127,15 @@ public class ProgramService {
         programRepository.cancelClass(classId);
     }
     
+    public Map<Integer, Integer> getEnrollmentCounts(List<Program> availablePrograms){
+
+        Map<Integer, Integer> programEnrollmentMap = new LinkedHashMap<>();
+        for (Program program : availablePrograms) {
+            int enrolledCount = enrollmentRepository.countByProgram_ClassId(program.getClassId());
+            programEnrollmentMap.put(program.getClassId(), enrolledCount);
+        }
+
+        return programEnrollmentMap;
+    }
 
 }

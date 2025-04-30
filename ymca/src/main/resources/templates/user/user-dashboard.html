@@ -50,13 +50,14 @@
                 <h1>My Schedule</h1>
                 <div class="registered-class-list">
                     <div th:if="${registeredPrograms != null and !#lists.isEmpty(registeredPrograms)}">
-                        <div th:each="program : ${registeredPrograms}">
-                            <a th:href="@{/user/user-class-details/{id}(id=${program.classId})}" class="registered-class-link">
+                        <div th:each="entry : ${registeredPrograms}">
+                            <a th:href="@{/user/user-class-details/{id}(id=${entry.program.classId})}" class="registered-class-link">
                                 <div class="registered-class">
-                                    <p><strong>Class Name:</strong> <span th:text="${program.className}"></span></p>
-                                    <p><strong>Date:</strong> <span th:text="${program.classDate}"></span></p>
-                                    <p><strong>Time:</strong> <span th:text="${program.time}"></span></p>
-                                    <p><strong>Location:</strong> <span th:text="${program.location}"></span></p>
+                                    <p><strong>Class Name:</strong> <span th:text="${entry.program.className}"></span></p>
+                                    <p><strong>Date:</strong> <span th:text="${entry.program.classDate}"></span></p>
+                                    <p><strong>Time:</strong> <span th:text="${entry.program.time}"></span></p>
+                                    <p><strong>Location:</strong> <span th:text="${entry.program.location}"></span></p>
+                                    <p><strong>Participant Registered:</strong> <span th:text="${entry.participantName}"></span></p>
                                 </div>
                             </a>
                         </div>

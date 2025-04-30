@@ -29,6 +29,8 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import com.ymca.models.Dependent;
 import com.ymca.models.Enrollment;
 import com.ymca.models.Program;
+import com.ymca.models.Staff;
+import com.ymca.models.Teaches;
 import com.ymca.models.User;
 import com.ymca.repositories.DependentRepository;
 import com.ymca.repositories.EnrollmentRepository;
@@ -36,6 +38,7 @@ import com.ymca.services.EnrollmentService;
 import com.ymca.services.ProgramService;
 import com.ymca.services.UserService;
 import com.ymca.dto.RegistrationRequestDTO;
+import com.ymca.repositories.TeachesRepository;
 
 @Controller
 //@RequestMapping("/api/users/update")
@@ -56,6 +59,9 @@ public class UserController {
 
     @Autowired
     private DependentRepository dependentRepository;
+
+    @Autowired
+    private TeachesRepository teachesRepository;
 
     @PostMapping("/login")
     public String login(@RequestParam String username, @RequestParam String password) {
@@ -89,23 +95,14 @@ public class UserController {
         // Fetching the list of available programs
         List<Program> availablePrograms = programService.findUpcomingPrograms();
         model.addAttribute("availablePrograms", availablePrograms);
-    
-        // Create a map for enrolled count of each program
-        Map<Integer, Integer> programEnrollmentMap = new LinkedHashMap<>();
-        for (Program program : availablePrograms) {
-            int enrolledCount = enrollmentRepository.countByProgram_ClassId(program.getClassId());
-            programEnrollmentMap.put(program.getClassId(), enrolledCount);
-        }
-    
-        // Send the program enrollment map separately to Thymeleaf
-        model.addAttribute("programEnrollmentMap", programEnrollmentMap);
+        model.addAttribute("programEnrollmentMap", programService.getEnrollmentCounts(availablePrograms));
     
         // Fetch registered and cancelled programs
-        List<Program> registeredPrograms = userService.getUpcomingProgramsForUser(username);
+        List<Map<String, Object>> registeredPrograms = userService.getUpcomingProgramsForUserAndDependents(username);
         model.addAttribute("registeredPrograms", registeredPrograms);
-        
+
         List<Program> cancelledPrograms = userService.getCancelledProgramsForUser(username);
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd"); // match your date format
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
         LocalDate today = LocalDate.now();
     
         List<Program> upcomingCancelledPrograms = cancelledPrograms.stream()
@@ -142,28 +139,31 @@ public class UserController {
     //show the program details before the user decides to register
     @GetMapping("/program-details/{id}")
     public String viewProgramDetails(@PathVariable("id") Integer classId, Model model) {
-        Program program = programService.getProgram(classId);
-        if (program != null) {
-            model.addAttribute("program", program);
-            return "program-details";
-        } else {
-            return "redirect:/user/upcoming-programs";
+        System.out.println("HERE!");
+        Program program = programService.getProgramWithInstructor(classId);
+        model.addAttribute("program", program);
+        model.addAttribute("classId", classId);
+
+        List<Teaches> teachesList = teachesRepository.findById_ClassId(classId);
+        if (!teachesList.isEmpty()) {
+            Staff instructor = teachesList.get(0).getStaff();
+            model.addAttribute("instructor", instructor);
         }
+        else {
+            model.addAttribute("instructor", null); // Set instructor as null if not found
+        }
+        return "program-details";
     }
 
     @GetMapping("/register-class")
     public String showClassRegistrationPage(@RequestParam("id") int classId, 
             Authentication authentication, Model model) {
+
         Program program = programService.getProgram(classId);
-        
-        if (program == null) {
-            return "error-page"; // You can create a custom error page template
-        }
 
         String username = authentication.getName();
         Optional<User> optionalUser = userService.findByUsername(username);
-
-        if (optionalUser.isEmpty()) {
+        if (program == null || optionalUser.isEmpty()) {
             return "error-page";
         }
 
@@ -173,9 +173,16 @@ public class UserController {
             .filter(Dependent::isActive)
             .toList();
 
+        List<Teaches> teachesList = teachesRepository.findById_ClassId(classId);
+        if (!teachesList.isEmpty()) {
+            Staff instructor = teachesList.get(0).getStaff();
+            model.addAttribute("instructor", instructor);
+        } else {
+            model.addAttribute("instructor", null);
+        }
+
         model.addAttribute("program", program);
         model.addAttribute("user", user);
-        model.addAttribute("userId", user.getUserId());
         model.addAttribute("dependents", dependents);
         
         return "user/register-class"; 
@@ -257,6 +264,14 @@ public class UserController {
             depMap.put("firstName", dep.getFirstName());
             depMap.put("lastName", dep.getLastName());
             participants.add(depMap);
+        }
+
+        List<Teaches> teachesList = teachesRepository.findById_ClassId(classId);
+        if (!teachesList.isEmpty()) {
+            Staff instructor = teachesList.get(0).getStaff();
+            model.addAttribute("instructor", instructor);
+        } else {
+            model.addAttribute("instructor", null);
         }
 
         model.addAttribute("enrolledDependents", enrolledDependents);

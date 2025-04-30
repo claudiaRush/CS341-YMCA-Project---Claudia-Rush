@@ -60,6 +60,18 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
 
         @Query("""
             SELECT p FROM Program p
+            WHERE p.className NOT LIKE 'CANCELLED%'
+                AND p.classDate >= :currentDate
+                AND EXISTS (
+                    SELECT 1 FROM Enrollment e
+                    WHERE e.program = p AND e.dependent.dependentId = :dependentId
+                )
+        """)
+        List<Program> findUpcomingProgramsForDependent(@Param("dependentId") Integer dependentId, @Param("currentDate") String currentDate);
+
+
+        @Query("""
+            SELECT p FROM Program p
             WHERE p.className LIKE 'CANCELLED%'
                 AND EXISTS (
                     SELECT 1 FROM Enrollment e
