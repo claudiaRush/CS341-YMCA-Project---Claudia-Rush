@@ -37,16 +37,23 @@
                 <p><strong>Member Fee: $</strong> <span th:text="${program.memberFee}"></span></p>
                 <p><strong>Non-member Fee: $</strong> <span th:text="${program.nonMemberFee}"></span></p>
                 
-                <div>
+                <!-- Show if user has dependents -->
+                <div th:if="${enrolledDependents != null and !enrolledDependents.isEmpty()}">
                     <label for="unregister-select"><strong>Select participant to unregister:</strong></label>
                     <select name="participant" id="participant">
                         <option value="" disabled selected>Select Participant</option>
                         <th:block th:each="participant : ${participants}">
-                            <option th:value="${participant.userId}" th:text="${participant.firstName} + ' ' + ${participant.lastName}"></option>
+                            <option th:value="${participant.userId}" 
+                                    th:text="${participant.firstName + ' ' + participant.lastName}"></option>
                         </th:block>
-                    </select>
-                    
-                </div>                
+                    </select>   
+                </div>
+                
+                <!-- Only for users without dependents -->
+                <div th:if="${(enrolledDependents == null or enrolledDependents.isEmpty()) and userIsEnrolled}">
+                    <input type="hidden" name="participant" th:value="${user.userId}" />
+                    <p>You are registered for this class.</p>
+                </div>            
 
                 <button id="unregister-button" th:attr="data-class-id=${program.classId}" class="confirm-button">
                     Unregister

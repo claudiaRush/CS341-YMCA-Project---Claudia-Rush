@@ -227,38 +227,43 @@ public class UserController {
 
         String username = principal.getName();
         Optional<User> optionalUser = userService.findByUsername(username);
-
         if (optionalUser.isEmpty()) {
             return "redirect:/error";
         }
-
         User user = optionalUser.get();
-        System.out.println("Fetching enrollments for classId: " + classId);
 
         // Fetch the user's dependents
         List<Dependent> dependents = dependentRepository.findByUser(user);
+        List<Dependent> enrolledDependents = dependents.stream()
+            .filter(dep -> !enrollmentRepository.findByDependent_DependentIdAndProgram_ClassId(dep.getDependentId(), 
+                    classId).isEmpty())
+            .toList();
+        
+        boolean userIsEnrolled = !enrollmentRepository.findByUser_UserIdAndProgram_ClassIdAndDependentIsNull(user.getUserId(), classId).isEmpty();
 
-        List<Integer> dependentIds = dependents.stream()
-                .map(Dependent::getDependentId)
-                .toList();
+        List<Map<String, Object>> participants = new ArrayList<>();
 
-        // List<Enrollment> enrollments = enrollmentRepository.findByProgram_ClassIdAndUser_UserIdOrDependent_DependentIdIn(
-        //     classId, user.getUserId(), dependentIds
-        // );
+        if (userIsEnrolled) {
+            Map<String, Object> userMap = new HashMap<>();
+            userMap.put("userId", user.getUserId());
+            userMap.put("firstName", user.getFirstName());
+            userMap.put("lastName", user.getLastName());
+            participants.add(userMap);
+        }
 
-        // System.out.println("Enrollments: " + enrollments);
+        for (Dependent dep : enrolledDependents) {
+            Map<String, Object> depMap = new HashMap<>();
+            depMap.put("userId", dep.getDependentId());
+            depMap.put("firstName", dep.getFirstName());
+            depMap.put("lastName", dep.getLastName());
+            participants.add(depMap);
+        }
 
-        // if (enrollments == null || enrollments.isEmpty()) {
-        //     System.out.println("No enrollments found for classId: " + classId + " and user: " + user.getUserId());
-        // } else {
-        //     System.out.println("Enrollments found: " + enrollments.size());
-        //}
-
-        List<Map<String, String>> participants = new ArrayList<>();
-
+        model.addAttribute("enrolledDependents", enrolledDependents);
+        model.addAttribute("userIsEnrolled", userIsEnrolled);
+        model.addAttribute("participants", participants);
         model.addAttribute("program", program);
         model.addAttribute("user", user);
-        model.addAttribute("participants", participants);
 
         return "user/user-class-details";
     }
