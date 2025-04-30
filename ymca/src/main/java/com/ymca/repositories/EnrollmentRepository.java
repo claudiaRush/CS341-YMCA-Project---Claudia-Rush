@@ -14,10 +14,6 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, Enrollme
 
     int countByProgram_ClassId(Integer classId);
 
-    List<Enrollment> findByProgram_ClassIdAndUser_UserIdOrDependent_DependentIdIn(
-      Integer classId, Integer userId, List<Integer> dependentIds
-    );
-
     List<Enrollment> findByProgram_ClassId(Integer classId);
 
     // For user enrollment (no dependent)

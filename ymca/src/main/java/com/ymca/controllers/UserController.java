@@ -192,16 +192,16 @@ public class UserController {
         
         if (error != null) {
             redirectAttributes.addFlashAttribute("error", error);
-            return "redirect:/user/dashboard";
+            return "redirect:/user/user-dashboard";
         }
 
         redirectAttributes.addFlashAttribute("success", "Registration successful!");
-        return "redirect:/user/dashboard";
+        return "redirect:/user/user-dashboard";
 
         } catch (Exception e) {
             e.printStackTrace();
             redirectAttributes.addFlashAttribute("error", "An error occurred during registration.");
-            return "redirect:/user/dashboard";
+            return "redirect:/user/user-dashboard";
         }
     }
 
@@ -242,17 +242,17 @@ public class UserController {
                 .map(Dependent::getDependentId)
                 .toList();
 
-        List<Enrollment> enrollments = enrollmentRepository.findByProgram_ClassIdAndUser_UserIdOrDependent_DependentIdIn(
-            classId, user.getUserId(), dependentIds
-        );
+        // List<Enrollment> enrollments = enrollmentRepository.findByProgram_ClassIdAndUser_UserIdOrDependent_DependentIdIn(
+        //     classId, user.getUserId(), dependentIds
+        // );
 
-        System.out.println("Enrollments: " + enrollments);
+        // System.out.println("Enrollments: " + enrollments);
 
-        if (enrollments == null || enrollments.isEmpty()) {
-            System.out.println("No enrollments found for classId: " + classId + " and user: " + user.getUserId());
-        } else {
-            System.out.println("Enrollments found: " + enrollments.size());
-        }
+        // if (enrollments == null || enrollments.isEmpty()) {
+        //     System.out.println("No enrollments found for classId: " + classId + " and user: " + user.getUserId());
+        // } else {
+        //     System.out.println("Enrollments found: " + enrollments.size());
+        //}
 
         List<Map<String, String>> participants = new ArrayList<>();
 
@@ -262,8 +262,6 @@ public class UserController {
 
         return "user/user-class-details";
     }
-
-
 
     @GetMapping("/unregister")
     public String unregisterUserFromProgram(@RequestParam("id") Integer classId, 

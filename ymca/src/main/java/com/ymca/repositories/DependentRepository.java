@@ -18,14 +18,14 @@ public interface DependentRepository extends JpaRepository<Dependent, Integer> {
     @Query(value = """
                         SELECT d.*
                         FROM dependent d
-                        JOIN enrollment e ON d.DependentId = d.DependentId
+                        JOIN enrollment e ON d.DependentId = e.DependentId
                         JOIN class c ON e.ClassId = c.ClassId
                         WHERE d.DependentId = :dependentId
                         AND c.Date = :classDate
                         AND c.Time = :startTime
                         AND c.ClassName NOT LIKE 'CANCELLED:%'
                         """, nativeQuery = true)
-        List<User> findConflictingClassesForDependent(@Param("userId") Integer dependentId,
+        List<Dependent> findConflictingClassesForDependent(@Param("dependentId") Integer dependentId,
                         @Param("classDate") String classDate,
                         @Param("startTime") String startTime);
 

@@ -8,7 +8,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             // Get URL parameters and form values
             const urlParams = new URLSearchParams(window.location.search);
-            const classId = urlParams.get('id');
+            const classId = document.getElementById("classIdInput").value;
+            console.log("class id " + classId);
             const selectElement = document.querySelector('select[name="participantId"]');
             const hiddenInput = document.querySelector('input[name="participantId"]');
             const participantId = selectElement ? selectElement.value : (hiddenInput ? hiddenInput.value : null);

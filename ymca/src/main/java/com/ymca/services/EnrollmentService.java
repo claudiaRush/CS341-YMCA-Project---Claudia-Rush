@@ -16,6 +16,8 @@ import com.ymca.repositories.EnrollmentRepository;
 import com.ymca.repositories.ProgramRepository;
 import com.ymca.repositories.UserRepository;
 
+import jakarta.transaction.Transactional;
+
 @Service
 public class EnrollmentService {
 
@@ -33,7 +35,13 @@ public class EnrollmentService {
     @Autowired
     private DependentRepository dependentRepository;
 
+    @Transactional
     public String registerParticipantToProgram(RegistrationRequestDTO request){
+        System.out.println("Registration request: ownerId=" + request.getOwnerId() +
+                   ", participantId=" + request.getParticipantId() +
+                   ", participantType=" + request.getParticipantType() +
+                   ", classId=" + request.getClassId());
+
 
         Integer ownerId = request.getOwnerId();
         Integer participantId = request.getParticipantId();
@@ -81,13 +89,14 @@ public class EnrollmentService {
         System.out.println("Saving enrollment: userId=" + (owner != null ? owner.getUserId() : "null") +
                            ", dependentId=" + (dependent != null ? dependent.getDependentId() : "null") +
                            ", classId=" + classId);
-    
+
         enrollmentRepository.save(enrollment);
         return null;
     }
 
     public String checkConflictOnly(RegistrationRequestDTO request) {
         boolean isDependent = "dependent".equalsIgnoreCase(request.getParticipantType());
+        System.out.println("Is dependent? " + isDependent);
         return checkForRegistrationConflict(request.getParticipantId(), request.getClassId(), isDependent);
     }
 
@@ -126,16 +135,22 @@ public class EnrollmentService {
     }
 
     //Helper method to check for conflicts
-    private String checkForRegistrationConflict(Integer participantId, Integer classId, 
-            boolean isDependent) {
+    private String checkForRegistrationConflict(Integer participantId, Integer classId, boolean isDependent) {
 
+        System.out.println("Checking conflicts for: " + participantId + " for class " + 
+            classId + " isDependent? " + isDependent);
         Program program = programRepository.findByClassId(classId);
         if (program == null) return "Invalid program";
 
         // If participant is already enrolled
-        List<Enrollment> existingEnrollments = isDependent
-            ? enrollmentRepository.findByDependent_DependentIdAndProgram_ClassId(participantId, classId)
-            : enrollmentRepository.findByUser_UserIdAndProgram_ClassIdAndDependentIsNull(participantId, classId);
+        List<Enrollment> existingEnrollments;
+        if (isDependent) {
+            // Check for dependent enrollment
+            existingEnrollments = enrollmentRepository.findByDependent_DependentIdAndProgram_ClassId(participantId, classId);
+        } else {
+            // Check for user enrollment (no dependent)
+            existingEnrollments = enrollmentRepository.findByUser_UserIdAndProgram_ClassIdAndDependentIsNull(participantId, classId);
+        }
         if (!existingEnrollments.isEmpty()) return "You are already enrolled for this class.";
 
         // If there is a time conflict

@@ -13,7 +13,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.ymca.models.Dependent;
-import com.ymca.models.Enrollment;
 import com.ymca.models.Program;
 import com.ymca.models.User;
 import com.ymca.repositories.DependentRepository;
@@ -28,11 +27,7 @@ public class UserService {
     @Autowired
     private UserRepository userRepository;
     @Autowired
-    private ProgramService programService;
-    @Autowired
     private ProgramRepository programRepository;
-    @Autowired
-    private EnrollmentRepository enrollmentRepository;
     @Autowired
     private DependentRepository dependentRepository;
 

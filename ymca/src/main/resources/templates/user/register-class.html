@@ -46,6 +46,7 @@ and includes a registration button -->
                     <!-- Owner account/userID -->
                     <input type="hidden" name="ownerId" th:value="${userId}" />
                     <input type="hidden" id="participantType" name="participantType" value="user" />
+                    <input type="hidden" name="classId" id="classIdInput" th:value="${program.classId}" />
                 <!-- This shows a drop down select menu if the user has dependents that are registered -->
                     <div th:if="${dependents != null and !dependents.isEmpty()}">
                         <label for="participantId">Select Member:</label>
