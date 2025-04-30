@@ -117,6 +117,8 @@ public class UserService {
             Map<String, Object> map = new HashMap<>();
             map.put("program", program);
             map.put("participantName", user.getFirstName() + " " + user.getLastName());
+            map.put("participantId", user.getUserId());
+            map.put("participantType", "user");
             schedule.add(map);
         }
 
@@ -127,6 +129,8 @@ public class UserService {
                 Map<String, Object> map = new HashMap<>();
                 map.put("program", program);
                 map.put("participantName", dep.getFirstName() + " " + dep.getLastName());
+                map.put("participantId", dep.getDependentId());
+                map.put("participantType", "dependent");
                 schedule.add(map);
             }
         }

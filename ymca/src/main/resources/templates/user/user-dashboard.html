@@ -51,7 +51,10 @@
                 <div class="registered-class-list">
                     <div th:if="${registeredPrograms != null and !#lists.isEmpty(registeredPrograms)}">
                         <div th:each="entry : ${registeredPrograms}">
-                            <a th:href="@{/user/user-class-details/{id}(id=${entry.program.classId})}" class="registered-class-link">
+                            <a class="registered-class-link" 
+                                th:href="@{/user/user-class-details/{id}(id=${entry.program.classId},
+                                participantId=${entry.participantId}, 
+                                participantType=${entry.participantType})}">
                                 <div class="registered-class">
                                     <p><strong>Class Name:</strong> <span th:text="${entry.program.className}"></span></p>
                                     <p><strong>Date:</strong> <span th:text="${entry.program.classDate}"></span></p>

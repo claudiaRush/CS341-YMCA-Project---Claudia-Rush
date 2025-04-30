@@ -39,9 +39,9 @@ and includes a registration button -->
                 <p><strong>Instructor:</strong>
                     <span th:text="${instructor != null} ? ${instructor.firstName + ' ' + instructor.lastName} : 'TBD'"></span>
                 </p>
-                <p><strong>Prerequisite(s):</strong> <span th:text="${program.prerequisites}"></span></p>
-                <p><strong>Member Fee: $</strong> <span th:text="${program.memberFee}"></span></p>
-                <p><strong>Non-member Fee: $</strong> <span th:text="${program.nonMemberFee}"></span></p>
+                <p><strong>Prerequisite:</strong> <span th:text="${program.prerequisites}"></span></p>
+                <p><strong>Member Fee:</strong> <span th:text="${'$' + #numbers.formatDecimal(program.memberFee, 1, 'COMMA', 2, 'POINT')}"></span></p>
+                <p><strong>Non-member Fee:</strong> <span th:text="${'$' + #numbers.formatDecimal(program.nonMemberFee, 1, 'COMMA', 2, 'POINT')}"></span></p>
                 
                 <div id="error-banner" style="display: none;"></div>
                 

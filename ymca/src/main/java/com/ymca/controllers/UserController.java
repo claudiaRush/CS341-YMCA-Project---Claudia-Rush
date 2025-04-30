@@ -229,41 +229,28 @@ public class UserController {
 
     //shows the program details before the user decides to unregister
     @GetMapping("/user-class-details/{id}")
-    public String showClassDetails(@PathVariable("id") Integer classId, Model model, Principal principal) {
+    public String showClassDetails(@PathVariable("id") Integer classId, 
+            @RequestParam("participantId") Integer participantId,
+            @RequestParam("participantType") String participantType, Model model, Principal principal) {
+                
         Program program = programService.getProgram(classId);
+        boolean isMember = false; //default to false to initialize
+        String participantName = null;
 
-        String username = principal.getName();
-        Optional<User> optionalUser = userService.findByUsername(username);
-        if (optionalUser.isEmpty()) {
-            return "redirect:/error";
-        }
-        User user = optionalUser.get();
-
-        // Fetch the user's dependents
-        List<Dependent> dependents = dependentRepository.findByUser(user);
-        List<Dependent> enrolledDependents = dependents.stream()
-            .filter(dep -> !enrollmentRepository.findByDependent_DependentIdAndProgram_ClassId(dep.getDependentId(), 
-                    classId).isEmpty())
-            .toList();
-        
-        boolean userIsEnrolled = !enrollmentRepository.findByUser_UserIdAndProgram_ClassIdAndDependentIsNull(user.getUserId(), classId).isEmpty();
-
-        List<Map<String, Object>> participants = new ArrayList<>();
-
-        if (userIsEnrolled) {
-            Map<String, Object> userMap = new HashMap<>();
-            userMap.put("userId", user.getUserId());
-            userMap.put("firstName", user.getFirstName());
-            userMap.put("lastName", user.getLastName());
-            participants.add(userMap);
-        }
-
-        for (Dependent dep : enrolledDependents) {
-            Map<String, Object> depMap = new HashMap<>();
-            depMap.put("userId", dep.getDependentId());
-            depMap.put("firstName", dep.getFirstName());
-            depMap.put("lastName", dep.getLastName());
-            participants.add(depMap);
+        if ("user".equals(participantType)) {
+            Optional<User> optUser = userService.getUserById(participantId);
+            if (optUser.isPresent()) {
+                User user = optUser.get();
+                participantName = user.getFirstName() + " " + user.getLastName();
+                isMember = user.isMember();
+            }
+        } else if ("dependent".equals(participantType)) {
+            Optional<Dependent> optDependent = dependentRepository.findById(participantId);
+            if (optDependent.isPresent()) {
+                Dependent dependent = optDependent.get();
+                participantName = dependent.getFirstName() + " " + dependent.getLastName();
+                isMember = dependent.isMember();
+            }
         }
 
         List<Teaches> teachesList = teachesRepository.findById_ClassId(classId);
@@ -274,11 +261,9 @@ public class UserController {
             model.addAttribute("instructor", null);
         }
 
-        model.addAttribute("enrolledDependents", enrolledDependents);
-        model.addAttribute("userIsEnrolled", userIsEnrolled);
-        model.addAttribute("participants", participants);
+        model.addAttribute("participantName", participantName);
+        model.addAttribute("isMember", isMember);
         model.addAttribute("program", program);
-        model.addAttribute("user", user);
 
         return "user/user-class-details";
     }
