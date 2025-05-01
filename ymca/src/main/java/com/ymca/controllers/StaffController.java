@@ -148,6 +148,11 @@ public class StaffController {
         public String showStaffManager() {
             return "admin/staff-manager"; // staff-manager.html
         }
+
+        @GetMapping("/add-program")
+        public String addProgram() {
+            return "admin/add-program"; // add-program.html
+        }
     }
     
 }

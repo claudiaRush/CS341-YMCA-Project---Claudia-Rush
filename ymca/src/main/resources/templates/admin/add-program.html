@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
+        <head>
+            <script src="/js/add-class.js" defer></script>
+            <script src="/js/class-details.js" defer></script>
+            <link rel="stylesheet" th:href="@{/css/home.css}">
+            <link rel="stylesheet" href="/css/admin.css">
+            <title>Admin Dashboard</title>
+        </head>
+    <body>
+        <header>
+            <div class="logo-container">
+                <a href="#"><img th:src="@{/images/ymcaLogo.jpg}" alt="YMCA Logo" class="logo" /></a>
+                <a th:href="@{/admin-dashboard}">YMCA</a>
+            </div>
+            <nav>
+                <ul> <!-- EDIT HERE -->
+                    <li><a th:href="@{/add-program}">Add a Program</a></li>
+                    <li><a th:href="@{/staff-manager}">Manage Staff</a></li>
+                </ul>
+                <form th:action="@{/logout}" method="POST"> 
+                    <input type="submit" value="Sign Out"/> 
+                 </form>
+            </nav>
+        </header>
+
+        <section>
+            <div th:if="${success != null or param.success != null}" id="success-message">
+                <p th:text="${success != null ? success : param.success}"></p>
+                <button id="dismiss-success" type="button">Dismiss</button>
+            </div>
+                 
+
+            <h1>Add a New Program</h1>
+            <form th:action="@{/addProgram}" method="POST" id="programForm">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+                <div id="conflictError" style="color: red; display: none">
+                    <p th:if="${conflictError}" th:text="${conflictError}"></p>
+                </div>                             
+
+                <table>
+                    <tr>
+                        <td><label for="name">Class Name:</label></td>
+                        <td><input type="text" id="name" th:name="className" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="category">Category:</label></td>
+                        <td><select th:name="classCategory" id="category" placeholder="Choose a category (optional)">
+                            <option value="Aquatics">Aquatics</option>
+                            <option value="Cardio">Cardio</option>
+                            <option value="Cycle">Cycle</option>
+                            <option value="Pilates">Pilates</option>
+                            <option value="Yoga">Yoga</option>
+                            <option value="Zumba">Zumba</option>
+                        </select></td>
+                    </tr>
+                    <tr>
+                        <td><label for="instructor">Instructor:</label></td>
+                        <td><select th:name="instructorId" id="instructor" required>
+                            <option value="1">Tandy Bowen</option>
+                        </select></td>
+                    </tr>
+                    <tr>
+                        <td><label for="start-date">Start Date:</label></td>
+                        <td><input type="date" id="start-date" name="startDate" class="date-picker" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="end-date">End Date:</label></td>
+                        <td><input type="date" id="end-date" name="endDate" class="date-picker" required></td>
+                    </tr>
+                   
+                    <tr>
+                        <td><label for="days-of-week">Days of the Week:</label></td>
+                        <td>
+                            <input type="checkbox" id="monday" name="daysOfWeek" value="Monday"> Monday
+                            <input type="checkbox" id="tuesday" name="daysOfWeek" value="Tuesday"> Tuesday
+                            <input type="checkbox" id="wednesday" name="daysOfWeek" value="Wednesday"> Wednesday
+                            <input type="checkbox" id="thursday" name="daysOfWeek" value="Thursday"> Thursday
+                            <input type="checkbox" id="friday" name="daysOfWeek" value="Friday"> Friday
+                            <input type="checkbox" id="saturday" name="daysOfWeek" value="Saturday"> Saturday
+                            <input type="checkbox" id="sunday" name="daysOfWeek" value="Sunday"> Sunday
+                        </td>
+                    </tr> 
+                    <tr>
+                        <td><label for="dates">Selected Dates:</label></td>
+                        <td>
+                            <ul id="selected-dates-list">
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><label for="startTime">Start Time:</label></td>
+                        <td><input type="time" th:name="time" id="startTime" step="3600" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="location">Location:</label></td>
+                        <td><select th:name="location" id="location" required>
+                            <option value="Pool East">Pool East</option>
+                            <option value="Pool West">Pool West</option>
+                            <option value="Arobics Room">Arobics Room</option>
+                        </select></td>
+                    </tr>
+                    <tr>
+                        <td><label for="member">Member Fee $:</label></td>
+                        <td><input type="number" id="member" th:name="memberFee" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="nonmember">Non-Member Fee $:</label></td>
+                        <td><input type="number" id="nonmember" th:name="nonMemberFee" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="prerequisite">Prerequisites:</label></td>
+                        <td><select th:name="prerequisite" id="prerequisite" placeholder="Select prerequisite (optional)">
+                            <option value="">-- None --</option>
+                            <option value="Pike">Pike</option>
+                            <!-- add more later -->
+                        </select></td>
+                    </tr>
+                    <tr>
+                        <td><label for="description">Class Description:</label></td>
+                        <td><input type="text" id="description" th:name="description"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="maxcapacity">Max Capacity:</label></td>
+                        <td><input type="number" id="maxcapacity" th:name="capacity" required><td>
+                    </tr>
+                    <tr>
+                        <td><input type="submit" value="Add Program"></td>
+                    </tr>
+            </table>
+            </form>
+        </section>
+    </body>
+    <footer>
+        <p>© 2025 La Crosse YMCA</p>
+    </footer>
+    
+</html>
