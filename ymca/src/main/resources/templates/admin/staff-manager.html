@@ -30,7 +30,7 @@
         </div>
 
         <h1>Add New Staff Member</h1>
-        <form th:action="@{/addStaff}" method="POST" id="staffForm">
+        <form th:action="@{/staff/addStaff}" method="POST" id="staffForm">
             <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
 
             <table>

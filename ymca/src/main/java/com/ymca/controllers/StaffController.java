@@ -129,7 +129,7 @@ public class StaffController {
         Staff staff = new Staff();
         staff.setStaffEmail(staffEmail);
         staff.setStaffUsername(staffUsername);
-        staff.setStaffPassword("password"); // Default password
+        staff.setPassword("password"); // Default password
         staff.setFirstName(firstName);
         staff.setLastName(lastName);
         staff.setRole(role);
