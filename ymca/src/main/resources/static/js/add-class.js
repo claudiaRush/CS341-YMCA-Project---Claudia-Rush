@@ -13,16 +13,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const form = document.getElementById("programForm");
     console.log("Form:", form);
 
-    const dismissButtons = document.querySelectorAll("#dismiss-success");
-    dismissButtons.forEach(button => {
-        button.addEventListener("click", function () {
-            const messageBox = this.closest("#success-message");
-            if (messageBox) {
-                messageBox.style.display = "none";
-            }
-        });
-    });
-
     // Set the minimum date for start date and end date inputs
     document.getElementById("start-date").setAttribute("min", getTomorrow());
     document.getElementById("end-date").setAttribute("min", getTomorrow());

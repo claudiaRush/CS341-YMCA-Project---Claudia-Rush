@@ -24,7 +24,10 @@
             </nav>
         </header>
 
-       
+        <div th:if="${success != null or param.success != null}" id="success-message">
+            <p th:text="${success != null ? success : param.success}"></p>
+            <button id="dismiss-success" type="button">Dismiss</button>
+        </div>
                  
         <section>
             <h1>Current Programs</h1>
