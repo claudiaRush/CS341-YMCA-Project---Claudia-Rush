@@ -48,6 +48,9 @@ public class EnrollmentService {
         String participantType = request.getParticipantType();
         Integer classId = request.getClassId();
 
+        System.out.println("ParticipantType from request: " + participantType);
+
+
         Optional<User> ownerOpt = userRepository.findById(ownerId);
         if (ownerOpt.isEmpty()) return "Invalid user";
 
@@ -100,6 +103,7 @@ public class EnrollmentService {
         return checkForRegistrationConflict(request.getParticipantId(), request.getClassId(), isDependent);
     }
 
+    @Transactional
     public boolean unregisterUserFromProgram(String username, Integer classId, Integer dependentId) {
         Optional<User> optionalUser = userRepository.findByUsername(username);
     
@@ -111,7 +115,7 @@ public class EnrollmentService {
         User user = optionalUser.get();
         Optional<Enrollment> enrollment;
 
-        if (dependentId != null && dependentId != 0) {
+        if (dependentId != null) {
             // Dependent case
             enrollment = enrollmentRepository
                 .findByDependent_DependentIdAndProgram_ClassId(dependentId, classId)

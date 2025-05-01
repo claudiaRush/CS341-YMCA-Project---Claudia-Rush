@@ -193,17 +193,20 @@ public class UserController {
     @PostMapping("/register")
     public String registerUserForProgram(@ModelAttribute RegistrationRequestDTO request,
             RedirectAttributes redirectAttributes){
-
+                System.out.println("HERE!!!!!");
         try {
-        String error = enrollmentService.registerParticipantToProgram(request);
-        
-        if (error != null) {
-            redirectAttributes.addFlashAttribute("error", error);
-            return "redirect:/user/user-dashboard";
-        }
+            System.out.println("HERE!!!!!");
+            System.out.println("ParticipantType from request: " + request.getParticipantType());
 
-        redirectAttributes.addFlashAttribute("success", "Registration successful!");
-        return "redirect:/user/user-dashboard";
+            String error = enrollmentService.registerParticipantToProgram(request);
+        
+            if (error != null) {
+                redirectAttributes.addFlashAttribute("error", error);
+                return "redirect:/user/user-dashboard";
+            }
+
+            redirectAttributes.addFlashAttribute("success", "Registration successful!");
+            return "redirect:/user/user-dashboard";
 
         } catch (Exception e) {
             e.printStackTrace();

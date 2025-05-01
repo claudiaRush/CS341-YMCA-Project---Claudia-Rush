@@ -4,21 +4,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (registrationForm) {
         registrationForm.addEventListener("submit", async function (event) {
-            event.preventDefault(); // Prevent form submission for now
+            event.preventDefault(); //Check for conflicts before submitting form
 
-            // Get URL parameters and form values
-            const urlParams = new URLSearchParams(window.location.search);
-            const classId = document.getElementById("classIdInput").value;
-            console.log("class id " + classId);
+            const participantTypeInput = document.getElementById("participantType");
+            console.log("Participant type on form submit: " + participantTypeInput.value);
+
+            
+            const classId = document.getElementById("classId").value;
             const selectElement = document.querySelector('select[name="participantId"]');
             const hiddenInput = document.querySelector('input[name="participantId"]');
             const participantId = selectElement ? selectElement.value : (hiddenInput ? hiddenInput.value : null);
 
             // Determine if participant is user or dependent
-            const participantTypeInput = document.getElementById("participantType");
             const userId = parseInt(document.getElementById("registrationForm").getAttribute("data-user-id"));
+
             if (participantTypeInput && participantId !== null) {
-                participantTypeInput.value = parseInt(participantId) === userId ? "user" : "dependent";
+                // If no dependents, participantId will be the userId, so set type to "user"
+                // If participantId is not equal to userId, set type to "dependent"
+                console.log("userId " + userId);
+                if (parseInt(participantId) === userId) { //Because participantId is a string
+                    console.log("participantId and userId equal");
+                    participantTypeInput.value = "user";
+                } else {
+                    participantTypeInput.value = "dependent";
+                }
+                console.log("participant type: " + participantTypeInput.value);
+                console.log("Participant ID: ", participantId);
             }
 
             if (!participantId || !classId) {
@@ -28,7 +39,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             try {
                 // Make fetch request to check for conflicts
-                const res = await fetch(`/user/check-conflict?classId=${classId}&participantId=${participantId}&participantType=${participantTypeInput.value}`);
+                const res = await fetch(`/user/check-conflict?classId=${classId}&participantId=
+                    ${participantId}&participantType=${participantTypeInput.value}`);
 
                 if (!res.ok) {
                     throw new Error("Server error while checking for conflict");
@@ -91,16 +103,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
-// Set participant type (user or dependent)
 function setParticipantType() {
     const participantSelect = document.getElementById('participantId');
     const participantTypeInput = document.getElementById('participantType');
+    const userId = parseInt(document.getElementById("registrationForm").getAttribute("data-user-id"));
 
-    // Set participantType based on selection
-    const selectedOption = participantSelect.options[participantSelect.selectedIndex];
-    if (selectedOption.value == user.userId) {
-        participantTypeInput.value = 'user';  // Set to 'user' if selected participant is the user
-    } else {
-        participantTypeInput.value = 'dependent';  // Set to 'dependent' if a dependent is selected
+    if (participantSelect && participantTypeInput) {
+        const selectedOption = participantSelect.options[participantSelect.selectedIndex];
+        const selectedParticipantId = selectedOption.value;
+
+        console.log("Selected participant ID: " + selectedParticipantId); // Debugging line
+
+        // If no dependents, participantId will be the userId
+        if (selectedParticipantId === userId.toString()) {
+            participantTypeInput.value = 'user';  // Set to 'user' if selected participant is the user
+        } else {
+            participantTypeInput.value = 'dependent';  // Set to 'dependent' if a dependent is selected
+        }
+
+        console.log("Updated participantType: " + participantTypeInput.value); // Debugging line
     }
 }

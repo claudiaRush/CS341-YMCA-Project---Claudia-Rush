@@ -45,27 +45,23 @@ and includes a registration button -->
                 
                 <div id="error-banner" style="display: none;"></div>
                 
-                <form id="registrationForm" th:action="@{/user/register}" method="post" th:attr="data-user-id=${userId}">
-                    <!-- Owner account/userID -->
-                    <input type="hidden" name="ownerId" th:value="${userId}" />
-                    <input type="hidden" id="participantType" name="participantType" value="user" />
-                    <input type="hidden" name="classId" id="classIdInput" th:value="${program.classId}" />
-                <!-- This shows a drop down select menu if the user has dependents that are registered -->
+                <form id="registrationForm" th:action="@{/user/register}" method="post" th:attr="data-user-id=${user.userId}">
+                    <input type="hidden" name="ownerId" th:value="${user.userId}" />
+                    <input type="hidden" name="classId" id="classId" th:value="${program.classId}" />
+                    <input type="hidden" name="participantType" id="participantType" value="user" />
+
+                    <!-- If user account has no dependents -->
+                    <div th:if="${dependents == null or dependents.isEmpty()}">
+                        <input type="hidden" name="participantId" th:value="${user.userId}" />
+                    </div>
+                    
+                    <!-- When the user has dependents, show drop down menu of dependents -->
                     <div th:if="${dependents != null and !dependents.isEmpty()}">
                         <label for="participantId">Select Member:</label>
                         <select name="participantId" id="participantId" required onchange="setParticipantType()">
-                            <option th:value="${user.userId}" 
-                                    th:text="${user.firstName + ' ' + user.lastName}"></option>
-                            <option th:each="dep : ${dependents}" 
-                                    th:value="${dep.dependentId}" 
-                                    th:text="${dep.firstName + ' ' + dep.lastName}">
-                            </option>
+                            <option th:value="${user.userId}" th:text="${user.firstName + ' ' + user.lastName}"></option>
+                            <option th:each="dep : ${dependents}" th:value="${dep.dependentId}" th:text="${dep.firstName + ' ' + dep.lastName}"></option>
                         </select>
-                    </div>
-                    <!-- If the user does not have any dependents -->
-                    <div th:if="${dependents == null or dependents.isEmpty()}">
-                        <input type="hidden" name="participantId" th:value="${user.userId}" />
-                        <input type="hidden" name="ownerId" th:value="${user.userId}" />
                     </div>
                     <button type="submit" id="confirmButton">Confirm Registration</button>
                 </form>

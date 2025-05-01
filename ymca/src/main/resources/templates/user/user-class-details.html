@@ -40,11 +40,14 @@
                 <p><strong>Fee:</strong>
                     <span th:text="${isMember} ? ${'$' + 
                     #numbers.formatDecimal(program.memberFee, 1, 'COMMA', 2, 'POINT')} 
-                    : ${'$' + #numbers.formatDecimal(program.nonMemberFee, 1, 'COMMA', 2, 'POINT')}"></span>
+                    : ${'$' + #numbers.formatDecimal(program.nonMemberFee, 1, 'COMMA', 2, 'POINT')}"
+                    ></span>
                 </p>                            
                 <p><strong>Participant Registered:</strong> <span th:text="${participantName}"></span></p>
                 
-                <button id="unregister-button" th:attr="data-class-id=${program.classId}" class="confirm-button">
+                <button id="unregister-button" th:attr="data-class-id=${program.classId}, 
+                    data-participant-id=${participantId}, 
+                    data-participant-type=${participantType}">
                     Unregister
                 </button>                
 
