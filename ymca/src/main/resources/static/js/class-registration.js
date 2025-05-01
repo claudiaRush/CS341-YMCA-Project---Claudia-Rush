@@ -75,15 +75,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Unregister logic
     const unregisterButton = document.getElementById("unregister-button");
-    const participantSelect = document.getElementById("participant-select");
 
-    if (unregisterButton && participantSelect) {
+    if (unregisterButton) {
         unregisterButton.addEventListener("click", () => {
             const classId = unregisterButton.getAttribute("data-class-id");
-            const selectedValue = participantSelect.value;
-
-            if (!classId || selectedValue === "none") {
-                alert("Please select a participant to unregister.");
+            const participantId = unregisterButton.getAttribute("data-participant-id");
+            const participantType = unregisterButton.getAttribute("data-participant-type");
+    
+            if (!classId || !participantId) {
+                alert("Missing participant or class information.");
                 return;
             }
 
@@ -92,10 +92,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 let url = `/user/unregister?id=${classId}`;
 
                 // Check if unregistering a dependent
-                if (selectedValue !== "user") {
-                    url += `&dependentId=${selectedValue}`;
+                if (participantType === "dependent") {
+                    url += `&dependentId=${participantId}`;
                 }
-                
                 window.location.href = url; // Redirect to unregistration URL
             }
         });

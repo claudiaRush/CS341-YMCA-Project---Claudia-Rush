@@ -265,6 +265,8 @@ public class UserController {
         }
 
         model.addAttribute("participantName", participantName);
+        model.addAttribute("participantId", participantId);
+        model.addAttribute("participantType", participantType);
         model.addAttribute("isMember", isMember);
         model.addAttribute("program", program);
 
