@@ -18,8 +18,10 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.ymca.models.Program;
+import com.ymca.models.ProgramSession;
 import com.ymca.models.Staff;
 import com.ymca.models.Teaches;
+import com.ymca.repositories.ProgramSessionRepository;
 import com.ymca.repositories.TeachesRepository;
 import com.ymca.services.ProgramService;
 
@@ -29,6 +31,8 @@ public class ProgramController {
 
     @Autowired
     private ProgramService programService;
+    @Autowired
+    private ProgramSessionRepository programSessionRepository;
     @Autowired
     private TeachesRepository teachesRepository;
 
@@ -57,7 +61,10 @@ public class ProgramController {
     public String addProgram(@RequestParam("className") String className,
                              @RequestParam("description") String description,
                              @RequestParam("classCategory") String category,
-                             @RequestParam("classDate") List<LocalDate> dates, // Multiple dates
+                             @RequestParam("classDate") List<LocalDate> dates,
+                             @RequestParam("startDate") String startDate,
+                             @RequestParam("endDate") String endDate,
+                             @RequestParam("daysOfWeek") List<String> daysOfWeek,
                              @RequestParam("time") LocalTime startTime,
                              @RequestParam("location") String location,
                              @RequestParam("memberFee") double memberFee,
@@ -66,6 +73,13 @@ public class ProgramController {
                              @RequestParam("capacity") int capacity,
                              @RequestParam("instructorId") Integer instructorId,
                              RedirectAttributes redirectAttributes){
+
+        ProgramSession session = new ProgramSession();
+        session.setSessionName(className + " Session");
+        session.setStartDate(startDate);
+        session.setEndDate(endDate);
+        session.setWeekDays(String.join(",", daysOfWeek));
+        ProgramSession savedSession = programSessionRepository.save(session);
 
         DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
         DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
@@ -82,6 +96,7 @@ public class ProgramController {
             program.setNonMemberFee(nonMemberFee);
             program.setPrerequisites(prerequisite);
             program.setCapacity(capacity);
+            program.setProgramSession(savedSession);
 
             System.out.println("Received: " + date + ", " + className);
 

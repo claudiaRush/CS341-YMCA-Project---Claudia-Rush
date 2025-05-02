@@ -36,7 +36,6 @@ public class Program{
     @JsonIgnore
     private ProgramSession programSession;
 
-
     @Column(name = "ClassName")
     private String className;
 

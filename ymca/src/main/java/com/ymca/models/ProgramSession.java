@@ -9,7 +9,7 @@ import lombok.Setter;
 @Entity
 @Getter
 @Setter
-@Table(name = "program_session")
+@Table(name = "class_session")
 public class ProgramSession {
 
     @Id
@@ -25,6 +25,9 @@ public class ProgramSession {
 
     @Column(name = "EndDate")
     private String endDate;
+
+    @Column(name = "WeekDays")
+    private String weekDays;
 
     // One session links to many program instances
     @OneToMany(mappedBy = "programSession", cascade = CascadeType.ALL, fetch = FetchType.LAZY)

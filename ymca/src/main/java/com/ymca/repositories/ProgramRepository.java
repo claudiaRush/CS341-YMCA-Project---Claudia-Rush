@@ -17,6 +17,8 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
 
     Program findByClassId(Integer classId);
 
+    List<Program> findByProgramSession_SessionId(Integer sessionId);
+
     // cancel a class by creating a cancellation message
     @Modifying
     @Transactional
