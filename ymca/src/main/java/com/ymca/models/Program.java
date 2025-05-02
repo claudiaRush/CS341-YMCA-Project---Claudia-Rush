@@ -12,6 +12,8 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.Getter;
@@ -28,6 +30,12 @@ public class Program{
     @GeneratedValue(strategy = GenerationType.IDENTITY) // Auto-incrementing primary key
     @Column(name = "ClassId")  // Maps to 'ClassId' column
     private Integer classId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "SessionId")  // foreign key for program session
+    @JsonIgnore
+    private ProgramSession programSession;
+
 
     @Column(name = "ClassName")
     private String className;
