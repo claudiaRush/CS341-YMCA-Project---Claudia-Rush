@@ -35,6 +35,8 @@ import com.ymca.models.Teaches;
 import com.ymca.models.User;
 import com.ymca.repositories.DependentRepository;
 import com.ymca.repositories.EnrollmentRepository;
+import com.ymca.repositories.ProgramRepository;
+import com.ymca.repositories.ProgramSessionRepository;
 import com.ymca.services.EnrollmentService;
 import com.ymca.services.ProgramService;
 import com.ymca.services.ProgramSessionService;
@@ -53,9 +55,13 @@ public class UserController {
 
     @Autowired
     private ProgramService programService;
+    @Autowired
+    private ProgramRepository programRepository;
 
     @Autowired
     private ProgramSessionService programSessionService;
+    @Autowired
+    private ProgramSessionRepository programSessionRepository;
 
     @Autowired
     private EnrollmentRepository enrollmentRepository;
@@ -170,16 +176,22 @@ public class UserController {
     }
 
     @GetMapping("/register-class")
-    public String showClassRegistrationPage(@RequestParam("id") int classId, 
+    public String showClassRegistrationPage(@RequestParam("id") int sessionId, 
             Authentication authentication, Model model) {
 
-        Program program = programService.getProgram(classId);
+        List<Program> programs = programRepository.findByProgramSession_SessionId(sessionId);
+        if (programs.isEmpty()) return "error-page";
+
+        Program firstProgram = programs.get(0);
+
+        ProgramSession session = programSessionRepository.findById(sessionId).orElse(null);
+        if (session == null) {
+            return "error-page";
+        }
 
         String username = authentication.getName();
         Optional<User> optionalUser = userService.findByUsername(username);
-        if (program == null || optionalUser.isEmpty()) {
-            return "error-page";
-        }
+        if (optionalUser.isEmpty()) return "error-page";
 
         User user = optionalUser.get();
         List<Dependent> dependents = dependentRepository.findByUser(user)
@@ -187,18 +199,23 @@ public class UserController {
             .filter(Dependent::isActive)
             .toList();
 
-        List<Teaches> teachesList = teachesRepository.findById_ClassId(classId);
-        if (!teachesList.isEmpty()) {
-            Staff instructor = teachesList.get(0).getStaff();
-            model.addAttribute("instructor", instructor);
-        } else {
-            model.addAttribute("instructor", null);
-        }
+        Staff instructor = teachesRepository.findById_ClassId(firstProgram.getClassId())
+        .stream()
+        .findFirst()
+        .map(Teaches::getStaff)
+        .orElse(null);
 
-        model.addAttribute("program", program);
+        model.addAttribute("programs", programs);
+        model.addAttribute("sessionName", session.getSessionName());
+        model.addAttribute("startDate", session.getStartDate());
+        model.addAttribute("endDate", session.getEndDate());
+        model.addAttribute("days", session.getWeekDays());
+        model.addAttribute("program", firstProgram);
         model.addAttribute("user", user);
         model.addAttribute("dependents", dependents);
-        
+        model.addAttribute("instructor", instructor);
+        model.addAttribute("sessionId", sessionId);
+
         return "user/register-class"; 
     }
 
@@ -207,9 +224,7 @@ public class UserController {
     @PostMapping("/register")
     public String registerUserForProgram(@ModelAttribute RegistrationRequestDTO request,
             RedirectAttributes redirectAttributes){
-                System.out.println("HERE!!!!!");
         try {
-            System.out.println("HERE!!!!!");
             System.out.println("ParticipantType from request: " + request.getParticipantType());
 
             String error = enrollmentService.registerParticipantToProgram(request);

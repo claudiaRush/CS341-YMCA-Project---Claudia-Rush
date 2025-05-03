@@ -78,14 +78,6 @@ section {
     flex-wrap: wrap;
 } 
 
-.registered-class, .program-card {
-    border-style: solid;
-    border-color: #006b6b;
-    border-radius: 5px;
-    margin: 1em;
-    padding: 1em;
-}
-
 .session-block {
     border: 2px solid #006b6b;  
     border-radius: 8px; 
@@ -103,6 +95,14 @@ section {
 
 a.registered-class-link {
     text-decoration: none;
+}
+
+.registered-class {
+    border-style: solid;
+    border-color: #006b6b;
+    border-radius: 5px;
+    margin: 1em;
+    padding: 1em;
 }
 
 #success-message{

@@ -40,26 +40,18 @@ public class EnrollmentService {
         System.out.println("Registration request: ownerId=" + request.getOwnerId() +
                    ", participantId=" + request.getParticipantId() +
                    ", participantType=" + request.getParticipantType() +
-                   ", classId=" + request.getClassId());
+                   ", classIds=" + request.getClassIds());
 
 
         Integer ownerId = request.getOwnerId();
         Integer participantId = request.getParticipantId();
         String participantType = request.getParticipantType();
-        Integer classId = request.getClassId();
-
-        System.out.println("ParticipantType from request: " + participantType);
-
+        List<Integer> classIds = request.getClassIds();
 
         Optional<User> ownerOpt = userRepository.findById(ownerId);
         if (ownerOpt.isEmpty()) return "Invalid user";
 
         User owner = ownerOpt.get();
-        Program program = programService.getProgram(classId);
-        if (program == null) {
-            return "Invalid user or program";
-        }
-    
         boolean isDependent = "dependent".equalsIgnoreCase(participantType);
         Dependent dependent = null;
 
@@ -78,29 +70,43 @@ public class EnrollmentService {
             }
         }
     
-        // Check for conflicts
-        String conflict = checkForRegistrationConflict(participantId, classId, isDependent);
-        if (conflict != null) return conflict;
+        for (Integer classId : classIds) {
+            Program program = programService.getProgram(classId);
+            if (program == null) return "Invalid program for class ID: " + classId;
     
-        // Create Enrollment
-        Enrollment enrollment = new Enrollment();
-        enrollment.setProgram(program);   // Set the program
-        enrollment.setUser(isDependent ? null : owner);
-        enrollment.setDependent(isDependent ? dependent : null);
-        enrollment.setPassed(false);
+            // Conflict check
+            String conflict = checkForRegistrationConflict(participantId, classId, isDependent);
+            if (conflict != null) return conflict;
     
-        System.out.println("Saving enrollment: userId=" + (owner != null ? owner.getUserId() : "null") +
-                           ", dependentId=" + (dependent != null ? dependent.getDependentId() : "null") +
-                           ", classId=" + classId);
-
-        enrollmentRepository.save(enrollment);
+            // Enrollment creation
+            Enrollment enrollment = new Enrollment();
+            enrollment.setProgram(program);
+            enrollment.setUser(isDependent ? null : owner);
+            enrollment.setDependent(isDependent ? dependent : null);
+            enrollment.setPassed(false);
+    
+            System.out.println("Saving enrollment: userId=" + (owner != null ? owner.getUserId() : "null") +
+                               ", dependentId=" + (dependent != null ? dependent.getDependentId() : "null") +
+                               ", classId=" + classId);
+            enrollmentRepository.save(enrollment);
+        }
+    
         return null;
     }
 
     public String checkConflictOnly(RegistrationRequestDTO request) {
+        List<Integer> classIds = request.getClassIds();
+        Integer participantId = request.getParticipantId();
         boolean isDependent = "dependent".equalsIgnoreCase(request.getParticipantType());
-        System.out.println("Is dependent? " + isDependent);
-        return checkForRegistrationConflict(request.getParticipantId(), request.getClassId(), isDependent);
+
+        for (Integer classId : classIds) {
+            String conflictMessage = checkForRegistrationConflict(participantId, classId, isDependent);
+            if (conflictMessage != null) {
+                return conflictMessage; // Return first conflict found
+            }
+        }
+
+        return null; // No conflicts
     }
 
     @Transactional

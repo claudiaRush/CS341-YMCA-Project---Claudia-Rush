@@ -89,7 +89,7 @@
                         <p><strong>Capacity:</strong>
                             <span th:text="${programEnrollmentMap[sess.programs[0].classId]} + '/' + ${sess.programs[0].capacity}"></span>
                         </p>
-                        <button th:attr="data-class-id=${sess.programs[0].classId}" class="register-button">Register</button>
+                        <button th:attr="data-session-id=${sess.sessionId}" class="register-button">Register</button>
                         
                     </div>
                 </div>

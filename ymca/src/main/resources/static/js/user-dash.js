@@ -35,11 +35,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const registerButtons = document.querySelectorAll(".register-button");
         registerButtons.forEach(button => {
-        button.addEventListener("click", function () {
-            const classId = button.getAttribute("data-class-id");
-            console.log("Redirecting with classId:", classId);
-            window.location.href = `/user/register-class?id=${classId}`;  // Redirect to register-class with classId
-        });
+            button.addEventListener("click", function () {
+                const sessionId = button.getAttribute("data-session-id");
+                console.log("Redirecting with sessionId:", sessionId);
+                window.location.href = `/user/register-class?id=${sessionId}`;
+            });
     });
 
 
