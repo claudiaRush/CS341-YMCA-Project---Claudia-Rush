@@ -74,21 +74,27 @@
 
         <section>
             <h1>Available Programs</h1>
-            <div id="display-programs">
-                <div th:each="program : ${availablePrograms}">
-                    <div class="program-card">
-                        <h3 th:text="${program.className}"></h3>
-                        <p th:text="${program.description}"></p>
-                        <p><strong>Date:</strong> <span th:text="${program.classDate}"></span></p>
-                        <p><strong>Time:</strong> <span th:text="${program.time}"></span></p>
-                        <p><strong>Capacity:</strong>
-                            <span th:text="${programEnrollmentMap[program.classId]} + '/' + ${program.capacity}"></span>
+            <div id="display-sessions">
+                <div th:each="sess : ${availableSessions}">
+                    <div class="session-block">
+                        <h2 th:text="${sess.sessionName}"></h2>
+                        <p><strong>Dates:</strong> 
+                            <span th:text="${sess.startDate}"></span> 
+                            <span th:text="${sess.endDate}"></span>
                         </p>
-                        <button th:attr="data-class-id=${program.classId}" class="register-button">Register</button>
+                        <p><strong>Days:</strong> <span th:text="${sess.weekDays}"></span></p>
+                        
+                        <p><strong>Time:</strong> <span th:text="${sess.programs[0].time}"></span></p>
+                        <p><strong>Location:</strong> <span th:text="${sess.programs[0].location}"></span></p>
+                        <p><strong>Capacity:</strong>
+                            <span th:text="${programEnrollmentMap[sess.programs[0].classId]} + '/' + ${sess.programs[0].capacity}"></span>
+                        </p>
+                        <button th:attr="data-class-id=${sess.programs[0].classId}" class="register-button">Register</button>
+                        
                     </div>
                 </div>
             </div>
-        </section>
+        </section>        
     </body>
     <footer>
         <p>© 2025 La Crosse YMCA</p>

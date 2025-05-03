@@ -75,7 +75,7 @@ public class ProgramController {
                              RedirectAttributes redirectAttributes){
 
         ProgramSession session = new ProgramSession();
-        session.setSessionName(className + " Session");
+        session.setSessionName(className);
         session.setStartDate(startDate);
         session.setEndDate(endDate);
         session.setWeekDays(String.join(",", daysOfWeek));
