@@ -7,10 +7,12 @@ document.addEventListener("DOMContentLoaded", () => {
             event.preventDefault(); //Check for conflicts before submitting form
 
             const participantTypeInput = document.getElementById("participantType");
-            console.log("Participant type on form submit: " + participantTypeInput.value);
-
             
-            const classId = document.getElementById("classId").value;
+            const classIds = [];
+            document.querySelectorAll('input[name="classIds"]').forEach(input => {
+                classIds.push(input.value);
+            });
+
             const selectElement = document.querySelector('select[name="participantId"]');
             const hiddenInput = document.querySelector('input[name="participantId"]');
             const participantId = selectElement ? selectElement.value : (hiddenInput ? hiddenInput.value : null);
@@ -21,26 +23,22 @@ document.addEventListener("DOMContentLoaded", () => {
             if (participantTypeInput && participantId !== null) {
                 // If no dependents, participantId will be the userId, so set type to "user"
                 // If participantId is not equal to userId, set type to "dependent"
-                console.log("userId " + userId);
                 if (parseInt(participantId) === userId) { //Because participantId is a string
-                    console.log("participantId and userId equal");
                     participantTypeInput.value = "user";
                 } else {
                     participantTypeInput.value = "dependent";
                 }
-                console.log("participant type: " + participantTypeInput.value);
-                console.log("Participant ID: ", participantId);
             }
 
-            if (!participantId || !classId) {
+            if (!participantId || classIds.length === 0) {
                 alert("Missing participant or class information.");
                 return;
             }
 
             try {
                 // Make fetch request to check for conflicts
-                const res = await fetch(`/user/check-conflict?classId=${classId}&participantId=
-                    ${participantId}&participantType=${participantTypeInput.value}`);
+                const res = await fetch(`/user/check-conflict?classIds=${classIds.join(',')}
+                    &participantId=${participantId}&participantType=${participantTypeInput.value}`);
 
                 if (!res.ok) {
                     throw new Error("Server error while checking for conflict");
