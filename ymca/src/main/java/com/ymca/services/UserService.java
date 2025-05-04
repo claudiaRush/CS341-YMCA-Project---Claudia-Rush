@@ -147,4 +147,34 @@ public class UserService {
         Integer userId = optionalUser.get().getUserId();
         return programRepository.findCancelledProgramsByUser(userId);
     }
+
+   
+
+    public List<User> getAllUsers() {
+        return userRepository.findAll();
+    }
+
+    public List<User> searchByName(String firstName, String lastName) {
+        if ((firstName == null || firstName.isBlank()) && (lastName == null || lastName.isBlank())) {
+            return getAllUsers();
+        }
+        return userRepository.findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(
+            firstName != null ? firstName : "", 
+            lastName != null ? lastName : ""
+        );
+    }
+    
+    public void toggleActiveStatus(Integer userId) {
+        Optional<User> userOpt = userRepository.findById(userId);
+        userOpt.ifPresent(user -> {
+            String currentStatus = user.isActive(); 
+            if ("active".equalsIgnoreCase(currentStatus)) {
+                user.setActive("inactive");
+            } else {
+                user.setActive("active");
+            }
+            userRepository.save(user);
+        });
+    }
+    
 }

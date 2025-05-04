@@ -12,6 +12,8 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -294,8 +296,8 @@ public class UserController {
 
     @GetMapping("/account-details")
     public String viewUserAccount(Authentication authentication, Model model) {
-        String username = authentication.getName(); // Gets the logged-in username
-        Optional<User> optionalUser = userService.findByUsername(username); // You need this method in your service
+        String username = authentication.getName(); 
+        Optional<User> optionalUser = userService.findByUsername(username); 
 
         if (optionalUser.isPresent()) {
             User user = optionalUser.get();
@@ -358,5 +360,9 @@ public class UserController {
         return "redirect:/user/account-details";
     }
 
-
+     @GetMapping("/search")
+    public ResponseEntity<List<User>> searchByName(@RequestParam(required = false) String firstName, String lastName) {
+        List<User> users = userService.searchByName(firstName, lastName);
+        return new ResponseEntity<>(users, HttpStatus.OK);
+    }
 }

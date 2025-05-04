@@ -53,7 +53,7 @@ public class User implements UserDetails{
     private String birthdate;
 
     @Column(name = "AccountStatus")
-    private boolean accountStatus;
+    private String accountStatus;
 
     public LocalDate getBirthdate() {
         return LocalDate.parse(this.birthdate);
@@ -70,4 +70,12 @@ public class User implements UserDetails{
     public String getMembershipStatus() {
         return isMember ? "Yes" : "No";
     }   
+
+    public String isActive() {
+        return accountStatus;
+    }
+    
+    public void setActive(String active) {
+        this.accountStatus = "active";
+    }  
 }
