@@ -389,9 +389,13 @@ public class UserController {
         return "redirect:/user/account-details";
     }
 
-     @GetMapping("/search")
-    public ResponseEntity<List<User>> searchByName(@RequestParam(required = false) String firstName, String lastName) {
+    @GetMapping("/search")
+    public String searchByName(@RequestParam(required = false) String firstName, 
+                                @RequestParam(required = false) String lastName, 
+                                Model model) {
         List<User> users = userService.searchByName(firstName, lastName);
-        return new ResponseEntity<>(users, HttpStatus.OK);
+        model.addAttribute("users", users);
+        return "/admin/user-manager";  
     }
+    
 }

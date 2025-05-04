@@ -1,52 +1,81 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
+    <script src="/js/admin-dash.js" defer></script>
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+    <link rel="stylesheet" href="/css/admin.css">
     <title>User Manager</title>
 </head>
 <body>
+    <header>
+        <div class="logo-container">
+            <a href="#"><img th:src="@{/images/ymcaLogo.jpg}" alt="YMCA Logo" class="logo" /></a>
+            <a th:href="@{/admin-dashboard}">YMCA</a>
+        </div>
+        <nav>
+            <ul>
+                <li><a th:href="@{/add-program}">Add a Program</a></li>
+                <li><a th:href="@{/staff-manager}">Manage Staff</a></li>
+                <li><a th:href="@{/user-manager}">Manage Users</a></li>
+            </ul>
+            <form th:action="@{/logout}" method="POST">
+                <input type="submit" value="Sign Out"/>
+            </form>
+        </nav>
+    </header>
 
-<h1>User Manager</h1>
+    <section>
+        <div th:if="${success != null or param.success != null}" id="success-message">
+            <p th:text="${success != null ? success : param.success}"></p>
+            <button id="dismiss-success" type="button">Dismiss</button>
+        </div>
 
-<!-- Search Form -->
-<form method="GET" th:action="@{/admin/user-manager}" class="search-bar">
-    <input type="text" name="search" placeholder="Search by name or email" th:value="${search}">
-    <button type="submit">Search</button>
-</form>
+        <h1>User Manager</h1>
 
-<!-- User Table -->
-<table>
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Active</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr th:each="user : ${users}">
-            <td th:text="${user.id}"></td>
-            <td th:text="${user.name}"></td>
-            <td th:text="${user.email}"></td>
-            <td th:text="${user.active ? 'Yes' : 'No'}"></td>
-            <td>
-                <form th:action="@{/admin/toggle-user-status}" method="POST" style="display: inline;">
-                    <input type="hidden" name="userId" th:value="${user.id}">
-                    <button type="submit"
-                            class="toggle-button"
-                            th:classappend="${user.active} ? 'inactive' : 'active'"
-                            th:text="${user.active} ? 'Deactivate' : 'Activate'">
-                    </button>
-                </form>
-            </td>
-        </tr>
-        <tr th:if="${#lists.isEmpty(users)}">
-            <td colspan="5">No users found.</td>
-        </tr>
-    </tbody>
-</table>
+        <!-- Search Form -->
+        <form method="GET" th:action="@{/admin/user-manager}" class="search-bar">
+            <input type="text" name="search" placeholder="Search by name or email" th:value="${search}">
+            <button type="submit">Search</button>
+        </form>
 
+        <!-- User Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Active</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="user : ${users}">
+                    <td th:text="${user.id}"></td>
+                    <td th:text="${user.firstName} + ' ' + ${user.lastName}"></td>
+                    <td th:text="${user.email}"></td>
+                    <td th:text="${user.active == 'active' ? 'Yes' : 'No'}"></td>
+                    <td>
+                        <form th:action="@{/admin/toggle-user-status}" method="POST" style="display: inline;">
+                            <input type="hidden" name="userId" th:value="${user.id}">
+                            <button type="submit"
+                                    class="toggle-button"
+                                    th:classappend="${user.active == 'active'} ? 'inactive' : 'active'"
+                                    th:text="${user.active == 'active'} ? 'Deactivate' : 'Activate'">
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(users)}">
+                    <td colspan="5">No users found.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <footer>
+        <p>© 2025 La Crosse YMCA</p>
+    </footer>
 </body>
 </html>
+
