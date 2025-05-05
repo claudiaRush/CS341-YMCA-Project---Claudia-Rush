@@ -1,5 +1,6 @@
 package com.ymca.repositories;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -35,5 +36,6 @@ public interface StaffRepository extends JpaRepository<Staff, Integer> {
     @Transactional
     @Query(value = "INSERT INTO Teaches (class_id, instructor_id) VALUES (:classId, :instructorId)", nativeQuery = true)
     void assignInstructorToClass(@Param("classId") Integer classId, @Param("instructorId") Integer instructorId);
+   
 
 }
