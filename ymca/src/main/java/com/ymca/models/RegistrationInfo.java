@@ -21,4 +21,6 @@ public class RegistrationInfo {
         this.participantType = participantType;
         this.participantId = participantId;
     }
+
+    public RegistrationInfo() {}
 }

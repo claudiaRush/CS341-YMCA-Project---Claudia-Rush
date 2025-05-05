@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service;
 
 import com.ymca.models.Dependent;
 import com.ymca.models.Program;
+import com.ymca.models.RegistrationInfo;
 import com.ymca.models.User;
 import com.ymca.repositories.DependentRepository;
 import com.ymca.repositories.EnrollmentRepository;
@@ -102,6 +103,7 @@ public class UserService {
         return dependentRepository.findById(dependentId);  // Assuming you have a dependentRepository
     }
 
+    // only get upcoming programs for the next week
     public List<Map<String, Object>> getUpcomingProgramsForUserAndDependents(String username) {
         Optional<User> optionalUser = userRepository.findByUsername(username);
         if (optionalUser.isEmpty()) {
@@ -151,6 +153,48 @@ public class UserService {
         
         return schedule;
     }
+
+    //get all the upcoming registered programs from the current date
+    public List<RegistrationInfo> getAllRegisteredPrograms(String username) {
+        Optional<User> optionalUser = userRepository.findByUsername(username);
+        if (optionalUser.isEmpty()) {
+            return Collections.emptyList();
+        }
+
+        User user = optionalUser.get();
+        List<RegistrationInfo> registrations = new ArrayList<>();
+        LocalDate today = LocalDate.now();
+        String todayStr = today.toString();
+
+        List<Program> userPrograms = programRepository.findUpcomingProgramsForUser(user.getUserId(), todayStr);
+        for (Program program : userPrograms) {
+            RegistrationInfo info = new RegistrationInfo();
+            info.setProgram(program);
+            info.setSession(program.getProgramSession());
+            info.setParticipantName(user.getFirstName() + " " + user.getLastName());
+            info.setParticipantId(user.getUserId());
+            info.setParticipantType("user");
+            registrations.add(info);
+        }
+    
+        // For dependents
+        List<Dependent> dependents = dependentRepository.findByUser(user);
+        for (Dependent dep : dependents) {
+            List<Program> depPrograms = programRepository.findUpcomingProgramsForDependent(dep.getDependentId(), todayStr);
+            for (Program program : depPrograms) {
+                RegistrationInfo info = new RegistrationInfo();
+                info.setProgram(program);
+                info.setSession(program.getProgramSession());
+                info.setParticipantName(dep.getFirstName() + " " + dep.getLastName());
+                info.setParticipantId(dep.getDependentId());
+                info.setParticipantType("dependent");
+                registrations.add(info);
+            }
+        }
+        
+        return registrations;
+    }
+
 
     public List<Program> getCancelledProgramsForUser(String username) {
         Optional<User> optionalUser = userRepository.findByUsername(username);

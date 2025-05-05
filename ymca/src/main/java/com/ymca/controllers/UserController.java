@@ -414,22 +414,26 @@ public class UserController {
     @GetMapping("/my-schedule")
     public String showMySchedule(Model model, Authentication authentication) {
         String username = authentication.getName();
-        
-        List<RegistrationInfo> registrationInfos = new ArrayList<>();
 
-        List<Map<String, Object>> allRegistrations = userService.getUpcomingProgramsForUserAndDependents(username);
-        for (Map<String, Object> reg : allRegistrations) {
-            Program program = (Program) reg.get("program");
-            ProgramSession session = (program != null) ? program.getProgramSession() : null;
-            String participantName = (String) reg.get("participantName");
-            String participantType = (String) reg.get("participantType");
-            Integer participantId = (Integer) reg.get("participantId");
-
-            registrationInfos.add(new RegistrationInfo(program, session, participantName, participantType, participantId));
+        List<RegistrationInfo> allRegistrations = userService.getAllRegisteredPrograms(username);
+        for (RegistrationInfo info : allRegistrations) {
+            System.out.println("Program: " + info.getProgram());
+            System.out.println("Session: " + info.getSession());
+            System.out.println("Participant: " + info.getParticipantName());
         }
 
-        model.addAttribute("registrations", registrationInfos);
+        //group individual class sessions together
+        Map<String, RegistrationInfo> grouped = new LinkedHashMap<>();
+        for (RegistrationInfo info : allRegistrations) {
+            ProgramSession session = info.getSession();
+            if (session == null) continue;
+
+            String key = session.getSessionId() + "-" + info.getParticipantId();
+            grouped.putIfAbsent(key, info); // keeps first encountered
+        }
+    
+        model.addAttribute("registrations", new ArrayList<>(grouped.values()));
         return "user/my-schedule";
-        }
+    }
     
 }

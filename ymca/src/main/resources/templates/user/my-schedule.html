@@ -26,9 +26,9 @@
         </header>
 
         <h1>My Programs</h1>
-        <div th:if="${#maps.isEmpty(registeredSessionsMap)}">
-            <p>You have no upcoming registered sessions.</p>
-        </div>
+        <div th:if="${#lists.isEmpty(registrations)}">
+            <p>You have no registered programs.</p>
+        </div>        
     
         <div th:each="reg : ${registrations}">
             <div class="session-block">
