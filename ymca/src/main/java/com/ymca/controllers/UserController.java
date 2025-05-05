@@ -44,6 +44,7 @@ import com.ymca.services.ProgramService;
 import com.ymca.services.ProgramSessionService;
 import com.ymca.services.UserService;
 import com.ymca.dto.RegistrationRequestDTO;
+import com.ymca.models.RegistrationInfo;
 import com.ymca.repositories.TeachesRepository;
 
 @Controller
@@ -249,8 +250,7 @@ public class UserController {
 
     @GetMapping("/check-conflict")
     @ResponseBody
-    public Map<String, Object> checkConflict(@ModelAttribute RegistrationRequestDTO request,
-                Authentication auth) {
+    public Map<String, Object> checkConflict(@ModelAttribute RegistrationRequestDTO request) {
 
         String result = enrollmentService.checkConflictOnly(request);
 
@@ -305,6 +305,27 @@ public class UserController {
         return "user/user-class-details";
     }
 
+    @GetMapping("/user/session-details")
+    public String userSessionDetails(@RequestParam Integer sessionId,
+                                    @RequestParam Integer participantId,
+                                    @RequestParam String participantType,
+                                    Model model) {
+        ProgramSession session = programSessionService.getSessionById(sessionId);
+        List<Program> sessionPrograms = session.getPrograms();
+
+        model.addAttribute("session", session);
+        model.addAttribute("programs", sessionPrograms);
+        model.addAttribute("participantId", participantId);
+        model.addAttribute("participantType", participantType);
+
+        // Could use any class for general info
+        Program representative = sessionPrograms.isEmpty() ? null : sessionPrograms.get(0);
+        model.addAttribute("program", representative);
+
+        return "user/session-details";  // new template name
+    }
+
+
     @GetMapping("/unregister")
     public String unregisterUserFromProgram(@RequestParam("id") Integer classId, 
         @RequestParam(value = "dependentId", required = false) Integer dependentId,
@@ -344,7 +365,7 @@ public class UserController {
     }
 
     @PostMapping("/add-dependent")
-    public String addDependent(@ModelAttribute Dependent dependent,Authentication authentication,
+    public String addDependent(@ModelAttribute Dependent dependent, Authentication authentication,
         RedirectAttributes redirectAttributes) {
 
         String username = authentication.getName();
@@ -391,9 +412,28 @@ public class UserController {
     }
 
     @GetMapping("/my-schedule")
-    public String showStaffManager() {
-        return "user/my-schedule"; // staff-manager.html
-    }
+    public String showMySchedule(Model model, Authentication authentication) {
+        String username = authentication.getName();
+
+        List<RegistrationInfo> allRegistrations = userService.getAllRegisteredPrograms(username);
+        for (RegistrationInfo info : allRegistrations) {
+            System.out.println("Program: " + info.getProgram());
+            System.out.println("Session: " + info.getSession());
+            System.out.println("Participant: " + info.getParticipantName());
+        }
+
+        //group individual class sessions together
+        Map<String, RegistrationInfo> grouped = new LinkedHashMap<>();
+        for (RegistrationInfo info : allRegistrations) {
+            ProgramSession session = info.getSession();
+            if (session == null) continue;
+
+            String key = session.getSessionId() + "-" + info.getParticipantId();
+            grouped.putIfAbsent(key, info); // keeps first encountered
+        }
     
+        model.addAttribute("registrations", new ArrayList<>(grouped.values()));
+        return "user/my-schedule";
+    }
     
 }
