@@ -158,27 +158,16 @@ public class StaffController {
             return "admin/add-program"; // add-program.html
         }
 
+        @GetMapping("/report-generator")
+        public String showReportGenerator(){
+            return "admin/report-generator";
+        }
+
         @Autowired
         private UserService userService;
 
         @GetMapping("/user-manager")
-        public String showUserManager(
-                @RequestParam(value = "firstName", required = false) String firstName,
-                @RequestParam(value = "lastName", required = false) String lastName,
-                Model model) {
-
-            List<User> users;
-
-            if ((firstName != null && !firstName.isEmpty()) || (lastName != null && !lastName.isEmpty())) {
-                users = userService.searchByName(firstName, lastName);
-            } else {
-                users = userService.getAllUsers();
-            }
-
-            model.addAttribute("users", users);
-            model.addAttribute("firstName", firstName);
-            model.addAttribute("lastName", lastName);
-
+        public String showUserManager(){
             return "/admin/user-manager";
         }
 
