@@ -107,7 +107,7 @@ public class UserController {
     
         // Fetching the list of available programs
         List<Program> availablePrograms = programService.findUpcomingPrograms();
-        // And the associated session name, which contains them all 
+        // And the associated session name, which contains each indiviudal class/their date
         List<ProgramSession> availableSessions = programSessionService.getAllSessionsWithUpcomingProgramsOnly();
         model.addAttribute("availablePrograms", availablePrograms);
         model.addAttribute("availableSessions", availableSessions);
@@ -119,10 +119,11 @@ public class UserController {
 
         model.addAttribute("programEnrollmentMap", programService.getEnrollmentCounts(allPrograms));
 
-        // Fetch registered and cancelled programs
+        // Fetch upcoming registered programs
         List<Map<String, Object>> registeredPrograms = userService.getUpcomingProgramsForUserAndDependents(username);
         model.addAttribute("registeredPrograms", registeredPrograms);
 
+        // Fetch cancelled programs
         List<Program> cancelledPrograms = userService.getCancelledProgramsForUser(username);
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
         LocalDate today = LocalDate.now();
@@ -389,13 +390,10 @@ public class UserController {
         return "redirect:/user/account-details";
     }
 
-    @GetMapping("/search")
-    public String searchByName(@RequestParam(required = false) String firstName, 
-                                @RequestParam(required = false) String lastName, 
-                                Model model) {
-        List<User> users = userService.searchByName(firstName, lastName);
-        model.addAttribute("users", users);
-        return "/admin/user-manager";  
+    @GetMapping("/my-schedule")
+    public String showStaffManager() {
+        return "user/my-schedule"; // staff-manager.html
     }
+    
     
 }

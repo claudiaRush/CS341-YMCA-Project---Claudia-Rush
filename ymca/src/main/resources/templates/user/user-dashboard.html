@@ -15,7 +15,7 @@
             </div>
             <nav>
                 <ul>
-                    <li><a href="#">My Schedule</a></li>
+                    <li><a th:href="@{/user/my-schedule}">My Schedule</a></li>
                     <li><a href="#">Register</a></li>
                     <li><a th:href="@{/user/account-details}">Account</a></li>
                 </ul>
@@ -46,30 +46,27 @@
                 <button id="dismiss-success-button" type="button">Dismiss</button>
             </div>    
             
-            <section>
-                <h1>My Schedule</h1>
+                <h1>Upcoming Classes</h1>
                 <div class="registered-class-list">
                     <div th:if="${registeredPrograms != null and !#lists.isEmpty(registeredPrograms)}">
-                        <div th:each="entry : ${registeredPrograms}">
+
+                        <div th:each="entry : ${registeredPrograms}" class="registered-class">
                             <a class="registered-class-link" 
                                 th:href="@{/user/user-class-details/{id}(id=${entry.program.classId},
                                 participantId=${entry.participantId}, 
                                 participantType=${entry.participantType})}">
-                                <div class="registered-class">
-                                    <p><strong>Class Name:</strong> <span th:text="${entry.program.className}"></span></p>
-                                    <p><strong>Date:</strong> <span th:text="${entry.program.classDate}"></span></p>
-                                    <p><strong>Time:</strong> <span th:text="${entry.program.time}"></span></p>
-                                    <p><strong>Location:</strong> <span th:text="${entry.program.location}"></span></p>
-                                    <p><strong>Participant Registered:</strong> <span th:text="${entry.participantName}"></span></p>
-                                </div>
+                                <p><strong>Class Name:</strong> <span th:text="${entry.program.className}"></span></p>
+                                <p><strong>Date:</strong> <span th:text="${entry.program.classDate}"></span></p>
+                                <p><strong>Time:</strong> <span th:text="${entry.program.time}"></span></p>
+                                <p><strong>Location:</strong> <span th:text="${entry.program.location}"></span></p>
+                                <p><strong>Participant Registered:</strong> <span th:text="${entry.participantName}"></span></p>
                             </a>
                         </div>
                     </div>
                     <div th:if="${registeredPrograms == null or #lists.isEmpty(registeredPrograms)}">
-                        <p>No upcoming events.</p>
+                        <p>No upcoming classes.</p>
                     </div>
-                </div>
-            </section>            
+                </div>      
         </section>
 
         <section>

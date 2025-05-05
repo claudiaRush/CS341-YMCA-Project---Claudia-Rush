@@ -76,6 +76,7 @@ section {
 .registered-class-list, #display-programs{
     display: flex;
     flex-wrap: wrap;
+    gap: 1em;
 } 
 
 .session-block {
@@ -101,8 +102,8 @@ a.registered-class-link {
     border-style: solid;
     border-color: #006b6b;
     border-radius: 5px;
-    margin: 1em;
-    padding: 1em;
+    margin: 10px;
+    padding: 15px;
 }
 
 #success-message{

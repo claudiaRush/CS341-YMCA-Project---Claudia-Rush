@@ -44,6 +44,9 @@ public class StaffController {
     private StaffService staffService;
 
     @Autowired
+    private UserService userService;
+
+    @Autowired
     private ProgramService programService;
 
     // Login endpoint
@@ -186,5 +189,14 @@ public class StaffController {
             userService.toggleActiveStatus(userId);
             return "redirect:/admin/user-manager";
         }
+    }
+
+    @GetMapping("/search")
+    public String searchByName(@RequestParam(required = false) String firstName, 
+                                @RequestParam(required = false) String lastName, 
+                                Model model) {
+        List<User> users = userService.searchByName(firstName, lastName);
+        model.addAttribute("users", users);
+        return "/admin/user-manager";  
     }
 }

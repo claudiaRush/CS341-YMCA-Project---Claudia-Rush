@@ -109,32 +109,46 @@ public class UserService {
         }
 
         User user = optionalUser.get();
-        String currentDate = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+        //String currentDate = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+        LocalDate currentDate = LocalDate.now();
+        String currentDateStr = currentDate.toString();
+        LocalDate oneWeekFromNow = currentDate.plusDays(7);
+
         List<Map<String, Object>> schedule = new ArrayList<>();
 
-        List<Program> userPrograms = programRepository.findUpcomingProgramsForUser(user.getUserId(), currentDate);
+        List<Program> userPrograms = programRepository.findUpcomingProgramsForUser(user.getUserId(), currentDateStr);
         for (Program program : userPrograms) {
-            Map<String, Object> map = new HashMap<>();
-            map.put("program", program);
-            map.put("participantName", user.getFirstName() + " " + user.getLastName());
-            map.put("participantId", user.getUserId());
-            map.put("participantType", "user");
-            schedule.add(map);
+            if (program.getClassDate() != null) {
+                LocalDate classDate = LocalDate.parse(program.getClassDate()); // parse from String
+                if (!classDate.isBefore(currentDate) && !classDate.isAfter(oneWeekFromNow)) {
+                    Map<String, Object> map = new HashMap<>();
+                map.put("program", program);
+                map.put("participantName", user.getFirstName() + " " + user.getLastName());
+                map.put("participantId", user.getUserId());
+                map.put("participantType", "user");
+                schedule.add(map);
+                }
+            }
         }
 
         List<Dependent> dependents = dependentRepository.findByUser(user);
         for (Dependent dep : dependents) {
-            List<Program> depPrograms = programRepository.findUpcomingProgramsForDependent(dep.getDependentId(), currentDate);
+            List<Program> depPrograms = programRepository.findUpcomingProgramsForDependent(dep.getDependentId(), currentDateStr);
             for (Program program : depPrograms) {
-                Map<String, Object> map = new HashMap<>();
-                map.put("program", program);
-                map.put("participantName", dep.getFirstName() + " " + dep.getLastName());
-                map.put("participantId", dep.getDependentId());
-                map.put("participantType", "dependent");
-                schedule.add(map);
+                if (program.getClassDate() != null) {
+                    LocalDate classDate = LocalDate.parse(program.getClassDate()); // parse from String
+                    if (!classDate.isBefore(currentDate) && !classDate.isAfter(oneWeekFromNow)) {
+                        Map<String, Object> map = new HashMap<>();
+                        map.put("program", program);
+                        map.put("participantName", dep.getFirstName() + " " + dep.getLastName());
+                        map.put("participantId", dep.getDependentId());
+                        map.put("participantType", "dependent");
+                        schedule.add(map);
+                    }
+                }
             }
         }
-
+        
         return schedule;
     }
 

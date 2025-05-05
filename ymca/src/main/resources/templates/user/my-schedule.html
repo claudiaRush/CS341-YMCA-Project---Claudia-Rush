@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <script th:src="@{/js/user-dash.js}" defer></script>   
+        <link rel="stylesheet" href="/css/home.css">
+        <link rel="stylesheet" href="/css/user.css">
+        <title>Participant Dashboard</title>
+        <meta name="csrf-token" th:content="${_csrf.token}" />
+    </head>
+    <body>
+        <header>
+            <div class="logo-container">
+                <a href="#"><img th:src="@{/images/ymcaLogo.jpg}" alt="YMCA Logo" class="logo" /></a>
+                <a th:href="@{/user/user-dashboard}">YMCA</a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a th:href="@{/user/my-schedule}">My Schedule</a></li>
+                    <li><a href="#">Register</a></li>
+                    <li><a th:href="@{/user/account-details}">Account</a></li>
+                </ul>
+                <form th:action="@{/logout}" method="post">
+                    <input type="submit" value="Sign Out"/> 
+                 </form>
+            </nav>
+        </header>
+
+    </body>
+    <footer>
+        <p>© 2025 La Crosse YMCA</p>
+    </footer>
+    
+</html>
