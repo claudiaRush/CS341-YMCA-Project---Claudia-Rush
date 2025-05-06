@@ -29,9 +29,6 @@ document.addEventListener("DOMContentLoaded", () => {
             cancelledPrograms.style.display = "block";
         }
     }
-    
-    
-    
 
     const registerButtons = document.querySelectorAll(".register-button");
         registerButtons.forEach(button => {

@@ -76,18 +76,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (unregisterButton) {
         unregisterButton.addEventListener("click", () => {
-            const classId = unregisterButton.getAttribute("data-class-id");
+            const sessionId = unregisterButton.getAttribute("data-session-id");
             const participantId = unregisterButton.getAttribute("data-participant-id");
             const participantType = unregisterButton.getAttribute("data-participant-type");
     
-            if (!classId || !participantId) {
+            if (!sessionId || !participantId) {
                 alert("Missing participant or class information.");
                 return;
             }
 
             const confirmUnregister = confirm("Are you sure you want to unregister from this class?");
-            if (confirmUnregister && classId) {
-                let url = `/user/unregister?id=${classId}`;
+            if (confirmUnregister && sessionId) {
+                let url = `/user/unregister?sessionId=${sessionId}&participantId=${participantId}`;
 
                 // Check if unregistering a dependent
                 if (participantType === "dependent") {

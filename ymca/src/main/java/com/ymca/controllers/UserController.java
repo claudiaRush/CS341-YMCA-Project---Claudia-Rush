@@ -263,12 +263,23 @@ public class UserController {
     }
 
     //shows the program details before the user decides to unregister
-    @GetMapping("/user-class-details/{id}")
-    public String showClassDetails(@PathVariable("id") Integer classId, 
+    @GetMapping("/user-class-details")
+    public String showClassDetails(@RequestParam("sessionId") Integer sessionId, 
             @RequestParam("participantId") Integer participantId,
-            @RequestParam("participantType") String participantType, Model model, Principal principal) {
+            @RequestParam("participantType") String participantType, Model model) {
                 
-        Program program = programService.getProgram(classId);
+        Optional<ProgramSession> optionalSession = programSessionRepository.findById(sessionId);
+        if (optionalSession.isEmpty()) {
+            return "redirect:/user/my-schedule";
+        }
+
+        ProgramSession session = optionalSession.get();
+        List<Program> programs = programRepository.findByProgramSession(session);
+        if (programs.isEmpty()) {
+            return "redirect:/user/my-schedule";
+        }
+        Program program = programs.get(0);
+
         boolean isMember = false; //default to false to initialize
         String participantName = null;
 
@@ -288,19 +299,16 @@ public class UserController {
             }
         }
 
-        List<Teaches> teachesList = teachesRepository.findById_ClassId(classId);
-        if (!teachesList.isEmpty()) {
-            Staff instructor = teachesList.get(0).getStaff();
-            model.addAttribute("instructor", instructor);
-        } else {
-            model.addAttribute("instructor", null);
-        }
+        List<Teaches> teachesList = teachesRepository.findById_ClassId(program.getClassId());
+        Staff instructor = teachesList.isEmpty() ? null : teachesList.get(0).getStaff();
 
+        model.addAttribute("programSession", session);
+        model.addAttribute("program", program);
         model.addAttribute("participantName", participantName);
         model.addAttribute("participantId", participantId);
         model.addAttribute("participantType", participantType);
+        model.addAttribute("instructor", instructor);
         model.addAttribute("isMember", isMember);
-        model.addAttribute("program", program);
 
         return "user/user-class-details";
     }
@@ -327,13 +335,14 @@ public class UserController {
 
 
     @GetMapping("/unregister")
-    public String unregisterUserFromProgram(@RequestParam("id") Integer classId, 
+    public String unregisterUserFromProgram(@RequestParam("sessionId") Integer sessionId, 
         @RequestParam(value = "dependentId", required = false) Integer dependentId,
         Authentication authentication, RedirectAttributes redirect) {
 
         String username = authentication.getName();
         
-        boolean removed = enrollmentService.unregisterUserFromProgram(username, classId, dependentId);
+        //boolean removed = enrollmentService.unregisterUserFromProgram(username, classId, dependentId);
+        boolean removed = enrollmentService.unregisterFromSession(username, sessionId, dependentId);
 
         if (removed) {
             redirect.addAttribute("success", dependentId == null ? 
