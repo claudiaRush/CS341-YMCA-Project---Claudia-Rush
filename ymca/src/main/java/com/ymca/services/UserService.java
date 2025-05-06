@@ -216,7 +216,7 @@ public class UserService {
     }
 
    
-
+    // methods for user manger page
     public List<User> getAllUsers() {
         return userRepository.findAll();
     }
@@ -232,16 +232,19 @@ public class UserService {
     }
     
     public void toggleActiveStatus(Integer userId) {
-        Optional<User> userOpt = userRepository.findById(userId);
-        userOpt.ifPresent(user -> {
-            String currentStatus = user.isActive(); 
-            if ("active".equalsIgnoreCase(currentStatus)) {
+        Optional<User> optionalUser = userRepository.findById(userId);
+        if (optionalUser.isPresent()) {
+            User user = optionalUser.get();
+    
+            if ("active".equalsIgnoreCase(user.isActive())) {
                 user.setActive("inactive");
             } else {
                 user.setActive("active");
             }
+    
             userRepository.save(user);
-        });
+        }
     }
+    
     
 }

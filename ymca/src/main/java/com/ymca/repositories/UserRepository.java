@@ -3,6 +3,7 @@ package com.ymca.repositories;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
@@ -64,13 +65,13 @@ public interface UserRepository extends JpaRepository<User, Integer> {
                         @Param("birthdate") LocalDate birthdate,
                         @Param("userId") Integer userId);
 
-        // 1. Search users by name 
+        /* query data for manage users page */
+        // 1. search users by name 
         List<User> findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(String firstName, String lastName);
 
-
-        // 2. Update user active status
+        // 2. ppdate user active status
         @Modifying
         @Query("UPDATE User u SET u.accountStatus = :accountStatus WHERE u.userId = :userId")
-        void updateUserActiveStatus(@Param("userId") Integer userId, @Param("accountStatus") boolean active);
-
+        void updateUserActiveStatus(@Param("userId") Integer userId, @Param("accountStatus") String accountStatus);
+        
 }

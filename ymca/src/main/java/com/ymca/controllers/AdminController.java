@@ -1,6 +1,7 @@
 package com.ymca.controllers;
 
 import java.util.List;
+import java.util.Set;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -13,13 +14,18 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.ymca.models.Staff;
 import com.ymca.models.User;
+import com.ymca.repositories.UserRepository;
 import com.ymca.services.StaffService;
 import com.ymca.services.UserService;
 
 @Controller
 @RequestMapping("/admin")
 public class AdminController {
+    private final UserRepository userRepository;
 
+    public AdminController(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
 
     @Autowired
     private UserService userService;
@@ -66,11 +72,22 @@ public class AdminController {
         return "/admin/report-generator";
     }
 
+    // whitelabel error i am investigating hm
     @GetMapping("/user-manager")
-    public String showUserManager() {
-        return "/admin/user-manager";
+    public String showUserManager(@RequestParam(value = "search", required = false) String search, Model model) {
+        List<User> users;
+        if (search != null && !search.isEmpty()) {
+            users = userRepository.findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(search, search);
+        } else {
+            users = userRepository.findAll();
+        }
+    
+        model.addAttribute("users", users);
+        model.addAttribute("search", search);
+    
+        return "admin/user-manager";
     }
-
+    
     // account status
     @PostMapping("/toggle-user-status")
     public String toggleUserStatus(@RequestParam("userId") Integer userId,
@@ -79,12 +96,4 @@ public class AdminController {
         return "redirect:/admin/user-manager";
     }
 
-    @GetMapping("/search")
-    public String searchByName(@RequestParam(required = false) String firstName,
-            @RequestParam(required = false) String lastName,
-            Model model) {
-        List<User> users = userService.searchByName(firstName, lastName);
-        model.addAttribute("users", users);
-        return "/admin/user-manager";
-    }
 }
