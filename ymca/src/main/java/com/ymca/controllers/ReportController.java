@@ -46,7 +46,7 @@ public class ReportController {
 
         // TO-DO: fix
         long totalClasses = programRepository.countByClassDateAfter(cutoffDateStr);
-        List<Object[]> userNames = programRepository.findUserNamesEnrolledSince(cutoffDate);
+        List<Object[]> userNames = programRepository.findUserNamesEnrolledSince(cutoffDateStr);
 
         List<String> fullNames = userNames.stream()
                .map(obj -> obj[0] + " " + obj[1])

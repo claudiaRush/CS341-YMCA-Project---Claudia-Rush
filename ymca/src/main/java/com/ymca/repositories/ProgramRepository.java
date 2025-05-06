@@ -94,7 +94,7 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
                           SELECT ps FROM ProgramSession ps
                            WHERE ps.startDate >= :cutoffDate
                        """)
-        List<ProgramSession> findProgramSessionsSince(@Param("cutoffDate") LocalDate cutoffDate);
+        List<ProgramSession> findProgramSessionsSince(@Param("cutoffDate") String cutoffDate);
 
         // names of users enrolled in programs held since the cutoff date
         @Query("""
@@ -103,7 +103,7 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
                             WHERE e.program.classDate >= :cutoffDate
                               AND e.user IS NOT NULL
                         """)
-        List<Object[]> findUserNamesEnrolledSince(@Param("cutoffDate") LocalDate cutoffDate);
+        List<Object[]> findUserNamesEnrolledSince(@Param("cutoffDate") String cutoffDate);
 
         long countByClassDateAfter(String classDate);
 
