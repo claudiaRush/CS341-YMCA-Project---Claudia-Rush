@@ -86,6 +86,7 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
                         """)
         List<Program> findCancelledProgramsByUser(@Param("userId") Integer userId);
 
+        List<Program> findByProgramSession(ProgramSession session);
         /* Report Data Queries */
         // all program sessions that started since the cutoff date
         // TO-DO: fix
