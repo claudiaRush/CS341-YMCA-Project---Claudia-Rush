@@ -58,16 +58,19 @@ public class UserService {
     }
 
     public void registerUser(RegistrationRequest request) {
-        User user = new User();
-        if (userRepository.existsByUsername(user.getUsername())) {
+        if (userRepository.existsByUsername(request.getUsername())) {
             throw new IllegalStateException("Username already exists");
         }
-        //String hashedPassword = passwordEncoder.encode(user.getPassword());
+
+        User user = new User();
         user.setFirstName(request.getFirstName());
         user.setLastName(request.getLastName());
         user.setEmail(request.getEmail());
         user.setUsername(request.getUsername());
-        user.setPassword(request.getPassword());
+        user.setPassword(passwordEncoder.encode(request.getPassword()));
+        user.setActive("active");
+        user.setMember(false);
+        user.setBirthdate(request.getBirthdate());
         userRepository.save(user);
     }
 

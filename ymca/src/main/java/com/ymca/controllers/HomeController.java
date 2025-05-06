@@ -7,12 +7,15 @@ import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 
 import com.ymca.dto.RegistrationRequest;
 import com.ymca.models.Program;
 import com.ymca.models.ProgramSession;
 import com.ymca.services.ProgramService;
 import com.ymca.services.ProgramSessionService;
+import com.ymca.services.UserService;
 
 @Controller
 public class HomeController {
@@ -21,6 +24,8 @@ public class HomeController {
     private ProgramService programService;
     @Autowired
     private ProgramSessionService programSessionService;
+    @Autowired
+    private UserService userService;
 
     @GetMapping("/home")
     public String home() {
@@ -52,6 +57,17 @@ public class HomeController {
         RegistrationRequest registrationDto = new RegistrationRequest();
         model.addAttribute("user", registrationDto);
         return "register"; // should point to register.html
+    }
+
+    @PostMapping("/register/save")
+    public String register(@ModelAttribute("user") RegistrationRequest registrationDto) {
+        System.out.println("Processing registration...");
+        try {
+            userService.registerUser(registrationDto);
+            return "redirect:/login?success";
+        } catch (IllegalStateException e) {
+            return "redirect:/register?error";
+        }
     }
 
     @GetMapping("/programs")
