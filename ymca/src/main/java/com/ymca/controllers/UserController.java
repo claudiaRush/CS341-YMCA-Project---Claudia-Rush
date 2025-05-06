@@ -12,8 +12,6 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -29,7 +27,6 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.ymca.models.Dependent;
-import com.ymca.models.Enrollment;
 import com.ymca.models.Program;
 import com.ymca.models.ProgramSession;
 import com.ymca.models.Staff;
@@ -239,7 +236,8 @@ public class UserController {
                 return "redirect:/user/user-dashboard";
             }
 
-            redirectAttributes.addFlashAttribute("success", "Registration successful!");
+            redirectAttributes.addFlashAttribute("success", 
+            "Registration successful! Please visit the front desk to pay the class fee.");
             return "redirect:/user/user-dashboard";
 
         } catch (Exception e) {
@@ -347,7 +345,8 @@ public class UserController {
 
         if (removed) {
             redirect.addAttribute("success", dependentId == null ? 
-                "You have been unregistered from the class." : "The dependent has been unregistered from the class.");
+                "You have been unregistered from the class. Please visit the front desk for your refund." 
+                : "The dependent has been unregistered from the class. Please visit the front desk for your refund.");
         } else {
             redirect.addAttribute("error", "Could not remove registration.");
         }

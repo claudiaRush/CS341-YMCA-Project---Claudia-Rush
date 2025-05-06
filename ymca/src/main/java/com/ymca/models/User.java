@@ -47,7 +47,7 @@ public class User implements UserDetails{
     private String lastName;
 
     @Column(name = "Membership", nullable = false)
-    private boolean isMember;
+    private boolean member;
 
     @Column(name = "BirthDate")
     private String birthdate;
@@ -68,7 +68,7 @@ public class User implements UserDetails{
     // private List<Enrollment> enrollments; // List of programs the user is enrolled in
 
     public String getMembershipStatus() {
-        return isMember ? "Yes" : "No";
+        return member ? "Yes" : "No";
     }   
 
     public String isActive() {

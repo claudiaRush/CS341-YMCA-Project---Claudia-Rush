@@ -16,6 +16,8 @@ public class RegistrationRequest {
     
     private String email;
 
+    private String birthdate;
+
     private String username;
 
     private String password;
