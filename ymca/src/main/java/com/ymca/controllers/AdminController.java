@@ -63,7 +63,7 @@ public class AdminController {
 
     @GetMapping("/report-generator")
     public String showReportGenerator() {
-        return "admin/report-generator";
+        return "/admin/report-generator";
     }
 
     @GetMapping("/user-manager")
