@@ -116,11 +116,6 @@ public class StaffController {
     }
 
     // admin special
-    @GetMapping("/manageStaff")
-    public String showProgramForm() {
-        return "admin/staff-manager"; // the page that the form goes on (for now)
-    }
-
     @PostMapping("/addStaff")
     public String addStaff(@RequestParam("staffEmail") String staffEmail,
             @RequestParam("staffUsername") String staffUsername,
@@ -145,47 +140,40 @@ public class StaffController {
         return "redirect:/admin/staff-manager";
     }
 
-    @Controller
-    public class AdminController {
+    @GetMapping("/staff-manager")
+    public String showStaffManager() {
+        return "admin/staff-manager"; // staff-manager.html
+    }
 
-        @GetMapping("/staff-manager")
-        public String showStaffManager() {
-            return "admin/staff-manager"; // staff-manager.html
-        }
+    @GetMapping("/add-program")
+    public String addProgram() {
+        return "admin/add-program"; // add-program.html
+    }
 
-        @GetMapping("/add-program")
-        public String addProgram() {
-            return "admin/add-program"; // add-program.html
-        }
+    @GetMapping("/report-generator")
+    public String showReportGenerator() {
+        return "admin/report-generator";
+    }
 
-        @GetMapping("/report-generator")
-        public String showReportGenerator(){
-            return "admin/report-generator";
-        }
+    @GetMapping("/user-manager")
+    public String showUserManager() {
+        return "/admin/user-manager";
+    }
 
-        @Autowired
-        private UserService userService;
-
-        @GetMapping("/user-manager")
-        public String showUserManager(){
-            return "/admin/user-manager";
-        }
-
-        // account status
-        @PostMapping("/toggle-user-status")
-        public String toggleUserStatus(@RequestParam("userId") Integer userId,
-                RedirectAttributes redirectAttributes) {
-            userService.toggleActiveStatus(userId);
-            return "redirect:/admin/user-manager";
-        }
+    // account status
+    @PostMapping("/toggle-user-status")
+    public String toggleUserStatus(@RequestParam("userId") Integer userId,
+            RedirectAttributes redirectAttributes) {
+        userService.toggleActiveStatus(userId);
+        return "redirect:/admin/user-manager";
     }
 
     @GetMapping("/search")
-    public String searchByName(@RequestParam(required = false) String firstName, 
-                                @RequestParam(required = false) String lastName, 
-                                Model model) {
+    public String searchByName(@RequestParam(required = false) String firstName,
+            @RequestParam(required = false) String lastName,
+            Model model) {
         List<User> users = userService.searchByName(firstName, lastName);
         model.addAttribute("users", users);
-        return "/admin/user-manager";  
+        return "/admin/user-manager";
     }
 }

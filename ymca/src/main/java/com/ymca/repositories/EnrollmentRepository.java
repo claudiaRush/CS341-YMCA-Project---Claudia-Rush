@@ -42,14 +42,14 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, Integer>
   @Query("SELECT e FROM Enrollment e WHERE e.user.userId = :userId AND e.program.classId = :classId AND e.dependent IS NULL")
   List<Enrollment> findEnrollmentsByUserIdAndClassId(@Param("userId") Integer userId,
       @Param("classId") Integer classId);
-
+  // TO-DO: something wrond with 'Program' it doesnt like
   // for report data
-  @Query("""
-          SELECT e.user.firstName, e.user.lastName
-          FROM Enrollment e
-          JOIN e.class c
-          WHERE c.startDate >= :cutoffDate
-            AND e.user IS NOT NULL
-      """)
-  List<Object[]> findUserNamesEnrolledSince(@Param("cutoffDate") LocalDate cutoffDate);
+  // @Query("""
+  //        SELECT e.user.firstName, e.user.lastName
+  //        FROM Enrollment e
+  //        JOIN e.Program c
+  //        WHERE c.startDate >= :cutoffDate
+  //          AND e.user IS NOT NULL
+  //    """)
+  //List<Object[]> findUserNamesEnrolledSince(@Param("cutoffDate") LocalDate cutoffDate);
 }
