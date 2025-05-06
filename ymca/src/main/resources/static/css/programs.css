@@ -1,0 +1,20 @@
+.program-list {
+    margin-top: 1em;
+}
+
+.session-block {
+    border: 2px solid #006b6b;  
+    border-radius: 8px; 
+    margin: 1em 0;  
+    padding: 1em;
+}
+
+.session-block h2 {
+    color: #006b6b;
+}
+
+.registered-class-list{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1em;
+} 

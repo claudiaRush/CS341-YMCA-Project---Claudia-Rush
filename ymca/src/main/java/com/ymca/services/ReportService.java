@@ -37,7 +37,8 @@ public class ReportService {
 
     public void generateReport() {
         LocalDate cutoff = LocalDate.now().minusMonths(6);
-        List<Object[]> names = programRepository.findUserNamesEnrolledSince(cutoff);
+        String cutoffStr = cutoff.toString();
+        List<Object[]> names = programRepository.findUserNamesEnrolledSince(cutoffStr);
         // process the names
     }
 }

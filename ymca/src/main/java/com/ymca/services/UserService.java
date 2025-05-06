@@ -13,6 +13,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import com.ymca.dto.RegistrationRequest;
 import com.ymca.models.Dependent;
 import com.ymca.models.Program;
 import com.ymca.models.RegistrationInfo;
@@ -56,13 +57,18 @@ public class UserService {
         return Optional.empty();
     }
 
-    public User registerUser(User user) {
+    public void registerUser(RegistrationRequest request) {
+        User user = new User();
         if (userRepository.existsByUsername(user.getUsername())) {
             throw new IllegalStateException("Username already exists");
         }
-        String hashedPassword = passwordEncoder.encode(user.getPassword());
-        user.setPassword(hashedPassword);
-        return userRepository.save(user);
+        //String hashedPassword = passwordEncoder.encode(user.getPassword());
+        user.setFirstName(request.getFirstName());
+        user.setLastName(request.getLastName());
+        user.setEmail(request.getEmail());
+        user.setUsername(request.getUsername());
+        user.setPassword(request.getPassword());
+        userRepository.save(user);
     }
 
     // Get user by ID

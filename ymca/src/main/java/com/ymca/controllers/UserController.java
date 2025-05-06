@@ -43,7 +43,8 @@ import com.ymca.services.EnrollmentService;
 import com.ymca.services.ProgramService;
 import com.ymca.services.ProgramSessionService;
 import com.ymca.services.UserService;
-import com.ymca.dto.RegistrationRequestDTO;
+import com.ymca.dto.ClassRegistrationRequestDTO;
+import com.ymca.dto.RegistrationRequest;
 import com.ymca.models.RegistrationInfo;
 import com.ymca.repositories.TeachesRepository;
 
@@ -226,7 +227,7 @@ public class UserController {
 
     // Handle the actual registration of the user for the class
     @PostMapping("/register")
-    public String registerUserForProgram(@ModelAttribute RegistrationRequestDTO request,
+    public String registerUserForProgram(@ModelAttribute ClassRegistrationRequestDTO request,
             RedirectAttributes redirectAttributes){
         try {
             System.out.println("ParticipantType from request: " + request.getParticipantType());
@@ -250,7 +251,7 @@ public class UserController {
 
     @GetMapping("/check-conflict")
     @ResponseBody
-    public Map<String, Object> checkConflict(@ModelAttribute RegistrationRequestDTO request) {
+    public Map<String, Object> checkConflict(@ModelAttribute ClassRegistrationRequestDTO request) {
 
         String result = enrollmentService.checkConflictOnly(request);
 

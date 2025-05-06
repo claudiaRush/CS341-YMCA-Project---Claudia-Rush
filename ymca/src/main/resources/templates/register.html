@@ -6,8 +6,10 @@
         </head>
     <body>
         <header>
-            <a href="#"><div class="ymca"></div></a>
-            <a th:href="@{/home}">YMCA</a>
+            <div class="logo-container">
+                <a href="#"><img th:src="@{/images/ymcaLogo.jpg}" alt="YMCA Logo" class="logo" /></a>
+                <a th:href="@{/home}">YMCA</a>
+            </div>
             <nav>
                 <ul>
                     <li><a th:href="@{/login}">Login</a></li>
@@ -16,5 +18,36 @@
                 </ul>
             </nav>
         </header>
+        <h1>Create Account</h1>
+        <p>Create your YMCA account by entering your information below.</p>
+        <form th:action="@{/process-registration}" method="post" id="registerForm">
+            <div class="container">
+                <div>
+                    <label for="firstName"><b>First Name</b></label>
+                    <input type="text" placeholder="Enter your first name" name="firstName" required>
+                </div>
+                <div>
+                    <label for="lastName"><b>Last Name</b></label>
+                    <input type="text" placeholder="Enter your last name" name="lastName" required>
+                </div>
+                <div>
+                    <label for="email"><b>Email</b></label>
+                    <input type="text" name="email" required>
+                </div>
+                <div>
+                    <label for="birthdate"><b>Birthdate</b></label></td>
+                    <input type="date" id="birthdate" name="birthdate" required>
+                </div>
+                <div>
+                    <label for="userName"><b>Username</b></label>
+                    <input type="text" placeholder="Enter Username" name="userName" required>
+                </div>
+                <div>
+                    <label for="password"><b>Password</b></label>
+                    <input type="password" placeholder="Enter Password" name="password" required>
+                </div>
+                <input type="submit" value = "Create Account">
+            </div>
+        </form>
     </body>
 </html>

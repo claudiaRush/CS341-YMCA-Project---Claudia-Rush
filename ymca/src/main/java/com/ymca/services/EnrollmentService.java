@@ -6,7 +6,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.ymca.dto.RegistrationRequestDTO;
+import com.ymca.dto.ClassRegistrationRequestDTO;
 import com.ymca.models.Dependent;
 import com.ymca.models.Enrollment;
 import com.ymca.models.Program;
@@ -36,7 +36,7 @@ public class EnrollmentService {
     private DependentRepository dependentRepository;
 
     @Transactional
-    public String registerParticipantToProgram(RegistrationRequestDTO request){
+    public String registerParticipantToProgram(ClassRegistrationRequestDTO request){
         System.out.println("Registration request: ownerId=" + request.getOwnerId() +
                    ", participantId=" + request.getParticipantId() +
                    ", participantType=" + request.getParticipantType() +
@@ -94,7 +94,7 @@ public class EnrollmentService {
         return null;
     }
 
-    public String checkConflictOnly(RegistrationRequestDTO request) {
+    public String checkConflictOnly(ClassRegistrationRequestDTO request) {
         List<Integer> classIds = request.getClassIds();
         Integer participantId = request.getParticipantId();
         boolean isDependent = "dependent".equalsIgnoreCase(request.getParticipantType());
