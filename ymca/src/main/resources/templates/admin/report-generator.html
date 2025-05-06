@@ -37,20 +37,29 @@
         <section class="report-container">
             <h1>Generate Report</h1>
 
-            <form method="GET" th:action="@{/report-generator}">
-                <button type="submit">Generate Report</button>
-            </form>
-
-            <div th:if="${reportGenerated}">
+            <div class="report-block">
+                <form method="GET" th:action="@{/report-generator}" class="report-form">
+                    <div class="form-group">
+                        <label for="startDate">Start Date:</label>
+                        <input type="date" id="startDate" name="startDate" th:value="${startDate}" />
+                    </div>
+                    <div class="form-group">
+                        <label for="endDate">End Date:</label>
+                        <input type="date" id="endDate" name="endDate" th:value="${endDate}" />
+                    </div>
+                    <button type="submit" class="report-btn">Generate Report</button>
+                </form>
+            </div>
+            
+            <div th:if="${reportGenerated}" class="report-block">
                 <h2>Report Summary</h2>
-
                 <ul>
                     <li>Total Class Sessions Held: <strong th:text="${totalClasses}">0</strong></li>
-                    <li>Total Users Enrolled: <strong th:text="${userNames.size()}">0</strong> </li>
+                    <li>Total Users Enrolled: <strong th:text="${userNames.size()}">0</strong></li>
                 </ul>
                 <ul>
                     <li th:each="name : ${userNames}" th:text="${name}"></li>
                 </ul>
-
             </div>
+            
         </section>

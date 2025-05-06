@@ -10,6 +10,7 @@ import java.util.Set;
 
 //import org.hibernate.mapping.Set;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -44,33 +45,42 @@ public class ReportController {
     }
 
 @GetMapping("/report-generator")
-public String generateReport(Model model) {
-    LocalDate cutoffDate = LocalDate.now().minusMonths(6);
-    String cutoffDateStr = cutoffDate.toString();
+public String generateReport(
+    @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
+    @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate,
+    Model model) {
+
+    if (endDate == null) {
+        endDate = LocalDate.now();
+    }
+    if (startDate == null) {
+        startDate = endDate.minusMonths(6);
+    }
+
+    String cutoffDateStr = startDate.toString();
 
     long totalClasses = programRepository.countByClassDateAfter(cutoffDateStr);
 
-    // Get both user and dependent names
     Set<Object[]> userNames = programRepository.findUserNamesEnrolledSince(cutoffDateStr);
     Set<Object[]> dependentNames = programRepository.findDependentNamesEnrolledSince(cutoffDateStr);
 
     Set<String> fullNames = new HashSet<>();
 
-    // Combine user full names
     for (Object[] obj : userNames) {
-        fullNames.add(obj[0] + " " + obj[1]); // user.firstName + user.lastName
+        fullNames.add(obj[0] + " " + obj[1]);
     }
-
-    // Combine dependent full names (first name from dependent, last name from user)
     for (Object[] obj : dependentNames) {
-        fullNames.add(obj[0] + " " + obj[1]); // dependent.firstName + user.lastName
+        fullNames.add(obj[0] + " " + obj[1]);
     }
 
     model.addAttribute("reportGenerated", true);
+    model.addAttribute("startDate", startDate);
+    model.addAttribute("endDate", endDate);
     model.addAttribute("totalClasses", totalClasses);
     model.addAttribute("userNames", fullNames);
 
     return "admin/report-generator";
 }
+
 
 }

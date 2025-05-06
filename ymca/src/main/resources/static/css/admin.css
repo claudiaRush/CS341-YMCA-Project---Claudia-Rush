@@ -122,3 +122,52 @@ footer {
     padding: 1em;
     margin-top: 2em;
 }
+
+.report-container {
+    padding: 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.report-block {
+    background-color: #f5f5f5;
+    border: 1px solid #ccc;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.report-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+}
+
+.form-group {
+    flex: 1 1 200px;
+    display: flex;
+    flex-direction: column;
+}
+
+.report-btn {
+    background-color: #0073aa;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.report-btn:hover {
+    background-color: #005f8d;
+}
+
+ul {
+    padding-left: 1.2rem;
+}
+
+li {
+    margin: 0.4rem 0;
+}
