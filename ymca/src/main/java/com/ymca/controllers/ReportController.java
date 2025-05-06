@@ -44,16 +44,16 @@ public class ReportController {
         LocalDate cutoffDate = LocalDate.now().minusMonths(6);
 
         // TO-DO: fix
-        //long totalClasses = programRepository.countByStartDateAfter(cutoffDate);
-        //List<Object[]> userNames = enrollmentRepository.findUserNamesEnrolledSince(cutoffDate);
+        long totalClasses = programRepository.countByStartDateAfter(cutoffDate);
+        List<Object[]> userNames = programRepository.findUserNamesEnrolledSince(cutoffDate);
 
-        //List<String> fullNames = userNames.stream()
-        //        .map(obj -> obj[0] + " " + obj[1])
-        //        .toList();
+        List<String> fullNames = userNames.stream()
+               .map(obj -> obj[0] + " " + obj[1])
+               .toList();
 
-        //model.addAttribute("reportGenerated", true);
-        //model.addAttribute("totalClasses", totalClasses);
-        //model.addAttribute("userNames", fullNames);
+        model.addAttribute("reportGenerated", true);
+        model.addAttribute("totalClasses", totalClasses);
+        model.addAttribute("userNames", fullNames);
 
         return "admin/report-generator";
     }
