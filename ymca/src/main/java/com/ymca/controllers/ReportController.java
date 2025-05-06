@@ -3,8 +3,12 @@ package com.ymca.controllers;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
+//import org.hibernate.mapping.Set;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -39,35 +43,34 @@ public class ReportController {
         this.programRepository = programRepository;
     }
 
-    @GetMapping("/report-generator")
-    public String generateReport(Model model) {
-        LocalDate cutoffDate = LocalDate.now().minusMonths(6);
-        String cutoffDateStr = cutoffDate.toString();
+@GetMapping("/report-generator")
+public String generateReport(Model model) {
+    LocalDate cutoffDate = LocalDate.now().minusMonths(6);
+    String cutoffDateStr = cutoffDate.toString();
 
-        // TO-DO: fix
-        long totalClasses = programRepository.countByClassDateAfter(cutoffDateStr);
-        List<Object[]> userNames = programRepository.findUserNamesEnrolledSince(cutoffDateStr);
+    long totalClasses = programRepository.countByClassDateAfter(cutoffDateStr);
 
-        List<String> fullNames = userNames.stream()
-               .map(obj -> obj[0] + " " + obj[1])
-               .toList();
+    // Get both user and dependent names
+    Set<Object[]> userNames = programRepository.findUserNamesEnrolledSince(cutoffDateStr);
+    Set<Object[]> dependentNames = programRepository.findDependentNamesEnrolledSince(cutoffDateStr);
 
-        model.addAttribute("reportGenerated", true);
-        model.addAttribute("totalClasses", totalClasses);
-        model.addAttribute("userNames", fullNames);
-        
+    Set<String> fullNames = new HashSet<>();
 
-        return "admin/report-generator";
+    // Combine user full names
+    for (Object[] obj : userNames) {
+        fullNames.add(obj[0] + " " + obj[1]); // user.firstName + user.lastName
     }
 
-    // TO-DO: get dependents and users together
-//     @GetMapping("/report")
-// public String showReport(Model model) {
-//     String cutoffDate = "2025-01-01"; // example
-//     List<String> participantNames = programService.getAllParticipantNamesSince(cutoffDate);
+    // Combine dependent full names (first name from dependent, last name from user)
+    for (Object[] obj : dependentNames) {
+        fullNames.add(obj[0] + " " + obj[1]); // dependent.firstName + user.lastName
+    }
 
-//     model.addAttribute("participantNames", participantNames);
-//     return "admin/report-generator";
-// }
+    model.addAttribute("reportGenerated", true);
+    model.addAttribute("totalClasses", totalClasses);
+    model.addAttribute("userNames", fullNames);
+
+    return "admin/report-generator";
+}
 
 }

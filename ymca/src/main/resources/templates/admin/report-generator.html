@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <script src="/js/admin-dash.js" defer></script>
     <link rel="stylesheet" th:href="@{/css/home.css}">
     <link rel="stylesheet" href="/css/admin.css">
     <title>Generate Report</title>
 </head>
+
 <body>
     <header>
         <div class="logo-container">
@@ -20,7 +22,7 @@
                 <li><a th:href="@{/report-generator}">Generate Report</a></li>
             </ul>
             <form th:action="@{/logout}" method="POST">
-                <input type="submit" value="Sign Out"/>
+                <input type="submit" value="Sign Out" />
             </form>
         </nav>
     </header>
@@ -34,20 +36,21 @@
         <!-- edit -->
         <section class="report-container">
             <h1>Generate Report</h1>
-        
+
             <form method="GET" th:action="@{/report-generator}">
                 <button type="submit">Generate Report</button>
             </form>
-        
+
             <div th:if="${reportGenerated}">
                 <h2>Report Summary</h2>
-        
+
                 <ul>
                     <li>Total Class Sessions Held: <strong th:text="${totalClasses}">0</strong></li>
-                    <li>Users Enrolled: <strong th:text="${userNames}"></strong> </li>
+                    <li>Total Users Enrolled: <strong th:text="${userNames.size()}">0</strong> </li>
                 </ul>
-        
+                <ul>
+                    <li th:each="name : ${userNames}" th:text="${name}"></li>
+                </ul>
+
             </div>
         </section>
-        
-       

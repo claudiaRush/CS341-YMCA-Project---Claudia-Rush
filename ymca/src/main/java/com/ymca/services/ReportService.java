@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,7 +39,9 @@ public class ReportService {
     public void generateReport() {
         LocalDate cutoff = LocalDate.now().minusMonths(6);
         String cutoffStr = cutoff.toString();
-        List<Object[]> names = programRepository.findUserNamesEnrolledSince(cutoffStr);
+        Set<Object[]> names = programRepository.findUserNamesEnrolledSince(cutoffStr);
+        Set<Object[]> dependentNames = programRepository.findDependentNamesEnrolledSince(cutoffStr);
+
         // process the names
     }
 }
