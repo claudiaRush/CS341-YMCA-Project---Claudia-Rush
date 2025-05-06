@@ -26,11 +26,15 @@
             </nav>
         </header>
 
-            <div th:if="${program != null}"> 
+            <div th:if="${programSession != null}"> 
                 <h1><strong>Class Name:</strong> <span th:text="${program.className}"></span></h1>
                 <p><strong>Description:</strong> <span th:text="${program.description}"></span></p>
                 <p><strong>Category:</strong> <span th:text="${program.classCategory}"></span></p>
-                <p><strong>Date:</strong> <span th:text="${program.classDate}"></span></p>
+                <p><strong>Session Dates:</strong> 
+                    <span th:text="${programSession.startDate}"></span> to 
+                    <span th:text="${programSession.endDate}"></span>
+                </p>
+                <p><strong>Days:</strong> <span th:text="${programSession.weekDays}"></span></p>
                 <p><strong>Time:</strong> <span th:text="${program.time}"></span></p>
                 <p><strong>Location:</strong> <span th:text="${program.location}"></span></p>
                 <p><strong>Instructor:</strong>
@@ -44,8 +48,8 @@
                     ></span>
                 </p>                            
                 <p><strong>Participant Registered:</strong> <span th:text="${participantName}"></span></p>
-                
-                <button id="unregister-button" th:attr="data-class-id=${program.classId}, 
+
+                <button id="unregister-button" th:attr="data-session-id=${programSession.sessionId}, 
                     data-participant-id=${participantId}, 
                     data-participant-type=${participantType}">
                     Unregister

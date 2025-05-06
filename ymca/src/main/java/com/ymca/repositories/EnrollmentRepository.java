@@ -20,6 +20,11 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, Integer>
     // For dependent enrollment
     List<Enrollment> findByDependent_DependentIdAndProgram_ClassId(Integer dependentId, Integer classId);
 
+    List<Enrollment> findByUser_UserIdAndDependentIsNullAndProgram_ProgramSession_SessionId(Integer userId, Integer sessionId);
+
+    List<Enrollment> findByDependent_DependentIdAndProgram_ProgramSession_SessionId(Integer dependentId, Integer sessionId);
+
+
     // Custom queries
     @Query("""
     SELECT COUNT(e) > 0

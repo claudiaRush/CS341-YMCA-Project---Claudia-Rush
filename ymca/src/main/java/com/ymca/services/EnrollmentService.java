@@ -110,7 +110,7 @@ public class EnrollmentService {
     }
 
     @Transactional
-    public boolean unregisterUserFromProgram(String username, Integer classId, Integer dependentId) {
+    public boolean unregisterFromSession(String username, Integer sessionId, Integer dependentId) {
         Optional<User> optionalUser = userRepository.findByUsername(username);
     
         if (optionalUser.isEmpty()) {
@@ -119,27 +119,25 @@ public class EnrollmentService {
         }
 
         User user = optionalUser.get();
-        Optional<Enrollment> enrollment;
+        List<Enrollment> enrollments;
 
         if (dependentId != null) {
             // Dependent case
-            enrollment = enrollmentRepository
-                .findByDependent_DependentIdAndProgram_ClassId(dependentId, classId)
-                .stream()
-                .findFirst();
+            enrollments = enrollmentRepository
+            .findByDependent_DependentIdAndProgram_ProgramSession_SessionId(dependentId, sessionId);
         } else {
             // User case
-            enrollment = enrollmentRepository
-                .findByUser_UserIdAndProgram_ClassIdAndDependentIsNull(user.getUserId(), classId)
-                .stream()
-                .findFirst();
+            enrollments = enrollmentRepository
+            .findByUser_UserIdAndDependentIsNullAndProgram_ProgramSession_SessionId(user.getUserId(), sessionId);
+
         }
 
-        if (enrollment.isPresent()) {
-            enrollmentRepository.delete(enrollment.get());
+        if (!enrollments.isEmpty()) {
+            enrollmentRepository.deleteAll(enrollments);
             return true;
         } else {
-            System.out.println("Enrollment not found for userId=" + user.getUserId() + ", classId=" + classId + ", dependentId=" + dependentId);
+            System.out.println("No enrollments found for sessionId=" + sessionId + 
+                ", userId=" + user.getUserId() + ", dependentId=" + dependentId);
             return false;
         }
     }

@@ -10,6 +10,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.ymca.models.Program;
+import com.ymca.models.ProgramSession;
 
 public interface ProgramRepository extends JpaRepository<Program, Integer> {
 
@@ -18,6 +19,8 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
     Program findByClassId(Integer classId);
 
     List<Program> findByProgramSession_SessionId(Integer sessionId);
+
+    List<Program> findByProgramSession(ProgramSession session);
 
     // cancel a class by creating a cancellation message
     @Modifying
@@ -81,8 +84,6 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
                 )
         """)
         List<Program> findCancelledProgramsByUser(@Param("userId") Integer userId);
-        
-
 
 }
 
