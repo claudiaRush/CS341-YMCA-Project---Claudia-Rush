@@ -105,6 +105,6 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
                         """)
         List<Object[]> findUserNamesEnrolledSince(@Param("cutoffDate") LocalDate cutoffDate);
 
-        long countByStartDateAfter(LocalDate classDate);
+        long countByClassDateAfter(String classDate);
 
 }

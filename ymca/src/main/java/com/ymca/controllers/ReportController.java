@@ -42,9 +42,10 @@ public class ReportController {
     @GetMapping("/report-generator")
     public String generateReport(Model model) {
         LocalDate cutoffDate = LocalDate.now().minusMonths(6);
+        String cutoffDateStr = cutoffDate.toString();
 
         // TO-DO: fix
-        long totalClasses = programRepository.countByStartDateAfter(cutoffDate);
+        long totalClasses = programRepository.countByClassDateAfter(cutoffDateStr);
         List<Object[]> userNames = programRepository.findUserNamesEnrolledSince(cutoffDate);
 
         List<String> fullNames = userNames.stream()
