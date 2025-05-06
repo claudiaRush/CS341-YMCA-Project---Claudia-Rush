@@ -55,7 +55,19 @@ public class ReportController {
         model.addAttribute("reportGenerated", true);
         model.addAttribute("totalClasses", totalClasses);
         model.addAttribute("userNames", fullNames);
+        
 
         return "admin/report-generator";
     }
+
+    // TO-DO: get dependents and users together
+//     @GetMapping("/report")
+// public String showReport(Model model) {
+//     String cutoffDate = "2025-01-01"; // example
+//     List<String> participantNames = programService.getAllParticipantNamesSince(cutoffDate);
+
+//     model.addAttribute("participantNames", participantNames);
+//     return "admin/report-generator";
+// }
+
 }
