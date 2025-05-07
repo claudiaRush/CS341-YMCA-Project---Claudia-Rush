@@ -52,17 +52,17 @@
             </thead>
             <tbody>
                 <tr th:each="user : ${users}">
-                    <td th:text="${user.id}"></td>
+                    <td th:text="${user.userId}"></td>
                     <td th:text="|${user.firstName} ${user.lastName}|"></td>
                     <td th:text="${user.email}"></td>
-                    <td th:text="${user.active == 'active' ? 'Yes' : 'No'}"></td>
+                    <td th:text="${user.accountStatus == 'active' ? 'Yes' : 'No'}"></td>
                     <td>
                         <form th:action="@{/admin/toggle-user-status}" method="POST" style="display: inline;">
-                            <input type="hidden" name="userId" th:value="${user.id}">
+                            <input type="hidden" name="userId" th:value="${user.userId}">
                             <button type="submit"
                                     class="toggle-button"
-                                    th:classappend="${user.active == 'active'} ? 'inactive' : 'active'"
-                                    th:text="${user.active == 'active'} ? 'Deactivate' : 'Activate'">
+                                    th:classappend="${user.accountStatus == 'active'} ? 'inactive' : 'active'"
+                                    th:text="${user.accountStatus == 'accountStatus'} ? 'Deactivate' : 'Activate'">
                             </button>
                         </form>
                     </td>
