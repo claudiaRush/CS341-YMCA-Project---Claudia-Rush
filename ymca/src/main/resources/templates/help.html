@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
+
+<head>
+    <title>YMCA Help</title>
+    <link rel="stylesheet" href="/css/home.css" />
+</head>
+
+<body>
+    <header>
+        <div class="logo-container">
+            <a href="#"><img th:src="@{/images/ymcaLogo.jpg}" alt="YMCA Logo" class="logo" /></a>
+            <a th:href="@{/}">YMCA</a>
+        </div>
+        <nav>
+            <ul>
+                <li><a th:href="@{/login}">Login</a></li>
+                <li><a th:href="@{/register}">Register</a></li>
+                <li><a th:href="@{/programs}">View Programs</a></li>
+                <li><a th:href="@{/help}">Help</a></li> 
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>User Manual</h1>
+        <object data="/images/UserManual.pdf" type="application/pdf" width="100%" height="600">
+        </object>
+    </main>
+</body>
+</html>

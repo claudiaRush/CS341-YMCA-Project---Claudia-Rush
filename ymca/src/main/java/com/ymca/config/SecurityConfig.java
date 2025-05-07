@@ -37,7 +37,7 @@ public class SecurityConfig{
             .authorizeHttpRequests(authz -> authz
                 // Allow everyone access to login and home pages
                 .requestMatchers("/home.css", "/home", "/", "/static/**", "/css/**", 
-                "/js/**", "/images/**", "/login", "/register", "/register/save", 
+                "/js/**", "/images/**", "/login", "/register", "/help", "/register/save", 
                 "/programs", "/upcoming-programs").permitAll()  
                 .requestMatchers("/admin-dashboard", "/addProgram", "/addStaff", "/class-details", "/admin.css").hasRole("ADMIN")
                 .requestMatchers("user-dashboard", "/user/register-class", 
@@ -79,6 +79,5 @@ public class SecurityConfig{
     public AuthenticationSuccessHandler myAuthenticationSuccessHandler(){
         return new MySimpleUrlAuthenticationSuccessHandler();
     }
-
 
 }

@@ -1,14 +1,24 @@
 package com.ymca.controllers;
+import java.io.IOException;
+import java.nio.file.Paths;
 import java.util.List;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.UrlResource;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.UrlResource;
+import org.springframework.http.MediaType;
 
 import com.ymca.dto.RegistrationRequest;
 import com.ymca.models.Program;
@@ -16,6 +26,7 @@ import com.ymca.models.ProgramSession;
 import com.ymca.services.ProgramService;
 import com.ymca.services.ProgramSessionService;
 import com.ymca.services.UserService;
+import java.nio.file.Path;
 
 @Controller
 public class HomeController {
@@ -97,4 +108,15 @@ public class HomeController {
 
         return "programs"; // should point to programs.html
     }
+
+@GetMapping("/help")
+public ResponseEntity<Resource> getUserManual() throws IOException {
+    Path pdfPath = Paths.get("src/main/resources/static/images/UserManual.pdf");
+    Resource resource = new UrlResource(pdfPath.toUri());
+
+    return ResponseEntity.ok()
+        .contentType(MediaType.APPLICATION_PDF)
+        .body(resource);
+}
+
 }
