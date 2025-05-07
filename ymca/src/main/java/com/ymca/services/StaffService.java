@@ -88,8 +88,9 @@ public class StaffService {
     }
 
     public void createStaff(Staff staff) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'createStaff'");
+        String encodedPassword = passwordEncoder.encode(staff.getPassword()); //hash password before saving
+        staff.setPassword(encodedPassword);
+        staffRepository.save(staff);
     }
 
     /* for staff manager page data */

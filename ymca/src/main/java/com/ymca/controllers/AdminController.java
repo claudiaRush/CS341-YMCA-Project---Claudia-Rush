@@ -46,7 +46,7 @@ public class AdminController {
         Staff staff = new Staff();
         staff.setStaffEmail(staffEmail);
         staff.setStaffUsername(staffUsername);
-        staff.setPassword("password"); // Default password
+        staff.setPassword("password"); // Default password, staff can change it later
         staff.setFirstName(firstName);
         staff.setLastName(lastName);
         staff.setRole(role);

@@ -87,11 +87,6 @@ public class Staff implements UserDetails{
     @JsonBackReference
     private List<Teaches> teaches;
 
-    public void setStaffPassword(String string) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'setStaffPassword'");
-    }
-
     public String isActive() {
         return accountStatus;
     }

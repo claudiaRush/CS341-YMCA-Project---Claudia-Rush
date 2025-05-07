@@ -68,8 +68,8 @@
                                 <form th:action="@{/admin/toggle-staff-status}" method="POST" style="display: inline;">
                                     <input type="hidden" name="staffId" th:value="${staff.staffId}">
                                     <button type="submit" class="toggle-button"
-                                        th:classappend="${user.accountStatus == 'active'} ? 'inactive' : 'active'"
-                                        th:text="${user.accountStatus == 'accountStatus'} ? 'Deactivate' : 'Activate'">
+                                        th:classappend="${staff.accountStatus == 'active'} ? 'inactive' : 'active'"
+                                        th:text="${staff.accountStatus == 'accountStatus'} ? 'Deactivate' : 'Activate'">
                                     </button>
                                 </form>
                             <td>
@@ -83,7 +83,7 @@
         </section>
 
         <h1>Add New Staff Member</h1>
-        <form th:action="@{/staff/addStaff}" method="POST" id="staffForm">
+        <form th:action="@{/admin/addStaff}" method="POST" id="staffForm">
             <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
 
             <table>
@@ -108,7 +108,7 @@
                     <td><select name="role" id="role" required>
                             <option value="Instructor">Instructor</option>
                             <option value="Admin">Admin</option>
-                            <option value="Front Desk">Front Desk</option>
+                            <option value="Desk">Front Desk</option>
                         </select></td>
                 </tr>
                 <tr>
