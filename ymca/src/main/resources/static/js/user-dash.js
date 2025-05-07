@@ -11,20 +11,19 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    const dismissed = localStorage.getItem("bannerDismissed") === "true";
     const cancelledPrograms = document.getElementById("cancelled-banner");
 
     
     if (cancelledPrograms) {
         const currentCancelHash = JSON.stringify(cancelledProgramIds);
-        const previousHash = localStorage.getItem("cancelledHash");
+        const previousHash = sessionStorage.getItem("cancelledHash");
     
         if (currentCancelHash !== previousHash) {
-            localStorage.setItem("bannerDismissed", "false");
-            localStorage.setItem("cancelledHash", currentCancelHash);
+            sessionStorage.setItem("bannerDismissed", "false");
+            sessionStorage.setItem("cancelledHash", currentCancelHash);
         }
     
-        const dismissed = localStorage.getItem("bannerDismissed") === "true";
+        const dismissed = sessionStorage.getItem("bannerDismissed") === "true";
         if (!dismissed) {
             cancelledPrograms.style.display = "block";
         }
@@ -54,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (dismissButton) {
         dismissButton.addEventListener("click", function() {
             cancelledPrograms.style.display = "none";
-            localStorage.setItem("bannerDismissed", "true");
+            sessionStorage.setItem("bannerDismissed", "true");
         });
     }
 

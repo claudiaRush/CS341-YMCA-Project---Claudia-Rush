@@ -78,14 +78,28 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
                         @Param("currentDate") String currentDate);
 
         @Query("""
-                            SELECT p FROM Program p
-                            WHERE p.className LIKE 'CANCELLED%'
-                                AND EXISTS (
-                                    SELECT 1 FROM Enrollment e
-                                    WHERE e.program = p AND e.user.userId = :userId
-                                )
-                        """)
+            SELECT p FROM Program p
+            WHERE p.className LIKE 'CANCELLED%'
+            AND EXISTS (
+                SELECT 1 FROM Enrollment e
+                WHERE e.program = p
+                AND e.user.userId = :userId
+            )
+        """)
         List<Program> findCancelledProgramsByUser(@Param("userId") Integer userId);
+
+
+        @Query("""
+            SELECT p FROM Program p
+            WHERE p.className LIKE 'CANCELLED%'
+            AND EXISTS (
+                SELECT 1 FROM Enrollment e
+                WHERE e.program = p
+                AND e.dependent.user.userId = :userId
+            )
+        """)
+        List<Program> findCancelledProgramsByDependent(@Param("userId") Integer userId);
+
 
         List<Program> findByProgramSession(ProgramSession session);
 

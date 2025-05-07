@@ -5,9 +5,11 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -202,14 +204,21 @@ public class UserService {
     }
 
 
-    public List<Program> getCancelledProgramsForUser(String username) {
+    public List<Program> getCancelledPrograms(String username) {
         Optional<User> optionalUser = userRepository.findByUsername(username);
         if (optionalUser.isEmpty()) {
             return Collections.emptyList();
         }
 
         Integer userId = optionalUser.get().getUserId();
-        return programRepository.findCancelledProgramsByUser(userId);
+        List<Program> cancelledProgramsByUser = programRepository.findCancelledProgramsByUser(userId);
+        List<Program> cancelledProgramsByDependent = programRepository.findCancelledProgramsByDependent(userId);
+
+        Set<Program> combinedCancelledPrograms = new HashSet<>();
+        combinedCancelledPrograms.addAll(cancelledProgramsByUser);
+        combinedCancelledPrograms.addAll(cancelledProgramsByDependent);
+
+        return new ArrayList<>(combinedCancelledPrograms);
     }
 
    

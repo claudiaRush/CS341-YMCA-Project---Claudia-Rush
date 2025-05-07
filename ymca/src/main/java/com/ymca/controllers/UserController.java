@@ -117,7 +117,7 @@ public class UserController {
         model.addAttribute("registeredPrograms", registeredPrograms);
 
         // Fetch cancelled programs
-        List<Program> cancelledPrograms = userService.getCancelledProgramsForUser(username);
+        List<Program> cancelledPrograms = userService.getCancelledPrograms(username);
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
         LocalDate today = LocalDate.now();
     
@@ -151,25 +151,6 @@ public class UserController {
     
         return "user/user-dashboard";
     }
-    
-    //show the program details before the user decides to register
-    // @GetMapping("/program-details/{id}")
-    // public String viewProgramDetails(@PathVariable("id") Integer classId, Model model) {
-    //     System.out.println("HERE!");
-    //     Program program = programService.getProgramWithInstructor(classId);
-    //     model.addAttribute("program", program);
-    //     model.addAttribute("classId", classId);
-
-    //     List<Teaches> teachesList = teachesRepository.findById_ClassId(classId);
-    //     if (!teachesList.isEmpty()) {
-    //         Staff instructor = teachesList.get(0).getStaff();
-    //         model.addAttribute("instructor", instructor);
-    //     }
-    //     else {
-    //         model.addAttribute("instructor", null); // Set instructor as null if not found
-    //     }
-    //     return "program-details";
-    // }
 
     @GetMapping("/register-class")
     public String showClassRegistrationPage(@RequestParam("id") int sessionId, 
