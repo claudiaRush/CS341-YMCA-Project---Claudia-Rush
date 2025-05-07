@@ -35,7 +35,7 @@
 
         <!-- Search Form -->
         <form method="GET" th:action="@{/admin/user-manager}" class="search-bar">
-            <input type="text" name="search" placeholder="Search by name or email" th:value="${search}">
+            <input type="text" name="search" placeholder="Search by name" th:value="${search}">
             <button type="submit">Search</button>
         </form>
 
@@ -62,7 +62,7 @@
                             <button type="submit"
                                     class="toggle-button"
                                     th:classappend="${user.accountStatus == 'active'} ? 'inactive' : 'active'"
-                                    th:text="${user.accountStatus == 'accountStatus'} ? 'Deactivate' : 'Activate'">
+                                    th:text="${user.accountStatus == 'active'} ? 'Deactivate' : 'Activate'">
                             </button>
                         </form>
                     </td>

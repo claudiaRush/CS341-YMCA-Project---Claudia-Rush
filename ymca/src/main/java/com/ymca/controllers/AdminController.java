@@ -103,6 +103,8 @@ public class AdminController {
     public String toggleUserStatus(@RequestParam("userId") Integer userId,
             RedirectAttributes redirectAttributes) {
         userService.toggleActiveStatus(userId);
+        redirectAttributes.addFlashAttribute("success", "User status updated.");
+        
         return "redirect:/admin/user-manager";
     }
 

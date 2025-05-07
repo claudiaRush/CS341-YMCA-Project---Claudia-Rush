@@ -68,7 +68,7 @@ public class UserService {
         user.setEmail(request.getEmail());
         user.setUsername(request.getUsername());
         user.setPassword(passwordEncoder.encode(request.getPassword()));
-        user.setActive("active");
+        user.setAccountStatus("active");
         user.setMember(false);
         user.setBirthdate(request.getBirthdate());
         userRepository.save(user);
@@ -235,12 +235,13 @@ public class UserService {
         Optional<User> optionalUser = userRepository.findById(userId);
         if (optionalUser.isPresent()) {
             User user = optionalUser.get();
+            String currentStatus = user.getAccountStatus();
     
-            if ("active".equalsIgnoreCase(user.isActive())) {
-                user.setActive("inactive");
+            if ("active".equalsIgnoreCase(currentStatus)) {
+                user.setAccountStatus("inactive");
             } else {
-                user.setActive("active");
-             }
+                user.setAccountStatus("active");
+            }
     
            userRepository.save(user);
         }
