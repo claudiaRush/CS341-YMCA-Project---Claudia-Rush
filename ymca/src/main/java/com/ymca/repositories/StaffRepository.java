@@ -45,6 +45,6 @@ public interface StaffRepository extends JpaRepository<Staff, Integer> {
     // 2. update user active status
     @Modifying
     @Query("UPDATE Staff u SET u.accountStatus = :accountStatus WHERE u.staffId = :staffId")
-    void updateUserActiveStatus(@Param("staffId") Integer userId, @Param("accountStatus") String accountStatus);
+    void updateUserActiveStatus(@Param("staffId") Integer staffId, @Param("accountStatus") String accountStatus);
 
 }

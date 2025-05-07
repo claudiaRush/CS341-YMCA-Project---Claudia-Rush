@@ -93,13 +93,13 @@ public class StaffService {
     }
 
     /* for staff manager page data */
-    public List<Staff> getAllUsers() {
+    public List<Staff> getAllStaff() {
         return staffRepository.findAll();
     }
 
     public List<Staff> searchByName(String firstName, String lastName) {
         if ((firstName == null || firstName.isBlank()) && (lastName == null || lastName.isBlank())) {
-            return getAllUsers();
+            return getAllStaff();
         }
         return staffRepository.findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(
             firstName != null ? firstName : "", 

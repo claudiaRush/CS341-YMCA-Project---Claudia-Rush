@@ -22,10 +22,8 @@ import com.ymca.services.UserService;
 @Controller
 @RequestMapping("/admin")
 public class AdminController {
-    private final UserRepository userRepository;
-    public AdminController(UserRepository userRepository) {
-        this.userRepository = userRepository;
-    }
+    @Autowired
+    private UserRepository userRepository;
   
     @Autowired
     private StaffRepository staffRepository;
@@ -62,14 +60,14 @@ public class AdminController {
 
     @GetMapping("/staff-manager")
     public String showStaffManager(@RequestParam(value = "search", required = false) String search, Model model) {
-        List<Staff> staff;
+        List<Staff> staffList;
         if (search != null && !search.isEmpty()) {
-            staff = staffRepository.findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(search, search);
+            staffList = staffRepository.findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(search, search);
         } else {
-            staff = staffRepository.findAll();
+            staffList = staffRepository.findAllStaff();
         }
     
-        model.addAttribute("staff", staff);
+        model.addAttribute("staff", staffList);
         model.addAttribute("search", search);
     
         return "admin/staff-manager"; // staff-manager.html

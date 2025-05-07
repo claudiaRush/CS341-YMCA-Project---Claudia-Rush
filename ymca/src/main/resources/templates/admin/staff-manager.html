@@ -27,15 +27,15 @@
         </nav>
     </header>
 
-    <div th:if="${success != null or param.success != null}" id="success-message">
-        <p th:text="${success != null ? success : param.success}"></p>
-        <button id="dismiss-success" type="button">Dismiss</button>
-    </div>
-
     <section>
+        <div th:if="${success != null or param.success != null}" id="success-message">
+            <p th:text="${success != null ? success : param.success}"></p>
+            <button id="dismiss-success" type="button">Dismiss</button>
+        </div>
+
         <h1>Manage Staff</h1>
         <!-- Search Form -->
-        <form method="GET" th:action="@{/staff-manager}" class="search-bar">
+        <form method="GET" th:action="@{/admin/staff-manager}" class="search-bar">
             <input type="text" name="search" placeholder="Search by name or email" th:value="${search}">
             <button type="submit">Search</button>
         </form>
@@ -43,7 +43,7 @@
         <!-- Staff Directory -->
         <section>
             <h1>Staff Directory</h1>
-            <div id="staff-list">
+            <div id="staffList">
                 <!-- Loop through the staff list and display results -->
                 <table>
                     <thead>
@@ -53,6 +53,7 @@
                             <th>First Name</th>
                             <th>Last Name</th>
                             <th>Role</th>
+                            <th>Active</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -62,6 +63,16 @@
                             <td th:text="${staff.firstName}"></td>
                             <td th:text="${staff.lastName}"></td>
                             <td th:text="${staff.role}"></td>
+                            <td th:text="${staff.accountStatus == 'active' ? 'Yes' : 'No'}"></td>
+                            <td>
+                                <form th:action="@{/admin/toggle-staff-status}" method="POST" style="display: inline;">
+                                    <input type="hidden" name="staffId" th:value="${staff.staffId}">
+                                    <button type="submit" class="toggle-button"
+                                        th:classappend="${user.accountStatus == 'active'} ? 'inactive' : 'active'"
+                                        th:text="${user.accountStatus == 'accountStatus'} ? 'Deactivate' : 'Activate'">
+                                    </button>
+                                </form>
+                            <td>
                         </tr>
                         <tr th:if="${#lists.isEmpty(staffList)}">
                             <td colspan="5">No staff found.</td>
