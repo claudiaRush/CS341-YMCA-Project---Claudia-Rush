@@ -8,13 +8,17 @@
         </head>
     <body>
         <header>
-            <a href="#"><div class="ymca"></div></a>
-            <a th:href="@{/home}">YMCA</a>
+            <div class="logo-container">
+                <a href="#"><img th:src="@{/images/ymcaLogo.jpg}" alt="YMCA Logo" class="logo" /></a>
+                <a th:href="@{/home}">YMCA</a>
+            </div>
             <nav>
                 <ul>
                     <li><a th:href="@{/login}">Login</a></li>
                     <li><a th:href="@{/register}">Register</a></li>
                     <li><a th:href="@{/programs}">View Programs</a></li>
+                    <!-- ADD USER MANUAL LINK HERE-->
+                    <li><a th:href="@{/}"> Help</a></li>
                 </ul>
             </nav>
         </header>
@@ -40,4 +44,7 @@
             </div>
         </section>
     </body>
+    <footer>
+        <p>© 2025 La Crosse YMCA</p>
+    </footer>
 </html>
