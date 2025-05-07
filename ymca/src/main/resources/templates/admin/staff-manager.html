@@ -58,7 +58,7 @@
                     </thead>
                     <tbody>
                         <tr th:each="staff : ${staffList}">
-                            <td th:text="${staff.email}"></td>
+                            <td th:text="${staff.staffEmail}"></td>
                             <td th:text="${staff.username}"></td>
                             <td th:text="${staff.firstName}"></td>
                             <td th:text="${staff.lastName}"></td>
@@ -68,8 +68,8 @@
                                 <form th:action="@{/admin/toggle-staff-status}" method="POST" style="display: inline;">
                                     <input type="hidden" name="staffId" th:value="${staff.staffId}">
                                     <button type="submit" class="toggle-button"
-                                        th:classappend="${staff.accountStatus == 'active'} ? 'inactive' : 'active'"
-                                        th:text="${staff.accountStatus == 'accountStatus'} ? 'Deactivate' : 'Activate'">
+                                            th:classappend="${staff.accountStatus == 'active'} ? 'inactive' : 'active'"
+                                            th:text="${staff.accountStatus == 'active'} ? 'Deactivate' : 'Activate'">
                                     </button>
                                 </form>
                             <td>

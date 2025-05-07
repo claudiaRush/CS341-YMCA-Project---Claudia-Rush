@@ -67,7 +67,7 @@ public class AdminController {
             staffList = staffRepository.findAllStaff();
         }
     
-        model.addAttribute("staff", staffList);
+        model.addAttribute("staffList", staffList);
         model.addAttribute("search", search);
     
         return "admin/staff-manager"; // staff-manager.html
@@ -111,6 +111,7 @@ public class AdminController {
     public String toggleStaffStatus(@RequestParam("staffId") Integer staffId,
             RedirectAttributes redirectAttributes) {
         staffService.toggleActiveStatus(staffId);
+        redirectAttributes.addFlashAttribute("success", "Staff status updated.");
         return "redirect:/admin/staff-manager";
     }
 

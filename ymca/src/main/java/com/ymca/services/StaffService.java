@@ -112,11 +112,12 @@ public class StaffService {
         Optional<Staff> optionalUser = staffRepository.findById(staffId);
         if (optionalUser.isPresent()) {
             Staff staff = optionalUser.get();
+            String currentStatus = staff.getAccountStatus();
     
-            if ("active".equalsIgnoreCase(staff.isActive())) {
-                staff.setActive("inactive");
+            if ("active".equalsIgnoreCase(currentStatus)) {
+                staff.setAccountStatus("inactive");
             } else {
-                staff.setActive("active");
+                staff.setAccountStatus("active");
              }
     
              staffRepository.save(staff);

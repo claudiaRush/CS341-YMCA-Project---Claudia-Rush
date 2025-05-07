@@ -87,11 +87,11 @@ public class Staff implements UserDetails{
     @JsonBackReference
     private List<Teaches> teaches;
 
-    public String isActive() {
+    public String getAccountStatus() {
         return accountStatus;
     }
     
-    public void setActive(String active) {
-        this.accountStatus = "active";
-    }  
+    public void setAccountStatus(String accountStatus) {
+        this.accountStatus = accountStatus;
+    }
 }
