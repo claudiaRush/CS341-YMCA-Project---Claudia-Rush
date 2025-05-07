@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,6 +23,7 @@ import com.ymca.models.Program;
 import com.ymca.models.ProgramSession;
 import com.ymca.models.Staff;
 import com.ymca.models.Teaches;
+import com.ymca.repositories.ProgramRepository;
 import com.ymca.repositories.ProgramSessionRepository;
 import com.ymca.repositories.TeachesRepository;
 import com.ymca.services.ProgramService;
@@ -38,20 +40,32 @@ public class ProgramController {
     @Autowired
     private ProgramSessionRepository programSessionRepository;
     @Autowired
+    private ProgramRepository programRepository;
+    @Autowired
     private TeachesRepository teachesRepository;
 
-    // Endpoint to get a program by ID
-    @GetMapping("/programs/{classId}")
-    public String getProgramDetails(@PathVariable Integer classId, Model model) {
-        Program program = programService.getProgramWithInstructor(classId);
-        model.addAttribute("program", program);
-        model.addAttribute("classId", classId);
+    // Endpoint to get a program session by ID
+    @GetMapping("/program-details/{sessionId}")
+    public String viewProgramDetails(@PathVariable Integer sessionId, Model model) {
 
-        List<Teaches> teachesList = teachesRepository.findById_ClassId(classId);
-        if (!teachesList.isEmpty()) {
-            Staff instructor = teachesList.get(0).getStaff();
-            model.addAttribute("instructor", instructor);
+        Optional<ProgramSession> optionalSession = programSessionRepository.findById(sessionId);
+        if (optionalSession.isEmpty()) {
+            return "redirect:/admin-dashboard";
         }
+
+        ProgramSession session = optionalSession.get();
+        List<Program> programs = programRepository.findByProgramSession(session);
+        if (programs.isEmpty()) {
+            return "redirect:/user/my-schedule";
+        }
+        Program program = programs.get(0);
+
+        List<Teaches> teachesList = teachesRepository.findById_ClassId(program.getClassId());
+        Staff instructor = teachesList.isEmpty() ? null : teachesList.get(0).getStaff();
+        model.addAttribute("instructor", instructor);
+
+        model.addAttribute("programSession", session);
+        model.addAttribute("program", program);
 
         return "admin/class-details";
     }
@@ -132,9 +146,10 @@ public class ProgramController {
     //     return "admin-dashboard";
     // }
 
-    @PutMapping("/programs/{classId}/cancel")
-    public ResponseEntity<String> cancelProgram(@PathVariable Integer classId) {
-        programService.cancelProgram(classId); // make sure this exists in your service
+    @PutMapping("/programs/{sessionId}/cancel")
+    public ResponseEntity<String> cancelProgram(@PathVariable Integer sessionId) {
+        //programService.cancelProgram(classId);
+        programSessionService.cancelAllClassesUnderSession(sessionId);
         return ResponseEntity.ok("Class cancelled successfully.");
     }
 

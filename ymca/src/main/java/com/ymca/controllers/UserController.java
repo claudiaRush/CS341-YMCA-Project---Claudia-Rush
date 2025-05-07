@@ -159,23 +159,23 @@ public class UserController {
     }
     
     //show the program details before the user decides to register
-    @GetMapping("/program-details/{id}")
-    public String viewProgramDetails(@PathVariable("id") Integer classId, Model model) {
-        System.out.println("HERE!");
-        Program program = programService.getProgramWithInstructor(classId);
-        model.addAttribute("program", program);
-        model.addAttribute("classId", classId);
+    // @GetMapping("/program-details/{id}")
+    // public String viewProgramDetails(@PathVariable("id") Integer classId, Model model) {
+    //     System.out.println("HERE!");
+    //     Program program = programService.getProgramWithInstructor(classId);
+    //     model.addAttribute("program", program);
+    //     model.addAttribute("classId", classId);
 
-        List<Teaches> teachesList = teachesRepository.findById_ClassId(classId);
-        if (!teachesList.isEmpty()) {
-            Staff instructor = teachesList.get(0).getStaff();
-            model.addAttribute("instructor", instructor);
-        }
-        else {
-            model.addAttribute("instructor", null); // Set instructor as null if not found
-        }
-        return "program-details";
-    }
+    //     List<Teaches> teachesList = teachesRepository.findById_ClassId(classId);
+    //     if (!teachesList.isEmpty()) {
+    //         Staff instructor = teachesList.get(0).getStaff();
+    //         model.addAttribute("instructor", instructor);
+    //     }
+    //     else {
+    //         model.addAttribute("instructor", null); // Set instructor as null if not found
+    //     }
+    //     return "program-details";
+    // }
 
     @GetMapping("/register-class")
     public String showClassRegistrationPage(@RequestParam("id") int sessionId, 
@@ -202,10 +202,10 @@ public class UserController {
             .toList();
 
         Staff instructor = teachesRepository.findById_ClassId(firstProgram.getClassId())
-        .stream()
-        .findFirst()
-        .map(Teaches::getStaff)
-        .orElse(null);
+            .stream()
+            .findFirst()
+            .map(Teaches::getStaff)
+            .orElse(null);
 
         model.addAttribute("programs", programs);
         model.addAttribute("sessionName", session.getSessionName());

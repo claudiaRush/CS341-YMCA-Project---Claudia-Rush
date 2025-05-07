@@ -3,13 +3,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     console.log("Search params:", window.location.search);
 
-    const classId = document.body.getAttribute('data-class-id');
-    console.log("Class ID from body:", classId);    
+    const sessionId = document.body.getAttribute('data-session-id');
 
     const cancelButton = document.getElementById("delete");
     cancelButton.addEventListener('click', function(){
         if (confirm("Are you sure you want to cancel this class?")) {
-            fetch(`/programs/${classId}/cancel`, {
+            fetch(`/programs/${sessionId}/cancel`, {
             method: "PUT",
             headers: {
                 "Content-Type": "application/json",
@@ -18,14 +17,14 @@ document.addEventListener("DOMContentLoaded", function () {
             })
             .then(response => {
                 if (response.ok) {
-                    window.location.href = "/admin-dashboard?success=Class cancelled successfully.";
+                    window.location.href = "/admin-dashboard?success=Class session cancelled successfully.";
                 } else {
-                    alert("Failed to cancel the class.");
+                    alert("Failed to cancel the class session.");
                 }
             })
             .catch(error => {
-                console.error("Error deleting class:", error);
-                alert("Error occurred while deleting the class.");
+                console.error("Error deleting class session:", error);
+                alert("Error occurred while deleting the class session.");
             });
         }
         });

@@ -51,8 +51,7 @@
                         <p><strong>Capacity:</strong>
                             <span th:text="${programEnrollmentMap[sess.programs[0].classId]} + '/' + ${sess.programs[0].capacity}"></span>
                         </p>
-                        
-                        <a th:href="@{/admin/session-details/{id}(id=${session.id})}">View Details / Cancel</a>
+                        <a th:href="@{/program-details/{id}(id=${sess.sessionId})}">View Details / Cancel</a>
 
                     </div>
                 </div>

@@ -20,22 +20,18 @@ import com.ymca.repositories.ProgramRepository;
 import com.ymca.repositories.ProgramSessionRepository;
 import com.ymca.repositories.UserRepository;
 
+import jakarta.persistence.EntityNotFoundException;
+
 @Service
 public class ProgramSessionService {
 
     @Autowired
     private ProgramSessionRepository programSessionRepository;
-
     @Autowired
-    private UserService userService;
-    @Autowired
-    private UserRepository userRepository;
-
-    @Autowired
-    private EnrollmentRepository enrollmentRepository;
+    private ProgramRepository programRepository;
 
     public List<ProgramSession> getAllSessionsWithUpcomingProgramsOnly() {
-        List<ProgramSession> all = programSessionRepository.findAll();
+        List<ProgramSession> all = programSessionRepository.findAllNotCancelled();
 
         // Filter out sessions with no upcoming programs
         LocalDate today = LocalDate.now();
@@ -53,7 +49,19 @@ public class ProgramSessionService {
 
     public ProgramSession getSessionById(Integer sessionId) {
         return programSessionRepository.findById(sessionId).get();
+    }
 
+    public void cancelAllClassesUnderSession(Integer sessionId) {
+        List<Program> programs = programRepository.findByProgramSession_SessionId(sessionId);
+        if (programs.isEmpty()) {
+            throw new EntityNotFoundException("No programs found for this session.");
+        }
+
+        for (Program program : programs) {
+            programRepository.cancelClass(program.getClassId());
+        }
+
+        programSessionRepository.markSessionCancelled(sessionId);
     }
 
 }

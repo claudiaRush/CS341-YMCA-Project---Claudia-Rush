@@ -7,7 +7,7 @@
 
             <title>Program Details</title>
         </head>
-    <body th:data-class-id="${classId}">
+    <body th:data-session-id="${programSession.sessionId}">
         <header>
             <a href="#"><div class="ymca"></div></a>
             <a th:href="@{/admin-dashboard}">YMCA</a>
@@ -29,7 +29,11 @@
                 <h3 th:text="${program.className}">Class Name</h3>
                 <p><strong>Description:</strong> <span th:text="${program.description}"></span></p>
                 <p><strong>Category:</strong> <span th:text="${program.classCategory}"></span></p>
-                <p><strong>Date:</strong> <span th:text="${program.classDate}"></span></p>
+                <p><strong>Session Dates:</strong> 
+                    <span th:text="${programSession.startDate}"></span> to 
+                    <span th:text="${programSession.endDate}"></span>
+                </p>
+                <p><strong>Days:</strong> <span th:text="${programSession.weekDays}"></span></p>
                 <p><strong>Time:</strong> <span th:text="${program.time}"></span></p>
                 <p><strong>Location:</strong> <span th:text="${program.location}"></span></p>
                 <p><strong>Instructor:</strong>
