@@ -41,17 +41,6 @@ public class StaffController {
     @Autowired
     private ProgramService programService;
 
-    // Login endpoint
-    @PostMapping("/login")
-    public ResponseEntity<String> login(@RequestParam String username, @RequestParam String password) {
-        Optional<Staff> staff = staffService.validateStaff(username, password);
-        if (staff.isPresent()) {
-            return ResponseEntity.ok("Login successful!");
-        } else {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid username or password");
-        }
-    }
-
     // Get staff by ID endpoint
     @GetMapping("/{id}")
     public ResponseEntity<Staff> getStaffById(@PathVariable int id) {

@@ -49,6 +49,7 @@ public class SecurityConfig{
             .formLogin(form -> form
                 .loginPage("/home")  // use home page as login (for now at least)
                 .loginProcessingUrl("/login")
+                .failureUrl("/login?error=true")
                 .successHandler(myAuthenticationSuccessHandler())
                 .permitAll()  // Allow everyone to access the login page
             )

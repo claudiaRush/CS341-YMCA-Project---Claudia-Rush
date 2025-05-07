@@ -48,11 +48,8 @@ public class UserService {
     public Optional<User> validateUser(String username, String password) {
         Optional<User> user = userRepository.findByUsername(username);
 
-        if (user.isPresent()) {
-            // Compare hashed password
-            if (passwordEncoder.matches(password, user.get().getPassword())) {
-                return user;
-            }
+        if (user.isPresent() && passwordEncoder.matches(password, user.get().getPassword())) {
+            return user;
         }
         return Optional.empty();
     }

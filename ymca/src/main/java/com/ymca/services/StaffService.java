@@ -47,12 +47,10 @@ public class StaffService {
     public Optional<Staff> validateStaff(String username, String password) {
         Optional<Staff> staff = staffRepository.findByStaffUsername(username);
 
-        if (staff.isPresent()) {
-            // Compare hashed password
-            if (passwordEncoder.matches(password, staff.get().getPassword())) {
+        if (staff.isPresent() && passwordEncoder.matches(password, staff.get().getPassword())) {
                 return staff;
-            }
         }
+        
         return Optional.empty();
     }
 

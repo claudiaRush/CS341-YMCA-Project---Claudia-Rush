@@ -75,12 +75,6 @@ public class UserController {
     @Autowired
     private TeachesRepository teachesRepository;
 
-    @PostMapping("/login")
-    public String login(@RequestParam String username, @RequestParam String password) {
-        Optional<User> user = userService.validateUser(username, password);
-        return user.map(u -> "Login successful!").orElse("Invalid username or password");
-    }
-
     // Get user by ID endpoint
     @GetMapping("/{id}")
     public Optional<User> getUserById(@PathVariable int id) {
