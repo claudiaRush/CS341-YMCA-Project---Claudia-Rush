@@ -16,28 +16,22 @@
              </form>
         </header>
         <h1>My Classes:</h1>
-        <div class="calendar">
-            <div class="calendar-header">
-                <div class="day">Sunday</div>
-                <div class="day">Monday</div>
-                <div class="day">Tuesday</div>
-                <div class="day">Wednesday</div>
-                <div class="day">Thursday</div>
-                <div class="day">Friday</div>
-                <div class="day">Saturday</div>
+        <section class="program-list">
+            <div th:if="${#lists.isEmpty(programs)}">
+                <p>You are not currently teaching any programs.</p>
             </div>
-            <div class="calendar-body">
-                <div class="day-column" th:each="day : ${week}">
-                    <div class="class-item" th:each="program : ${day.programs}">
-                        <h4 th:text="${program.className}"></h4>
-                        <p th:text="${program.time}"></p>
-                        <p th:text="${program.location}"></p>
-                        <a th:href="@{'/staff/roster/' + ${program.classId}}">View Roster</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
+            
+            <ul th:if="${not #lists.isEmpty(programs)}">
+                <li th:each="program : ${programs}" class="program-card">
+                    <h3 th:text="${program.className}">Class Name</h3>
+                    <!-- add date -->
+                    <p><strong>Time:</strong> <span th:text="${program.time}">Time</span></p>
+                    <p><strong>Location:</strong> <span th:text="${program.location}">Location</span></p>
+                    <a th:href="@{'/staff/roster/' + ${program.classId}}">View Roster</a>
+                </li>
+            </ul>
+        </section>
+               
             <div th:if="${#lists.isEmpty(programs)}">
                 <p>You are not currently teaching any programs.</p>
             </div>
