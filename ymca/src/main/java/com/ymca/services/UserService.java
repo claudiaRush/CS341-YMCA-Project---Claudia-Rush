@@ -240,9 +240,9 @@ public class UserService {
                 user.setActive("inactive");
             } else {
                 user.setActive("active");
-            }
+             }
     
-            userRepository.save(user);
+           userRepository.save(user);
         }
     }
     

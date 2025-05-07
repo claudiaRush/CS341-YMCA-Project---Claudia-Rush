@@ -14,6 +14,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.ymca.models.Staff;
 import com.ymca.models.User;
+import com.ymca.repositories.StaffRepository;
 import com.ymca.repositories.UserRepository;
 import com.ymca.services.StaffService;
 import com.ymca.services.UserService;
@@ -22,11 +23,13 @@ import com.ymca.services.UserService;
 @RequestMapping("/admin")
 public class AdminController {
     private final UserRepository userRepository;
-
     public AdminController(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
-
+  
+    @Autowired
+    private StaffRepository staffRepository;
+    
     @Autowired
     private UserService userService;
 
@@ -58,7 +61,17 @@ public class AdminController {
     }
 
     @GetMapping("/staff-manager")
-    public String showStaffManager() {
+    public String showStaffManager(@RequestParam(value = "search", required = false) String search, Model model) {
+        List<Staff> staff;
+        if (search != null && !search.isEmpty()) {
+            staff = staffRepository.findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(search, search);
+        } else {
+            staff = staffRepository.findAll();
+        }
+    
+        model.addAttribute("staff", staff);
+        model.addAttribute("search", search);
+    
         return "admin/staff-manager"; // staff-manager.html
     }
 
@@ -72,7 +85,6 @@ public class AdminController {
         return "/admin/report-generator";
     }
 
-    // whitelabel error i am investigating hm
     @GetMapping("/user-manager")
     public String showUserManager(@RequestParam(value = "search", required = false) String search, Model model) {
         List<User> users;
@@ -88,12 +100,21 @@ public class AdminController {
         return "admin/user-manager";
     }
     
-    // account status
+    // account status for users
     @PostMapping("/toggle-user-status")
     public String toggleUserStatus(@RequestParam("userId") Integer userId,
             RedirectAttributes redirectAttributes) {
         userService.toggleActiveStatus(userId);
         return "redirect:/admin/user-manager";
     }
+
+    // for staff members
+    @PostMapping("/toggle-staff-status")
+    public String toggleStaffStatus(@RequestParam("staffId") Integer staffId,
+            RedirectAttributes redirectAttributes) {
+        staffService.toggleActiveStatus(staffId);
+        return "redirect:/admin/staff-manager";
+    }
+
 
 }

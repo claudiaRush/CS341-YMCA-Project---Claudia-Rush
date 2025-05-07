@@ -91,4 +91,35 @@ public class StaffService {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'createStaff'");
     }
+
+    /* for staff manager page data */
+    public List<Staff> getAllUsers() {
+        return staffRepository.findAll();
+    }
+
+    public List<Staff> searchByName(String firstName, String lastName) {
+        if ((firstName == null || firstName.isBlank()) && (lastName == null || lastName.isBlank())) {
+            return getAllUsers();
+        }
+        return staffRepository.findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(
+            firstName != null ? firstName : "", 
+            lastName != null ? lastName : ""
+        );
+    }
+    
+    public void toggleActiveStatus(Integer staffId) {
+        Optional<Staff> optionalUser = staffRepository.findById(staffId);
+        if (optionalUser.isPresent()) {
+            Staff staff = optionalUser.get();
+    
+            if ("active".equalsIgnoreCase(staff.isActive())) {
+                staff.setActive("inactive");
+            } else {
+                staff.setActive("active");
+             }
+    
+             staffRepository.save(staff);
+        }
+    }
+    
 }

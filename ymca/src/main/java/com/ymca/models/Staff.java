@@ -54,6 +54,9 @@ public class Staff implements UserDetails{
     @Column(name = "Birthdate", nullable = false) //store as yyyy-mm-dd
     private String birthdate;
 
+    @Column(name = "AccountStatus")
+    private String accountStatus = "active"; // default
+
     public boolean isAdmin() {
         return "Admin".equalsIgnoreCase(role);
     }
@@ -88,4 +91,12 @@ public class Staff implements UserDetails{
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'setStaffPassword'");
     }
+
+    public String isActive() {
+        return accountStatus;
+    }
+    
+    public void setActive(String active) {
+        this.accountStatus = "active";
+    }  
 }

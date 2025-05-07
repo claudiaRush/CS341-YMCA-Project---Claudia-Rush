@@ -11,6 +11,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import com.ymca.models.Staff;
+import com.ymca.models.User;
 
 import jakarta.transaction.Transactional;
 
@@ -36,6 +37,14 @@ public interface StaffRepository extends JpaRepository<Staff, Integer> {
     @Transactional
     @Query(value = "INSERT INTO Teaches (class_id, instructor_id) VALUES (:classId, :instructorId)", nativeQuery = true)
     void assignInstructorToClass(@Param("classId") Integer classId, @Param("instructorId") Integer instructorId);
-   
+
+    /* query data for manage staff page */
+    // 1. search users by name
+    List<Staff> findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(String firstName, String lastName);
+
+    // 2. update user active status
+    @Modifying
+    @Query("UPDATE Staff u SET u.accountStatus = :accountStatus WHERE u.staffId = :staffId")
+    void updateUserActiveStatus(@Param("staffId") Integer userId, @Param("accountStatus") String accountStatus);
 
 }
