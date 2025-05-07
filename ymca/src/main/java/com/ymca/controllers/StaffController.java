@@ -23,27 +23,20 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.ymca.models.Program;
 import com.ymca.models.Staff;
-import com.ymca.models.User;
 import com.ymca.services.ProgramService;
 import com.ymca.services.StaffService;
 import com.ymca.services.UserService;
 
-// @RestController
-// @RequestMapping("/api/staff/update")
-@Controller // Use @Controller for Thymeleaf templates
+@Controller
 @RequestMapping("/staff")
 // handle login and registration requests
 public class StaffController {
 
     @Autowired
     private StaffService staffService;
-
-    @Autowired
-    private UserService userService;
 
     @Autowired
     private ProgramService programService;
@@ -113,66 +106,4 @@ public class StaffController {
 
         return "redirect:/home";
     }
-
-    // admin special
-    // @PostMapping("/addStaff")
-    // public String addStaff(@RequestParam("staffEmail") String staffEmail,
-    //         @RequestParam("staffUsername") String staffUsername,
-    //         @RequestParam("firstName") String firstName,
-    //         @RequestParam("lastName") String lastName,
-    //         @RequestParam("role") String role,
-    //         @RequestParam("birthdate") String birthdate,
-    //         RedirectAttributes redirectAttributes) {
-
-    //     Staff staff = new Staff();
-    //     staff.setStaffEmail(staffEmail);
-    //     staff.setStaffUsername(staffUsername);
-    //     staff.setPassword("password"); // Default password
-    //     staff.setFirstName(firstName);
-    //     staff.setLastName(lastName);
-    //     staff.setRole(role);
-    //     staff.setBirthdate(birthdate);
-
-    //     staffService.createStaff(staff);
-
-    //     redirectAttributes.addFlashAttribute("success", "Successfully added new staff member!");
-    //     return "redirect:/admin/staff-manager";
-    // }
-
-    // @GetMapping("/staff-manager")
-    // public String showStaffManager() {
-    //     return "admin/staff-manager"; // staff-manager.html
-    // }
-
-    // @GetMapping("/add-program")
-    // public String addProgram() {
-    //     return "admin/add-program"; // add-program.html
-    // }
-
-    // @GetMapping("/report-generator")
-    // public String showReportGenerator() {
-    //     return "admin/report-generator";
-    // }
-
-    // @GetMapping("/user-manager")
-    // public String showUserManager() {
-    //     return "/admin/user-manager";
-    // }
-
-    // // account status
-    // @PostMapping("/toggle-user-status")
-    // public String toggleUserStatus(@RequestParam("userId") Integer userId,
-    //         RedirectAttributes redirectAttributes) {
-    //     userService.toggleActiveStatus(userId);
-    //     return "redirect:/admin/user-manager";
-    // }
-
-    // @GetMapping("/search")
-    // public String searchByName(@RequestParam(required = false) String firstName,
-    //         @RequestParam(required = false) String lastName,
-    //         Model model) {
-    //     List<User> users = userService.searchByName(firstName, lastName);
-    //     model.addAttribute("users", users);
-    //     return "/admin/user-manager";
-    // }
 }

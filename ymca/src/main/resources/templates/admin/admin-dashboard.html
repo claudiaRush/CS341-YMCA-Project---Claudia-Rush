@@ -33,8 +33,29 @@
                  
         <section>
             <h1>Current Programs</h1>
+            <div th:if="${availableSessions.isEmpty()}">
+                <p>No upcoming sessions.</p>
+            </div>
             <div id="program-list">
-                
+                <div th:each="sess : ${availableSessions}">
+                    <div class="session-block">
+                        <h2 th:text="${sess.sessionName}"></h2>
+                        <p><strong>Dates:</strong> 
+                            <span th:text="${sess.startDate}"></span> - 
+                            <span th:text="${sess.endDate}"></span>
+                        </p>
+                        <p><strong>Days:</strong> <span th:text="${sess.weekDays}"></span></p>
+                        
+                        <p><strong>Time:</strong> <span th:text="${sess.programs[0].time}"></span></p>
+                        <p><strong>Location:</strong> <span th:text="${sess.programs[0].location}"></span></p>
+                        <p><strong>Capacity:</strong>
+                            <span th:text="${programEnrollmentMap[sess.programs[0].classId]} + '/' + ${sess.programs[0].capacity}"></span>
+                        </p>
+                        
+                        <a th:href="@{/admin/session-details/{id}(id=${session.id})}">View Details / Cancel</a>
+
+                    </div>
+                </div>
             </div>
         </section>
     </body>

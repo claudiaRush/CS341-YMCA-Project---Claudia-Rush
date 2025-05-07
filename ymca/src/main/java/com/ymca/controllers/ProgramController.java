@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -24,6 +25,7 @@ import com.ymca.models.Teaches;
 import com.ymca.repositories.ProgramSessionRepository;
 import com.ymca.repositories.TeachesRepository;
 import com.ymca.services.ProgramService;
+import com.ymca.services.ProgramSessionService;
 
 @Controller
 //@RequestMapping("/programs")
@@ -31,6 +33,8 @@ public class ProgramController {
 
     @Autowired
     private ProgramService programService;
+    @Autowired
+    private ProgramSessionService programSessionService;
     @Autowired
     private ProgramSessionRepository programSessionRepository;
     @Autowired
@@ -113,13 +117,20 @@ public class ProgramController {
         return programService.checkTimeConflict(location, date, time);
     }
 
-    @GetMapping("/upcoming-programs")
-    @ResponseBody
-    public List<Program> getUpcomingPrograms() {
-        List<Program> programs = programService.findUpcomingPrograms();
-        System.out.println("Programs: " + programs); // Check what's being returned
-        return programs;
-    }
+    // @GetMapping("/upcoming-programs")
+    // public String getUpcomingPrograms(Model model) {
+    //     List<Program> availablePrograms = programService.findUpcomingPrograms();
+    //     List<ProgramSession> availableSessions = programSessionService.getAllSessionsWithUpcomingProgramsOnly();
+    //     model.addAttribute("availablePrograms", availablePrograms);
+    //     model.addAttribute("availableSessions", availableSessions);
+        
+    //     // Flatten the programs from all sessions
+    //     List<Program> allPrograms = availableSessions.stream()
+    //         .flatMap(session -> session.getPrograms().stream())
+    //         .collect(Collectors.toList());
+
+    //     return "admin-dashboard";
+    // }
 
     @PutMapping("/programs/{classId}/cancel")
     public ResponseEntity<String> cancelProgram(@PathVariable Integer classId) {

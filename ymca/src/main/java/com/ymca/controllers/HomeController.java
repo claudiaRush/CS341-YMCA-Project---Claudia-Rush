@@ -38,8 +38,19 @@ public class HomeController {
     }
 
     @GetMapping("/admin-dashboard")
-    public String adminDashboard(Authentication authentication) {
-       return "admin/admin-dashboard";
+    public String adminDashboard(Model model) {
+        List<Program> availablePrograms = programService.findUpcomingPrograms();
+        List<ProgramSession> availableSessions = programSessionService.getAllSessionsWithUpcomingProgramsOnly();
+        model.addAttribute("availablePrograms", availablePrograms);
+        model.addAttribute("availableSessions", availableSessions);
+        
+        // Flatten the programs from all sessions
+        List<Program> allPrograms = availableSessions.stream()
+            .flatMap(session -> session.getPrograms().stream())
+            .collect(Collectors.toList());
+        model.addAttribute("programEnrollmentMap", programService.getEnrollmentCounts(allPrograms));
+
+        return "admin/admin-dashboard";
     }
 
     @GetMapping("/front-desk-dashboard")

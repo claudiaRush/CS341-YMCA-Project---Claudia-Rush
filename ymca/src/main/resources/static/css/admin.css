@@ -104,8 +104,8 @@ input[type="submit"] {
     margin-top: 2em;
 }
 
-.program-item {
-    flex: 1 1 calc(33% - 1em);
+.session-block {
+    /* flex: 1 1 calc(33% - 1em); */
     min-width: 250px;
     border-style: solid;
     border-color: #006b6b;
@@ -113,6 +113,17 @@ input[type="submit"] {
     cursor: pointer;
     padding: 1em;
     background-color: white;
+}
+
+.session-block a {
+    display: inline-block;
+    margin-top: 1em;
+    padding: 0.5em 1em;
+    background-color: #006b6b;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
 }
 
 footer {
