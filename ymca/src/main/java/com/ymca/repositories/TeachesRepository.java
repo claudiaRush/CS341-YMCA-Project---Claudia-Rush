@@ -1,3 +1,4 @@
+/* CONTRIBUTORS: Claudia Rush */
 package com.ymca.repositories;
 
 import java.util.List;
@@ -12,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.ymca.models.Teaches;
 import com.ymca.models.TeachesId;
 
+// The Teaches Repository holds the teaches-related queries 
 @Repository
 public interface TeachesRepository extends JpaRepository<Teaches, TeachesId> {
 

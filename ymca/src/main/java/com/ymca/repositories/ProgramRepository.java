@@ -1,6 +1,6 @@
+/* CONTRIBUTORS: Claudia Rush */
 package com.ymca.repositories;
 
-import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.ymca.models.Program;
 import com.ymca.models.ProgramSession;
 
+// The Program Repository holds the program-related queries 
 public interface ProgramRepository extends JpaRepository<Program, Integer> {
 
         List<Program> findByClassName(String className);
@@ -24,7 +25,7 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
 
         List<Program> findByProgramSession_SessionId(Integer sessionId);
 
-        // cancel a class by creating a cancellation message
+        // Cancel a class by appending CANCELLED: to the className
         @Modifying
         @Transactional
         @Query("UPDATE Program p SET p.className = CONCAT('CANCELLED: ', p.className), " +
@@ -56,26 +57,26 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
         List<Program> findProgramsByInstructor(@Param("staffId") Integer staffId);
 
         @Query("""
-                            SELECT p FROM Program p
-                            WHERE p.className NOT LIKE 'CANCELLED%'
-                                AND p.classDate >= :currentDate
-                                AND EXISTS (
-                                    SELECT 1 FROM Enrollment e
-                                    WHERE e.program = p AND e.user.userId = :userId
-                                )
-                        """)
+                SELECT p FROM Program p
+                    WHERE p.className NOT LIKE 'CANCELLED%'
+                        AND p.classDate >= :currentDate
+                        AND EXISTS (
+                            SELECT 1 FROM Enrollment e
+                            WHERE e.program = p AND e.user.userId = :userId
+                        )
+                """)
         List<Program> findUpcomingProgramsForUser(@Param("userId") Integer userId,
                         @Param("currentDate") String currentDate);
 
         @Query("""
-                            SELECT p FROM Program p
-                            WHERE p.className NOT LIKE 'CANCELLED%'
-                                AND p.classDate >= :currentDate
-                                AND EXISTS (
-                                    SELECT 1 FROM Enrollment e
-                                    WHERE e.program = p AND e.dependent.dependentId = :dependentId
-                                )
-                        """)
+                SELECT p FROM Program p
+                    WHERE p.className NOT LIKE 'CANCELLED%'
+                    AND p.classDate >= :currentDate
+                    AND EXISTS (
+                    SELECT 1 FROM Enrollment e
+                    WHERE e.program = p AND e.dependent.dependentId = :dependentId
+                    )
+                """)
         List<Program> findUpcomingProgramsForDependent(@Param("dependentId") Integer dependentId,
                         @Param("currentDate") String currentDate);
 
@@ -105,16 +106,6 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
 
         List<Program> findByProgramSession(ProgramSession session);
 
-        /* Report Data Queries */
-        // all program sessions that started since the cutoff date
-        // TO-DO: fix
-        @Query("""
-                           SELECT ps FROM ProgramSession ps
-                            WHERE ps.startDate >= :cutoffDate
-                        """)
-        List<ProgramSession> findProgramSessionsSince(@Param("cutoffDate") String cutoffDate);
-
-        // names of users enrolled in programs held since the cutoff date
         @Query("""
                             SELECT DISTINCT e.user.firstName, e.user.lastName
                             FROM Enrollment e
@@ -123,7 +114,16 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
         Set<Object[]> findUserNamesEnrolledBetween(@Param("startDate") String startDate,
                 @Param("endDate") String endDate);
 
-        //long countByClassDateAfter(String classDate);
+         // Names of dependents enrolled in programs between the start and end date
+         @Query("""
+            SELECT DISTINCT e.dependent.firstName, e.dependent.lastName
+                FROM Enrollment e
+                WHERE e.program.classDate BETWEEN :startDate AND :endDate
+            """)
+            Set<Object[]> findDependentsEnrolledBetween(@Param("startDate") String startDate,
+                    @Param("endDate") String endDate);
+
+        // Count number of programs added to the schedule between start and end date
         @Query("""
             SELECT COUNT(p)
             FROM Program p
@@ -131,16 +131,5 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
         """)
         long countProgramsHeldBetween(@Param("startDate") String startDate,
                                     @Param("endDate") String endDate);
-
-
-        // names of dependents enrolled in programs held since the cutoff date
-        @Query("""
-                            SELECT d.firstName, d.user.lastName
-                            FROM Enrollment e
-                            JOIN e.dependent d
-                            WHERE e.program.classDate >= :cutoffDate
-                              AND d.user IS NOT NULL
-                        """)
-        Set<Object[]> findDependentNamesEnrolledSince(@Param("cutoffDate") String cutoffDate);
 
 }

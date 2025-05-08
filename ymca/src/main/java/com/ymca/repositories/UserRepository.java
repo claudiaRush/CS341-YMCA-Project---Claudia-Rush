@@ -1,9 +1,9 @@
+/* CONTRIBUTORS: Claudia Rush */
 package com.ymca.repositories;
 
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
@@ -14,24 +14,24 @@ import org.springframework.stereotype.Repository;
 import com.ymca.models.Program;
 import com.ymca.models.User;
 
-// Automatically handle basic queries
+// The User Repository holds the user-related queries 
 @Repository
 public interface UserRepository extends JpaRepository<User, Integer> {
 
-        // user may or may not exist
+        // User may or may not exist
         Optional<User> findByUsername(String username);
 
         boolean existsByUsername(String username);
 
         Optional<User> findByUserId(int userId);
 
-        // get the schedule by user id
+        // Get the schedule by user id
         @Query(value = "SELECT p.* FROM class p " +
                         "JOIN enrollment e ON p.ClassId = e.ClassId " +
                         "WHERE e.UserId = :userId", nativeQuery = true)
         List<Program> getUserSchedule(@Param("userId") int userId);
 
-        // disallow class registrations with time conflicts
+        // Disallow class registrations with time conflicts
         @Query(value = """
                         SELECT u.*
                         FROM user u
@@ -56,7 +56,7 @@ public interface UserRepository extends JpaRepository<User, Integer> {
                         @Param("userId") Integer userId,
                         @Param("classId") Integer classId);
 
-        // add dependents
+        // Add dependents
         @Modifying
         @Query(value = "INSERT INTO dependent (firstName, lastName, birthdate, userId) VALUES (:firstName, :lastname, :birthdate, :userId)", nativeQuery = true)
         void addDependent(
@@ -66,14 +66,13 @@ public interface UserRepository extends JpaRepository<User, Integer> {
                         @Param("userId") Integer userId);
 
         /* query data for manage users page */
-        // 1. search users by name
+        // 1. Search users by name
         List<User> findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(String firstName, String lastName);
 
-        // 2. update user active status
+        // 2. Update user account status
         @Modifying
         @Query("UPDATE User u SET u.accountStatus = :accountStatus WHERE u.userId = :userId")
         void updateUserActiveStatus(@Param("userId") Integer userId, @Param("accountStatus") String accountStatus);
-
 
         @Query(value = """
                 SELECT u.*, e.*, p.*
@@ -83,6 +82,5 @@ public interface UserRepository extends JpaRepository<User, Integer> {
                 WHERE u.firstName LIKE %:search% OR u.lastName LIKE %:search%
                 """, nativeQuery = true)
         List<User> findAllWithEnrollments(@Param("search") String search);
-
 
 }

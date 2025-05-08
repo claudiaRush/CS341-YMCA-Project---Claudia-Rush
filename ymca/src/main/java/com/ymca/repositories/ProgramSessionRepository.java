@@ -1,3 +1,4 @@
+/* CONTRIBUTORS: Claudia Rush */
 package com.ymca.repositories;
 
 import java.util.List;
@@ -12,7 +13,7 @@ import com.ymca.models.ProgramSession;
 
 import jakarta.transaction.Transactional;
 
-
+// The Program Session Repository holds the programSession-related queries 
 @Repository
 public interface ProgramSessionRepository extends JpaRepository<ProgramSession, Integer> {
 
@@ -24,6 +25,5 @@ public interface ProgramSessionRepository extends JpaRepository<ProgramSession, 
 
     @Query("SELECT ps FROM ProgramSession ps WHERE ps.sessionName NOT LIKE 'CANCELLED:%'")
     List<ProgramSession> findAllNotCancelled();
-
 
 }

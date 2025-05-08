@@ -1,6 +1,6 @@
+/* CONTRIBUTORS: Claudia Rush */
 package com.ymca.repositories;
 
-import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import com.ymca.models.Enrollment;
 
+// The Enrollment Repository holds the enrollment-related queries 
 public interface EnrollmentRepository extends JpaRepository<Enrollment, Integer> {
 
   int countByProgram_ClassId(Integer classId);
@@ -20,18 +21,17 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, Integer>
   // For user enrollment (no dependent)
   List<Enrollment> findByUser_UserIdAndProgram_ClassIdAndDependentIsNull(Integer userId, Integer classId);
 
-    // For dependent enrollment
-    List<Enrollment> findByDependent_DependentIdAndProgram_ClassId(Integer dependentId, Integer classId);
+  // For dependent enrollment
+  List<Enrollment> findByDependent_DependentIdAndProgram_ClassId(Integer dependentId, Integer classId);
 
-    List<Enrollment> findByUser_UserIdAndDependentIsNullAndProgram_ProgramSession_SessionId(Integer userId, Integer sessionId);
+  List<Enrollment> findByUser_UserIdAndDependentIsNullAndProgram_ProgramSession_SessionId(Integer userId, Integer sessionId);
 
-    List<Enrollment> findByDependent_DependentIdAndProgram_ProgramSession_SessionId(Integer dependentId, Integer sessionId);
+  List<Enrollment> findByDependent_DependentIdAndProgram_ProgramSession_SessionId(Integer dependentId, Integer sessionId);
 
-    void deleteByDependent_DependentId(Integer dependentId);
+  void deleteByDependent_DependentId(Integer dependentId);
 
-    void deleteByUser_UserId(Integer userId);
+  void deleteByUser_UserId(Integer userId);
 
-  // Custom queries
   @Query("""
       SELECT COUNT(e) > 0
       FROM Enrollment e

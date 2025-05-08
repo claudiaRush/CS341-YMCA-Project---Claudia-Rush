@@ -1,3 +1,4 @@
+/* CONTRIBUTORS: Claudia Rush */
 package com.ymca.repositories;
 
 import com.ymca.models.Dependent;
@@ -8,6 +9,8 @@ import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 
+// The Dependent Repository holds the dependent-related queries 
+// All the repositories provide standard CRUD operations via JpaRepository, as well as some custom queries
 public interface DependentRepository extends JpaRepository<Dependent, Integer> {
 
     // Fetch all dependents for a specific user
