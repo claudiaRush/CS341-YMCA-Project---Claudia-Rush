@@ -196,3 +196,8 @@ li {
     gap: 0.4em;
     font-weight: normal;
 }
+
+table tbody tr:first-child td {
+    padding-top: 12px; /* adjust as needed */
+}
+
