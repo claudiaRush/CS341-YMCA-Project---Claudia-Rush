@@ -25,6 +25,8 @@ import com.ymca.repositories.EnrollmentRepository;
 import com.ymca.repositories.ProgramRepository;
 import com.ymca.repositories.UserRepository;
 
+import jakarta.transaction.Transactional;
+
 //Handle login and User data retrieval
 @Service
 public class UserService {
@@ -33,6 +35,8 @@ public class UserService {
     private UserRepository userRepository;
     @Autowired
     private ProgramRepository programRepository;
+    @Autowired
+    private EnrollmentRepository enrollmentRepository;
     @Autowired
     private DependentRepository dependentRepository;
 
@@ -237,6 +241,7 @@ public class UserService {
         );
     }
     
+    @Transactional
     public void toggleActiveStatus(Integer userId) {
         Optional<User> optionalUser = userRepository.findById(userId);
         if (optionalUser.isPresent()) {
@@ -244,6 +249,13 @@ public class UserService {
             String currentStatus = user.getAccountStatus();
     
             if ("active".equalsIgnoreCase(currentStatus)) {
+                //first remove users/any dependents from registered classes
+                enrollmentRepository.deleteByUser_UserId(userId);
+                List<Dependent> dependents = dependentRepository.findByUser_UserId(userId);
+                for (Dependent dependent : dependents) {
+                    enrollmentRepository.deleteByDependent_DependentId(dependent.getDependentId());
+                }
+
                 user.setAccountStatus("inactive");
             } else {
                 user.setAccountStatus("active");
