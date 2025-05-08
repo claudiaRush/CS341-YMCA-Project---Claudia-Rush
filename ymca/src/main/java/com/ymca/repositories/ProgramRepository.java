@@ -18,6 +18,8 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
 
         List<Program> findByClassName(String className);
 
+        List<Program> findByClassNameContainingIgnoreCase(String query);
+
         Program findByClassId(Integer classId);
 
         List<Program> findByProgramSession_SessionId(Integer sessionId);

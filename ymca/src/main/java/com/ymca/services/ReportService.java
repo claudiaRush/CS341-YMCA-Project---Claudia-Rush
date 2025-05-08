@@ -36,13 +36,13 @@ public class ReportService {
         this.programRepository = programRepository;
     }
 
-    public void generateReport() {
-        LocalDate cutoff = LocalDate.now().minusMonths(6);
-        String cutoffStr = cutoff.toString();
-        Set<Object[]> names = programRepository.findUserNamesEnrolledSince(cutoffStr);
-        Set<Object[]> dependentNames = programRepository.findDependentNamesEnrolledSince(cutoffStr);
+    // public void generateReport() {
+    //     LocalDate cutoff = LocalDate.now().minusMonths(6);
+    //     String cutoffStr = cutoff.toString();
+    //     Set<Object[]> names = programRepository.findUserNamesEnrolledSince(cutoffStr);
+    //     Set<Object[]> dependentNames = programRepository.findDependentNamesEnrolledSince(cutoffStr);
 
-        // process the names
-    }
+    //     // process the names
+    // }
 }
 

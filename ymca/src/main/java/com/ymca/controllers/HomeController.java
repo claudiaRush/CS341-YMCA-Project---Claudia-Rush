@@ -6,10 +6,7 @@ import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.UrlResource;
-import org.springframework.http.ContentDisposition;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,12 +14,12 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.core.io.Resource;
-import org.springframework.core.io.UrlResource;
 import org.springframework.http.MediaType;
 
 import com.ymca.dto.RegistrationRequest;
 import com.ymca.models.Program;
 import com.ymca.models.ProgramSession;
+import com.ymca.repositories.ProgramRepository;
 import com.ymca.services.ProgramService;
 import com.ymca.services.ProgramSessionService;
 import com.ymca.services.UserService;
@@ -33,6 +30,8 @@ public class HomeController {
 
     @Autowired
     private ProgramService programService;
+    @Autowired
+    private ProgramRepository programRepository;
     @Autowired
     private ProgramSessionService programSessionService;
     @Autowired
@@ -49,7 +48,7 @@ public class HomeController {
     }
 
     @GetMapping("/admin-dashboard")
-    public String adminDashboard(Model model) {
+    public String adminDashboard(@RequestParam(value = "query", required = false) String query, Model model) {
         List<Program> availablePrograms = programService.findUpcomingPrograms();
         List<ProgramSession> availableSessions = programSessionService.getAllSessionsWithUpcomingProgramsOnly();
         model.addAttribute("availablePrograms", availablePrograms);
@@ -60,6 +59,12 @@ public class HomeController {
             .flatMap(session -> session.getPrograms().stream())
             .collect(Collectors.toList());
         model.addAttribute("programEnrollmentMap", programService.getEnrollmentCounts(allPrograms));
+
+        if (query != null && !query.isEmpty()) {
+            List<Program> searchResults = programRepository.findByClassNameContainingIgnoreCase(query);
+            model.addAttribute("searchResults", searchResults);
+            model.addAttribute("query", query);
+        }
 
         return "admin/admin-dashboard";
     }

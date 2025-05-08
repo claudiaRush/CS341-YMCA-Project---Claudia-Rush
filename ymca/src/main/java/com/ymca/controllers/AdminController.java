@@ -1,5 +1,6 @@
 package com.ymca.controllers;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -18,6 +19,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import com.ymca.models.Dependent;
 import com.ymca.models.Enrollment;
 import com.ymca.models.Program;
+import com.ymca.models.ProgramSession;
 import com.ymca.models.Staff;
 import com.ymca.models.User;
 import com.ymca.repositories.DependentRepository;
@@ -25,6 +27,7 @@ import com.ymca.repositories.EnrollmentRepository;
 import com.ymca.repositories.ProgramRepository;
 import com.ymca.repositories.StaffRepository;
 import com.ymca.repositories.UserRepository;
+import com.ymca.services.ProgramSessionService;
 import com.ymca.services.StaffService;
 import com.ymca.services.UserService;
 
@@ -39,9 +42,6 @@ public class AdminController {
 
     @Autowired
     private EnrollmentRepository enrollmentRepository;
-
-    @Autowired
-    private ProgramRepository programRepository;
   
     @Autowired
     private StaffRepository staffRepository;
@@ -162,7 +162,5 @@ public class AdminController {
         redirectAttributes.addFlashAttribute("success", "Staff status updated.");
         return "redirect:/admin/staff-manager";
     }
-
-
     
 }

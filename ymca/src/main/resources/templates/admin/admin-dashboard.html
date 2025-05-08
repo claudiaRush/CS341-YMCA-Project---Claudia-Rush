@@ -57,6 +57,29 @@
                 </div>
             </div>
         </section>
+
+        <hr>
+        <section>
+            <h2>Search Classes by Name</h2>
+            <form th:action="@{/admin-dashboard}" method="get" class="search-form">
+                <input type="text" name="query" placeholder="Enter class name..." required />
+                <button type="submit">Search</button>
+            </form>
+
+            <div th:if="${searchResults != null}" class="search-results-container">
+                <h3 th:text="'Results for: ' + ${query}"></h3>
+                <ul>
+                    <li th:each="prog : ${searchResults}" class="result">
+                        <strong th:text="${prog.className}"></strong> —
+                        <span th:text="${prog.classDate}"></span> at
+                        <span th:text="${prog.time}"></span>,
+                        <span th:text="${prog.location}"></span>
+                    </li>
+                </ul>
+                <p th:if="${searchResults.isEmpty()}">No results found.</p>
+            </div>
+        </section>
+
     </body>
     <footer>
         <p>© 2025 La Crosse YMCA</p>

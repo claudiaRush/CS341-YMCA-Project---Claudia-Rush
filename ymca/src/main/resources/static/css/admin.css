@@ -198,6 +198,51 @@ li {
 }
 
 table tbody tr:first-child td {
-    padding-top: 12px; /* adjust as needed */
+    padding-top: 12px; 
 }
 
+/* Container to hold search results */
+.search-results-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 800px;  /* You can adjust the max-width to suit your design */
+    margin: 0 auto;
+    padding: 1em;
+}
+
+/* Ensures the search result list doesn't stretch beyond its container */
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;  /* Allow items to wrap if needed */
+    gap: 15px;  /* Space between items */
+    overflow-x: auto; /* Prevent horizontal scrolling */
+    box-sizing: border-box;  /* Ensures padding doesn't push the width */
+}
+
+/* Style for each individual search result */
+li.result {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    padding: 10px;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: calc(50% - 15px);  /* Adjust the max width for each result item */
+    flex-basis: 45%; /* Allow results to take up 45% of the container's width */
+    box-sizing: border-box;
+    word-wrap: break-word; /* Ensure long words break to fit inside the box */
+}
+
+/* Optional: Responsive design for smaller screens */
+@media (max-width: 600px) {
+    li.result {
+        max-width: 100%;  /* Full width on small screens */
+    }
+}
