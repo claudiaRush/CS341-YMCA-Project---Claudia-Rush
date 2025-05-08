@@ -1,3 +1,4 @@
+/* CONTRIBUTORS: Claudia Rush */
 package com.ymca.dto;
 
 import lombok.Data;
@@ -7,7 +8,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @Data
-// This is for account registration
+// This DTO is for USER ACCOUNT registration
 public class RegistrationRequest {
     
     private String firstName;
