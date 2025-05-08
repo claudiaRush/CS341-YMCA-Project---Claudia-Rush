@@ -50,7 +50,7 @@
                     <th>Email</th>
                     <th>Active</th>
                     <th>Manage Activity</th>
-                    <th>Upcoming Enrollments</th>
+                    <th>Enrollments</th>
                 </tr>
                 </br>
             </thead>
@@ -71,22 +71,12 @@
                         </form>
                     </td>
 
-
                     <td>
-                        <ul th:if="${#lists.isEmpty(userEnrollments[user.userId])}">
-                            <li></li>
-                        </ul>
-                        <ul th:if="${!#lists.isEmpty(userEnrollments[user.userId])}">
-                            <li th:each="sess : ${userEnrollments[user.userId]}">
-                                <ul th:if="${!#strings.startsWith(sess.className, 'CANCELLED')}">
-                                    <li>No enrollmets</li>
-                                    <span th:text="${sess.className}">Class Name</span> —
-                                    <span th:text="${sess.classDate}">Date</span>
-                                </ul>
-                            </li>
-                        </ul>
-                    </td>
-
+                        <form th:action="@{/admin/user-enrollments}" method="GET">
+                            <input type="hidden" name="userId" th:value="${user.userId}" />
+                            <button type="submit">View Enrollments</button>
+                        </form>
+                    </td>                    
                 </tr>
             </tbody>
         </table>

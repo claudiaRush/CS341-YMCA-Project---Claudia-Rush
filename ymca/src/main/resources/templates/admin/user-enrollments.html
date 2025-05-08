@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <script src="/js/admin-dash.js" defer></script>
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+    <link rel="stylesheet" href="/css/admin.css">
+    <title>User Enrollments</title>
+</head>
+
+<body>
+    <header>
+        <div class="logo-container">
+            <a href="#"><img th:src="@{/images/ymcaLogo.jpg}" alt="YMCA Logo" class="logo" /></a>
+            <a th:href="@{/admin-dashboard}">YMCA</a>
+        </div>
+        <nav>
+            <ul>
+                <li><a th:href="@{/admin/add-program}">Add a Program</a></li>
+                <li><a th:href="@{/admin/staff-manager}">Manage Staff</a></li>
+                <li><a th:href="@{/admin/user-manager}">Manage Users</a></li>
+                <li><a th:href="@{/report-generator}">Generate Report</a></li>
+            </ul>
+            <form th:action="@{/logout}" method="POST">
+                <input type="submit" value="Sign Out" />
+            </form>
+        </nav>
+    </header>
+        <h1 th:text="|Enrollments for ${user.firstName} ${user.lastName}|">User Enrollments</h1>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Program</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="e : ${enrollments}">
+                    <td th:text="${e.program.className}">Class Name</td>
+                    <td th:text="${e.program.classDate}">Date</td>
+                    <td th:text="${e.program.time}">Time</td>
+                    <td th:text="${e.passed} ? 'Completed' : 'In Progress'">Status</td>
+                </tr>
+            </tbody>
+        </table>
+        <a th:href="@{/admin/user-manager}"><button type="button">Go back</button></a>
+    <footer>
+        <p>© 2025 La Crosse YMCA</p>
+    </footer>
+</body>
+
+</html>

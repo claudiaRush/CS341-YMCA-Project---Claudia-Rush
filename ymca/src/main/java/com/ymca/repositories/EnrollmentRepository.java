@@ -14,6 +14,8 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, Integer>
 
   List<Enrollment> findByProgram_ClassId(Integer classId);
 
+  List<Enrollment> findByUser_UserId(Integer userId);
+
   // For user enrollment (no dependent)
   List<Enrollment> findByUser_UserIdAndProgram_ClassIdAndDependentIsNull(Integer userId, Integer classId);
 

@@ -14,9 +14,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.ymca.models.Enrollment;
 import com.ymca.models.Program;
 import com.ymca.models.Staff;
 import com.ymca.models.User;
+import com.ymca.repositories.EnrollmentRepository;
 import com.ymca.repositories.StaffRepository;
 import com.ymca.repositories.UserRepository;
 import com.ymca.services.StaffService;
@@ -27,6 +29,9 @@ import com.ymca.services.UserService;
 public class AdminController {
     @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    private EnrollmentRepository enrollmentRepository;
   
     @Autowired
     private StaffRepository staffRepository;
@@ -108,6 +113,20 @@ public class AdminController {
         model.addAttribute("userEnrollments", userEnrollments);
     
         return "admin/user-manager";
+    }
+
+    @GetMapping("/user-enrollments")
+    public String showUserEnrollments(@RequestParam("userId") Integer userId, Model model) {
+        User user = userRepository.findById(userId).orElse(null);
+        if (user == null) {
+            model.addAttribute("error", "User not found");
+            return "redirect:/admin/user-manager";
+        }
+
+        List<Enrollment> enrollments = enrollmentRepository.findByUser_UserId(userId);
+        model.addAttribute("user", user);
+        model.addAttribute("enrollments", enrollments);
+        return "admin/user-enrollments";
     }
     
     // account status for users
