@@ -89,7 +89,8 @@ VALUES ('luke', '$2a$10$QdzjV79SZTgiR1iurHLgvOy5749qH.1pzvlkjCq/KKmVjey.QF3tu', 
 INSERT INTO staff (StaffEmail, StaffUsername, StaffPassword, FirstName, 
                     LastName, Role, Birthdate)
 VALUES ('admin01@ymca.org', 'admin01', '$2a$10$QdzjV79SZTgiR1iurHLgvOy5749qH.1pzvlkjCq/KKmVjey.QF3tu', 'Cindy', 'Smith', 'Admin', '1914-04-12');
-
+ 
+ insert into enrollment(
 -- CHECKING QUERIES --
 SELECT * FROM class;
 SELECT * FROM user;
