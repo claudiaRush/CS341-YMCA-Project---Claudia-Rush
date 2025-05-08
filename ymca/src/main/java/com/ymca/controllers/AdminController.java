@@ -1,10 +1,9 @@
+/* CONTRIBUTERS: Claudia Rush */
 package com.ymca.controllers;
 
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,18 +18,18 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import com.ymca.models.Dependent;
 import com.ymca.models.Enrollment;
 import com.ymca.models.Program;
-import com.ymca.models.ProgramSession;
 import com.ymca.models.Staff;
 import com.ymca.models.User;
 import com.ymca.repositories.DependentRepository;
 import com.ymca.repositories.EnrollmentRepository;
-import com.ymca.repositories.ProgramRepository;
 import com.ymca.repositories.StaffRepository;
 import com.ymca.repositories.UserRepository;
-import com.ymca.services.ProgramSessionService;
 import com.ymca.services.StaffService;
 import com.ymca.services.UserService;
 
+
+/* The admin controller is the link between the frontend and backend for admin related tasks/requests
+to those tasks, such as managing staff/users/programs */
 @Controller
 @RequestMapping("/admin")
 public class AdminController {
@@ -38,20 +37,20 @@ public class AdminController {
     @Autowired
     private UserRepository userRepository;
     @Autowired
+    private UserService userService;
+
+    @Autowired
+    private StaffRepository staffRepository;
+    @Autowired
+    private StaffService staffService;
+
+    @Autowired
     private DependentRepository dependentRepository;
 
     @Autowired
     private EnrollmentRepository enrollmentRepository;
-  
-    @Autowired
-    private StaffRepository staffRepository;
-    
-    @Autowired
-    private UserService userService;
 
-    @Autowired
-    private StaffService staffService;
-
+    // Handle creation of a new staff member
     @PostMapping("/addStaff")
     public String addStaff(@RequestParam("staffEmail") String staffEmail,
             @RequestParam("staffUsername") String staffUsername,
@@ -76,6 +75,7 @@ public class AdminController {
         return "redirect:/admin/staff-manager";
     }
 
+    // Display the "staff-manager.html" page
     @GetMapping("/staff-manager")
     public String showStaffManager(@RequestParam(value = "search", required = false) String search, Model model) {
         List<Staff> staffList;
@@ -91,19 +91,19 @@ public class AdminController {
         return "admin/staff-manager"; // staff-manager.html
     }
 
+    // Display the page for "add-program"
     @GetMapping("/add-program")
-    public String addProgram() {
+    public String showAddProgram() {
         return "admin/add-program"; // add-program.html
     }
 
+    // Display the page for "user-manager"
     @GetMapping("/user-manager")
     public String showUserManager(@RequestParam(value = "search", required = false) String search, Model model) {
         List<User> users;
         if (search != null && !search.isEmpty()) {
             users = userRepository.findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(search, search);
-            //users = userRepository.findAllWithEnrollments(search);
         } else {
-            //users = userRepository.findAll();
             users = userRepository.findAll();
         }
 
@@ -117,7 +117,7 @@ public class AdminController {
         for (User user : users) {
             List<Dependent> dependents = dependentRepository.findByUser(user)
                     .stream()
-                    .filter(Dependent::isActive) // Only active dependents
+                    .filter(Dependent::isActive)
                     .collect(Collectors.toList());
             userDependents.put(user.getUserId(), dependents);
         }
@@ -130,6 +130,7 @@ public class AdminController {
         return "admin/user-manager";
     }
 
+    // Show the "user-enrollments" page when the admin clicks on a user in the user manager page
     @GetMapping("/user-enrollments")
     public String showUserEnrollments(@RequestParam("userId") Integer userId, Model model) {
         User user = userRepository.findById(userId).orElse(null);
@@ -144,7 +145,7 @@ public class AdminController {
         return "admin/user-enrollments";
     }
     
-    // account status for users
+    // Change the account status for users
     @PostMapping("/toggle-user-status")
     public String toggleUserStatus(@RequestParam("userId") Integer userId,
             RedirectAttributes redirectAttributes) {
@@ -154,7 +155,7 @@ public class AdminController {
         return "redirect:/admin/user-manager";
     }
 
-    // for staff members
+    // Change the account status for staff members
     @PostMapping("/toggle-staff-status")
     public String toggleStaffStatus(@RequestParam("staffId") Integer staffId,
             RedirectAttributes redirectAttributes) {

@@ -1,6 +1,6 @@
+/* CONTRIBUTERS: Claudia Rush */
 package com.ymca.controllers;
 
-import java.security.Principal;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -33,7 +33,6 @@ import com.ymca.models.Staff;
 import com.ymca.models.Teaches;
 import com.ymca.models.User;
 import com.ymca.repositories.DependentRepository;
-import com.ymca.repositories.EnrollmentRepository;
 import com.ymca.repositories.ProgramRepository;
 import com.ymca.repositories.ProgramSessionRepository;
 import com.ymca.services.EnrollmentService;
@@ -41,19 +40,14 @@ import com.ymca.services.ProgramService;
 import com.ymca.services.ProgramSessionService;
 import com.ymca.services.UserService;
 import com.ymca.dto.ClassRegistrationRequestDTO;
-import com.ymca.dto.RegistrationRequest;
 import com.ymca.models.RegistrationInfo;
 import com.ymca.repositories.TeachesRepository;
-import com.ymca.repositories.UserRepository;
 
 @Controller
-// @RequestMapping("/api/users/update")
 @RequestMapping("/user")
-// handle login and registration requests
+/* The User Controller handles user-related endpoints, 
+such as login, retrieving user schedules, class registration, and managing dependents */
 public class UserController {
-
-    @Autowired
-    private UserRepository userRepository;
 
     @Autowired
     private UserService userService;
@@ -69,8 +63,6 @@ public class UserController {
     private ProgramSessionRepository programSessionRepository;
 
     @Autowired
-    private EnrollmentRepository enrollmentRepository;
-    @Autowired
     private EnrollmentService enrollmentService;
 
     @Autowired
@@ -79,7 +71,13 @@ public class UserController {
     @Autowired
     private TeachesRepository teachesRepository;
 
-    // Get user by ID endpoint
+    // Helper to retrive the user that's logged in
+    @ModelAttribute("currentUser")
+    public User getCurrentUser(Authentication authentication) {
+        return userService.findByUsername(authentication.getName()).orElse(null);
+    }
+
+    // Get user by ID
     @GetMapping("/{id}")
     public Optional<User> getUserById(@PathVariable int id) {
         return userService.getUserById(id);
@@ -95,34 +93,32 @@ public class UserController {
         userService.updateUser(user);
     }
 
+    // Display the user dashboard when the user logs in
     @GetMapping("/user-dashboard")
-    public String userDashboard(Model model, Authentication authentication,
+    public String userDashboard(@ModelAttribute("currentUser") User user, Model model,
             @RequestParam(required = false) String success,
             @RequestParam(required = false) String error) {
 
-        String username = authentication.getName();
-
-        // Fetching the list of available programs
+        // Fetching the list of available programs/program sessions
         List<Program> availablePrograms = programService.findUpcomingPrograms();
-        // And the associated session name, which contains each indiviudal class/their
-        // date
         List<ProgramSession> availableSessions = programSessionService.getAllSessionsWithUpcomingProgramsOnly();
-        model.addAttribute("availablePrograms", availablePrograms);
-        model.addAttribute("availableSessions", availableSessions);
 
-        // Flatten the programs from all sessions
+        // Flatten the list of sessions to get enrollment
         List<Program> allPrograms = availableSessions.stream()
                 .flatMap(session -> session.getPrograms().stream())
                 .collect(Collectors.toList());
 
+        // Adding program detail attributes to the model
+        model.addAttribute("availablePrograms", availablePrograms);
+        model.addAttribute("availableSessions", availableSessions);
         model.addAttribute("programEnrollmentMap", programService.getEnrollmentCounts(allPrograms));
 
         // Fetch upcoming registered programs
-        List<Map<String, Object>> registeredPrograms = userService.getUpcomingProgramsForUserAndDependents(username);
+        List<Map<String, Object>> registeredPrograms = userService.getUpcomingProgramsForUserAndDependents(user.getUsername());
         model.addAttribute("registeredPrograms", registeredPrograms);
 
         // Fetch cancelled programs
-        List<Program> cancelledPrograms = userService.getCancelledPrograms(username);
+        List<Program> cancelledPrograms = userService.getCancelledPrograms(user.getUsername());
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
         LocalDate today = LocalDate.now();
 
@@ -130,9 +126,9 @@ public class UserController {
                 .filter(program -> {
                     try {
                         LocalDate date = LocalDate.parse(program.getClassDate(), formatter);
-                        return !date.isBefore(today); // keep today and future dates
+                        return !date.isBefore(today);
                     } catch (Exception e) {
-                        return false; // skip if parsing fails
+                        return false;
                     }
                 })
                 .collect(Collectors.toList());
@@ -143,41 +139,29 @@ public class UserController {
                 .collect(Collectors.toList());
         model.addAttribute("cancelledProgramIds", cancelledProgramIds);
 
-        System.out.println("Cancelled programs: " + cancelledPrograms.size());
+        model.addAttribute("username", user.getUsername());
 
-        model.addAttribute("username", username);
-
-        if (success != null) {
-            model.addAttribute("success", success);
-        }
-        if (error != null) {
-            model.addAttribute("registrationError", error);
-        }
+        if (success != null) model.addAttribute("success", success);
+        if (error != null) model.addAttribute("registrationError", error);
 
         return "user/user-dashboard";
     }
 
+    // Display the class registration page
     @GetMapping("/register-class")
     public String showClassRegistrationPage(@RequestParam("id") int sessionId,
-            Authentication authentication, Model model) {
+        @ModelAttribute("currentUser") User user, Model model) {
 
         List<Program> programs = programRepository.findByProgramSession_SessionId(sessionId);
         if (programs.isEmpty())
             return "error-page";
 
         Program firstProgram = programs.get(0);
-
         ProgramSession session = programSessionRepository.findById(sessionId).orElse(null);
         if (session == null) {
             return "error-page";
         }
 
-        String username = authentication.getName();
-        Optional<User> optionalUser = userService.findByUsername(username);
-        if (optionalUser.isEmpty())
-            return "error-page";
-
-        User user = optionalUser.get();
         List<Dependent> dependents = dependentRepository.findByUser(user)
                 .stream()
                 .filter(Dependent::isActive)
@@ -208,8 +192,6 @@ public class UserController {
     public String registerUserForProgram(@ModelAttribute ClassRegistrationRequestDTO request,
             RedirectAttributes redirectAttributes) {
         try {
-            System.out.println("ParticipantType from request: " + request.getParticipantType());
-
             String error = enrollmentService.registerParticipantToProgram(request);
 
             if (error != null) {
@@ -228,6 +210,7 @@ public class UserController {
         }
     }
 
+    // Request to check for registration conflicts before the user registers for a class
     @GetMapping("/check-conflict")
     @ResponseBody
     public Map<String, Object> checkConflict(@ModelAttribute ClassRegistrationRequestDTO request) {
@@ -242,7 +225,7 @@ public class UserController {
         return response;
     }
 
-    // shows the program details before the user decides to unregister
+    // Shows the program details before the user decides to unregister
     @GetMapping("/user-class-details")
     public String showClassDetails(@RequestParam("sessionId") Integer sessionId,
             @RequestParam("participantId") Integer participantId,
@@ -293,60 +276,38 @@ public class UserController {
         return "user/user-class-details";
     }
 
-    @GetMapping("/user/session-details")
-    public String userSessionDetails(@RequestParam Integer sessionId,
-            @RequestParam Integer participantId,
-            @RequestParam String participantType,
-            Model model) {
-        ProgramSession session = programSessionService.getSessionById(sessionId);
-        List<Program> sessionPrograms = session.getPrograms();
-
-        model.addAttribute("session", session);
-        model.addAttribute("programs", sessionPrograms);
-        model.addAttribute("participantId", participantId);
-        model.addAttribute("participantType", participantType);
-
-        // Could use any class for general info
-        Program representative = sessionPrograms.isEmpty() ? null : sessionPrograms.get(0);
-        model.addAttribute("program", representative);
-
-        return "user/session-details"; // new template name
-    }
-
+    // Request to handle the actual unregistration of a user
     @GetMapping("/unregister")
     public String unregisterUserFromProgram(@RequestParam("sessionId") Integer sessionId,
             @RequestParam(value = "dependentId", required = false) Integer dependentId,
-            Authentication authentication, RedirectAttributes redirect) {
+            @ModelAttribute("currentUser") User user, RedirectAttributes redirect) {
 
-        String username = authentication.getName();
+        String username = user.getUsername();
 
-        // boolean removed = enrollmentService.unregisterUserFromProgram(username,
-        // classId, dependentId);
         boolean removed = enrollmentService.unregisterFromSession(username, sessionId, dependentId);
 
-        if (removed) {
-            redirect.addAttribute("success", dependentId == null
-                    ? "You have been unregistered from the class. Please visit the front desk for your refund."
-                    : "The dependent has been unregistered from the class. Please visit the front desk for your refund.");
-        } else {
-            redirect.addAttribute("error", "Could not remove registration.");
-        }
+        String message = removed 
+        ? (dependentId == null ? "You have been unregistered from the class. Please visit the front desk for your refund."
+            : "The dependent has been unregistered from the class. Please visit the front desk for your refund.")
+        : "Could not remove registration.";
 
+        redirect.addAttribute(removed ? "success" : "error", message);
         return "redirect:/user/user-dashboard";
     }
 
+    // Display the user account details page
     @GetMapping("/account-details")
-    public String viewUserAccount(Authentication authentication, Model model) {
-        String username = authentication.getName();
-        Optional<User> optionalUser = userService.findByUsername(username);
+    public String viewUserAccount(@ModelAttribute("currentUser") User user, Model model) {
+
+        Optional<User> optionalUser = userService.findByUsername(user.getUsername());
 
         if (optionalUser.isPresent()) {
-            User user = optionalUser.get();
-            model.addAttribute("user", user);
+            User foundUser = optionalUser.get();
+            model.addAttribute("user", foundUser);
 
-            List<Dependent> dependents = dependentRepository.findByUser(user)
+            List<Dependent> dependents = dependentRepository.findByUser(foundUser)
                     .stream()
-                    .filter(Dependent::isActive) // only active ones
+                    .filter(Dependent::isActive)
                     .collect(Collectors.toList());
             model.addAttribute("dependents", dependents);
 
@@ -354,19 +315,10 @@ public class UserController {
         return "user/account-details";
     }
 
+    // Handle add dependents functionality
     @PostMapping("/add-dependent")
-    public String addDependent(@ModelAttribute Dependent dependent, Authentication authentication,
+    public String addDependent(@ModelAttribute Dependent dependent, @ModelAttribute("currentUser") User user,
             RedirectAttributes redirectAttributes) {
-
-        String username = authentication.getName();
-        Optional<User> optionalUser = userService.findByUsername(username);
-
-        if (optionalUser.isEmpty()) {
-            redirectAttributes.addFlashAttribute("error", "User not found.");
-            return "redirect:/user/account-details";
-        }
-
-        User user = optionalUser.get();
 
         // 10 dependents limit
         List<Dependent> dependents = dependentRepository.findByUser(user);
@@ -383,7 +335,8 @@ public class UserController {
         return "redirect:/user/account-details";
     }
 
-    @PostMapping("/remove-dependent") // soft delete
+    // Soft delete dependents when a user removes them
+    @PostMapping("/remove-dependent") 
     public String deleteDependent(@RequestParam("dependentId") Integer dependentId,
             RedirectAttributes redirectAttributes) {
 
@@ -401,16 +354,11 @@ public class UserController {
         return "redirect:/user/account-details";
     }
 
+    // Display the My Schedule page
     @GetMapping("/my-schedule")
-    public String showMySchedule(Model model, Authentication authentication) {
-        String username = authentication.getName();
-
-        List<RegistrationInfo> allRegistrations = userService.getAllRegisteredPrograms(username);
-        for (RegistrationInfo info : allRegistrations) {
-            System.out.println("Program: " + info.getProgram());
-            System.out.println("Session: " + info.getSession());
-            System.out.println("Participant: " + info.getParticipantName());
-        }
+    public String showMySchedule(@ModelAttribute("currentUser") User user, Model model) {
+        
+        List<RegistrationInfo> allRegistrations = userService.getAllRegisteredPrograms(user.getUsername());
 
         // group individual class sessions together
         Map<String, RegistrationInfo> grouped = new LinkedHashMap<>();
@@ -426,7 +374,5 @@ public class UserController {
         model.addAttribute("registrations", new ArrayList<>(grouped.values()));
         return "user/my-schedule";
     }
-
-    // List<User> users = userRepository.findAllWithEnrollments();
 
 }
