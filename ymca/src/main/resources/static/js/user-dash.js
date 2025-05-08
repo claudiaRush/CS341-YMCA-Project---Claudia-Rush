@@ -1,3 +1,5 @@
+/* CONTRIBUTORS: Claudia Rush */
+
 document.addEventListener("DOMContentLoaded", () => {
 
     const dataDiv = document.getElementById("cancelled-data");
@@ -12,8 +14,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const cancelledPrograms = document.getElementById("cancelled-banner");
-
     
+    // Show the cancellation notice banner if it hasn't already been dismissed by the user
     if (cancelledPrograms) {
         const currentCancelHash = JSON.stringify(cancelledProgramIds);
         const previousHash = sessionStorage.getItem("cancelledHash");
@@ -29,15 +31,14 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    // View the class details when a user clicks on the register button for a program
     const registerButtons = document.querySelectorAll(".register-button");
         registerButtons.forEach(button => {
             button.addEventListener("click", function () {
                 const sessionId = button.getAttribute("data-session-id");
-                console.log("Redirecting with sessionId:", sessionId);
                 window.location.href = `/user/register-class?id=${sessionId}`;
             });
     });
-
 
     const dismissSuccess = document.getElementById("dismiss-success-button");
     const successBanner = document.getElementById("success-message");
@@ -48,7 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    //dismiss the cancellation notice. it will reappear on next login (for now)
+    // Dismiss the cancellation notice
     const dismissButton = document.getElementById("dismiss-button");
     if (dismissButton) {
         dismissButton.addEventListener("click", function() {

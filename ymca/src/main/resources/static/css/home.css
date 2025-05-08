@@ -1,3 +1,6 @@
+/* CONTRIBUTORS: Claudia Rush */
+
+/* This CSS sheet is applied to every html page */
 body {
     margin: 0;
     padding: 0;
@@ -95,7 +98,6 @@ input[type="password"] {
     color: black; 
 }
 
-/* fancy effects */
 input[type="text"]:focus,
 input[type="password"]:focus {
     outline: none; 
@@ -154,12 +156,6 @@ input[type="submit"]:hover {
     object-fit: cover;
     border-radius: 8px;
     box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-}
-
-/* Right column (login form) */
-.right-column {
-    flex: 1;
-    min-width: 300px;
 }
 
 .background-images {

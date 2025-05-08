@@ -1,10 +1,13 @@
+/* CONTRIBUTORS: Claudia Rush */
+
 document.addEventListener("DOMContentLoaded", () => {
     const registrationForm = document.getElementById("registrationForm");
     const errorBanner = document.getElementById("error-banner");
 
+    // Handle registration form submission, including checking for class conflicts before submission
     if (registrationForm) {
         registrationForm.addEventListener("submit", async function (event) {
-            event.preventDefault(); //Check for conflicts before submitting form
+            event.preventDefault(); // Check for conflicts before submitting form
 
             const participantTypeInput = document.getElementById("participantType");
             
@@ -58,12 +61,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
 
             } catch (err) {
-                console.error("Error checking for conflict:", err);
                 alert("Something went wrong while checking for conflicts.");
             }
         });
     }
 
+    // Display the message banner if there is a conflict
     function showBanner(bannerElement, message) {
         if (bannerElement) {
             bannerElement.innerHTML = `<p>${message}</p>`;
@@ -109,15 +112,11 @@ function setParticipantType() {
         const selectedOption = participantSelect.options[participantSelect.selectedIndex];
         const selectedParticipantId = selectedOption.value;
 
-        console.log("Selected participant ID: " + selectedParticipantId); // Debugging line
-
         // If no dependents, participantId will be the userId
         if (selectedParticipantId === userId.toString()) {
             participantTypeInput.value = 'user';  // Set to 'user' if selected participant is the user
         } else {
             participantTypeInput.value = 'dependent';  // Set to 'dependent' if a dependent is selected
         }
-
-        console.log("Updated participantType: " + participantTypeInput.value); // Debugging line
     }
 }

@@ -1,9 +1,11 @@
-// Function to get tomorrow's date in YYYY-MM-DD format
-function getTomorrow() {
-    const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    return tomorrow.toISOString().split("T")[0];
-}
+/* CONTRIBUTORS: Claudia Rush */
+
+// // Function to get tomorrow's date in YYYY-MM-DD format
+// function getTomorrow() {
+//     const tomorrow = new Date();
+//     tomorrow.setDate(tomorrow.getDate() + 1);
+//     return tomorrow.toISOString().split("T")[0];
+// }
 
 document.addEventListener("DOMContentLoaded", function () {
     const currentPath = window.location.pathname;
