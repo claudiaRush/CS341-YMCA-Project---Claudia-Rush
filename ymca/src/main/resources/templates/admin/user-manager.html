@@ -50,6 +50,7 @@
                     <th>Email</th>
                     <th>Active</th>
                     <th>Manage Activity</th>
+                    <th>Dependents</th>
                     <th>Enrollments</th>
                 </tr>
                 </br>
@@ -69,6 +70,14 @@
                                 th:text="${user.accountStatus == 'active'} ? 'Deactivate' : 'Activate'">
                             </button>
                         </form>
+                    </td>
+
+                    <td>
+                        <ul>
+                            <li th:each="dependent : ${userDependents[user.userId]}">
+                                <span th:text="${dependent.firstName} + ' ' + ${dependent.lastName}">Dependent Name</span>
+                            </li>
+                        </ul>
                     </td>
 
                     <td>

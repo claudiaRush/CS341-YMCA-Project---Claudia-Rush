@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -14,10 +15,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.ymca.models.Dependent;
 import com.ymca.models.Enrollment;
 import com.ymca.models.Program;
 import com.ymca.models.Staff;
 import com.ymca.models.User;
+import com.ymca.repositories.DependentRepository;
 import com.ymca.repositories.EnrollmentRepository;
 import com.ymca.repositories.StaffRepository;
 import com.ymca.repositories.UserRepository;
@@ -27,8 +30,11 @@ import com.ymca.services.UserService;
 @Controller
 @RequestMapping("/admin")
 public class AdminController {
+
     @Autowired
     private UserRepository userRepository;
+    @Autowired
+    private DependentRepository dependentRepository;
 
     @Autowired
     private EnrollmentRepository enrollmentRepository;
@@ -107,10 +113,20 @@ public class AdminController {
             List<Program> enrolled = userRepository.getUserSchedule(user.getUserId());
             userEnrollments.put(user.getUserId(), enrolled);
         }
+
+        Map<Integer, List<Dependent>> userDependents = new HashMap<>();
+        for (User user : users) {
+            List<Dependent> dependents = dependentRepository.findByUser(user)
+                    .stream()
+                    .filter(Dependent::isActive) // Only active dependents
+                    .collect(Collectors.toList());
+            userDependents.put(user.getUserId(), dependents);
+        }
     
         model.addAttribute("users", users);
         model.addAttribute("search", search);
         model.addAttribute("userEnrollments", userEnrollments);
+        model.addAttribute("userDependents", userDependents);
     
         return "admin/user-manager";
     }
