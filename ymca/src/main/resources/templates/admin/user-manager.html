@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <script src="/js/admin-dash.js" defer></script>
     <link rel="stylesheet" th:href="@{/css/home.css}">
     <link rel="stylesheet" href="/css/admin.css">
     <title>User Manager</title>
 </head>
+
 <body>
     <header>
         <div class="logo-container">
@@ -20,7 +22,7 @@
                 <li><a th:href="@{/report-generator}">Generate Report</a></li>
             </ul>
             <form th:action="@{/logout}" method="POST">
-                <input type="submit" value="Sign Out"/>
+                <input type="submit" value="Sign Out" />
             </form>
         </nav>
     </header>
@@ -50,42 +52,43 @@
                     <th>Manage Activity</th>
                     <th>Upcoming Enrollments</th>
                 </tr>
-            </br>
+                </br>
             </thead>
             <tbody>
                 <tr th:each="user : ${users}">
                     <td th:text="${user.userId}"></td>
                     <td th:text="|${user.firstName} ${user.lastName}|"></td>
-                    <td th:text="${user.email}"></td>                   
+                    <td th:text="${user.email}"></td>
                     <td th:text="${user.accountStatus == 'active' ? 'Yes' : 'No'}"></td>
-                       
+
                     <td>
                         <form th:action="@{/admin/toggle-user-status}" method="POST" style="display: inline;">
                             <input type="hidden" name="userId" th:value="${user.userId}">
-                            <button type="submit"
-                                    class="toggle-button"
-                                    th:classappend="${user.accountStatus == 'active'} ? 'inactive' : 'active'"
-                                    th:text="${user.accountStatus == 'active'} ? 'Deactivate' : 'Activate'">
+                            <button type="submit" class="toggle-button"
+                                th:classappend="${user.accountStatus == 'active'} ? 'inactive' : 'active'"
+                                th:text="${user.accountStatus == 'active'} ? 'Deactivate' : 'Activate'">
                             </button>
                         </form>
                     </td>
 
-                           
+
                     <td>
                         <ul th:if="${#lists.isEmpty(userEnrollments[user.userId])}">
-                            <li>No enrollments</li>
+                            <li></li>
                         </ul>
                         <ul th:if="${!#lists.isEmpty(userEnrollments[user.userId])}">
-                            <li th:each="sess : ${userEnrollments[user.userId]}"
-                                th:if="${!#strings.startsWith(sess.className, 'CANCELLED')}">
-                                <span th:text="${sess.className}">Class Name</span> —
-                                <span th:text="${sess.classDate}">Date</span>
+                            <li th:each="sess : ${userEnrollments[user.userId]}">
+                                <ul th:if="${!#strings.startsWith(sess.className, 'CANCELLED')}">
+                                    <li>No enrollmets</li>
+                                    <span th:text="${sess.className}">Class Name</span> —
+                                    <span th:text="${sess.classDate}">Date</span>
+                                </ul>
                             </li>
                         </ul>
                     </td>
-                
+
                 </tr>
-                </tbody>                
+            </tbody>
         </table>
     </section>
 
@@ -93,5 +96,5 @@
         <p>© 2025 La Crosse YMCA</p>
     </footer>
 </body>
-</html>
 
+</html>
