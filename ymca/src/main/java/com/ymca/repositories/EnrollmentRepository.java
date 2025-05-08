@@ -24,6 +24,9 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, Integer>
 
     List<Enrollment> findByDependent_DependentIdAndProgram_ProgramSession_SessionId(Integer dependentId, Integer sessionId);
 
+    void deleteByDependent_DependentId(Integer dependentId);
+
+    void deleteByUser_UserId(Integer userId);
 
   // Custom queries
   @Query("""
