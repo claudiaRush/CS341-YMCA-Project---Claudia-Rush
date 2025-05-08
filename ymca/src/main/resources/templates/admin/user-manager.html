@@ -51,26 +51,41 @@
                 </tr>
             </thead>
             <tbody>
-                <tr th:each="user : ${users}">
-                    <td th:text="${user.userId}"></td>
-                    <td th:text="|${user.firstName} ${user.lastName}|"></td>
-                    <td th:text="${user.email}"></td>
-                    <td th:text="${user.accountStatus == 'active' ? 'Yes' : 'No'}"></td>
-                    <td>
-                        <form th:action="@{/admin/toggle-user-status}" method="POST" style="display: inline;">
-                            <input type="hidden" name="userId" th:value="${user.userId}">
-                            <button type="submit"
-                                    class="toggle-button"
-                                    th:classappend="${user.accountStatus == 'active'} ? 'inactive' : 'active'"
-                                    th:text="${user.accountStatus == 'active'} ? 'Deactivate' : 'Activate'">
-                            </button>
-                        </form>
-                    </td>
-                </tr>
-                <tr th:if="${#lists.isEmpty(users)}">
-                    <td colspan="5">No users found.</td>
-                </tr>
-            </tbody>
+    <tr th:each="user : ${users}">
+        <td th:text="${user.userId}"></td>
+        <td th:text="|${user.firstName} ${user.lastName}|"></td>
+        <td th:text="${user.email}"></td>
+        <td th:text="${user.accountStatus == 'active' ? 'Yes' : 'No'}"></td>
+        <td>
+            <form th:action="@{/admin/toggle-user-status}" method="POST" style="display: inline;">
+                <input type="hidden" name="userId" th:value="${user.userId}">
+                <button type="submit"
+                        class="toggle-button"
+                        th:classappend="${user.accountStatus == 'active'} ? 'inactive' : 'active'"
+                        th:text="${user.accountStatus == 'active'} ? 'Deactivate' : 'Activate'">
+                </button>
+            </form>
+        </td>
+    </tr>
+
+    <!-- Enrolled classes row -->
+    <tr>
+        <td colspan="5">
+            <strong>Enrolled Classes:</strong>
+            <ul th:if="${#lists.isEmpty(user.enrolledSessions)}">
+                <li>No enrollments</li>
+            </ul>
+            <ul th:if="${!#lists.isEmpty(user.enrolledSessions)}">
+                <li th:each="session : ${user.enrolledSessions}">
+                    <span th:text="${session.program.name}">Class Name</span>
+                    —
+                    <span th:text="${#temporals.format(session.sessionDate, 'MMM d, yyyy')}">Date</span>
+                </li>
+            </ul>
+        </td>
+    </tr>
+</tbody>
+
         </table>
     </section>
 

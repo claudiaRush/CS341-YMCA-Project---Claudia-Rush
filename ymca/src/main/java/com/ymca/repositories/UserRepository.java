@@ -66,12 +66,16 @@ public interface UserRepository extends JpaRepository<User, Integer> {
                         @Param("userId") Integer userId);
 
         /* query data for manage users page */
-        // 1. search users by name 
+        // 1. search users by name
         List<User> findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(String firstName, String lastName);
 
         // 2. ppdate user active status
         @Modifying
         @Query("UPDATE User u SET u.accountStatus = :accountStatus WHERE u.userId = :userId")
         void updateUserActiveStatus(@Param("userId") Integer userId, @Param("accountStatus") String accountStatus);
-        
+
+        // class enrollments display
+        @Query("SELECT DISTINCT u FROM User u LEFT JOIN FETCH u.enrollments e LEFT JOIN FETCH e.session")
+        List<User> findAllWithEnrollments();
+
 }
