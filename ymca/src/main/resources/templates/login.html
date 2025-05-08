@@ -1,3 +1,4 @@
+<!-- CONTRIBUTORS: Claudia Rush -->
 <!DOCTYPE html>
     <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
         <head>
@@ -36,8 +37,8 @@
         <div th:if="${param.error}" class="error-message">
             <p th:text="${session['SPRING_SECURITY_LAST_EXCEPTION'].message}"></p>
         </div>   
+        <footer>
+            <p>© 2025 La Crosse YMCA</p>
+        </footer>
     </body>
-    <footer>
-        <p>© 2025 La Crosse YMCA</p>
-    </footer>
 </html>
