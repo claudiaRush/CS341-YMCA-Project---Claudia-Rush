@@ -7,11 +7,8 @@ function getTomorrow() {
 
 document.addEventListener("DOMContentLoaded", function () {
     const currentPath = window.location.pathname;
-    console.log("Current path:", currentPath);
-    console.log("admin-dash.js loaded");
 
     const form = document.getElementById("programForm");
-    console.log("Form:", form);
 
     const dismissButtons = document.querySelectorAll("#dismiss-success");
     dismissButtons.forEach(button => {

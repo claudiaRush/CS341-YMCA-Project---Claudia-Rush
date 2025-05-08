@@ -38,7 +38,7 @@
             <h1>Generate Report</h1>
 
             <div class="report-block">
-                <form method="GET" th:action="@{/report-generator}" class="report-form">
+                <form method="POST" th:action="@{/generate-report}" class="report-form">
                     <div class="form-group">
                         <label for="startDate">Start Date:</label>
                         <input type="date" id="startDate" name="startDate" th:value="${startDate}" />

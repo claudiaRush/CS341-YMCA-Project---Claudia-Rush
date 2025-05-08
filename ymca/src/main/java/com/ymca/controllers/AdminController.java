@@ -22,6 +22,7 @@ import com.ymca.models.Staff;
 import com.ymca.models.User;
 import com.ymca.repositories.DependentRepository;
 import com.ymca.repositories.EnrollmentRepository;
+import com.ymca.repositories.ProgramRepository;
 import com.ymca.repositories.StaffRepository;
 import com.ymca.repositories.UserRepository;
 import com.ymca.services.StaffService;
@@ -38,6 +39,9 @@ public class AdminController {
 
     @Autowired
     private EnrollmentRepository enrollmentRepository;
+
+    @Autowired
+    private ProgramRepository programRepository;
   
     @Autowired
     private StaffRepository staffRepository;
@@ -90,11 +94,6 @@ public class AdminController {
     @GetMapping("/add-program")
     public String addProgram() {
         return "admin/add-program"; // add-program.html
-    }
-
-    @GetMapping("/report-generator")
-    public String showReportGenerator() {
-        return "/admin/report-generator";
     }
 
     @GetMapping("/user-manager")

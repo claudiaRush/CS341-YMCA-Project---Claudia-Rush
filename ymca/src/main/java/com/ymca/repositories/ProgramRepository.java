@@ -114,14 +114,22 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
 
         // names of users enrolled in programs held since the cutoff date
         @Query("""
-                            SELECT e.user.firstName, e.user.lastName
+                            SELECT DISTINCT e.user.firstName, e.user.lastName
                             FROM Enrollment e
-                            WHERE e.program.classDate >= :cutoffDate
-                              AND e.user IS NOT NULL
+                            WHERE e.program.classDate BETWEEN :startDate AND :endDate
                         """)
-        Set<Object[]> findUserNamesEnrolledSince(@Param("cutoffDate") String cutoffDate);
+        Set<Object[]> findUserNamesEnrolledBetween(@Param("startDate") String startDate,
+                @Param("endDate") String endDate);
 
-        long countByClassDateAfter(String classDate);
+        //long countByClassDateAfter(String classDate);
+        @Query("""
+            SELECT COUNT(p)
+            FROM Program p
+            WHERE p.classDate BETWEEN :startDate AND :endDate
+        """)
+        long countProgramsHeldBetween(@Param("startDate") String startDate,
+                                    @Param("endDate") String endDate);
+
 
         // names of dependents enrolled in programs held since the cutoff date
         @Query("""
