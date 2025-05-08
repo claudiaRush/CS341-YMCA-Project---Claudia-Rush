@@ -1,3 +1,4 @@
+/* CONTRIBUTORS: Claudia Rush */
 package com.ymca.models;
 
 import java.util.List;
@@ -19,6 +20,7 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
+// The Program entity is defined here and mapped to the associated database table
 @Entity
 @Getter
 @Setter
@@ -28,11 +30,11 @@ public class Program{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY) // Auto-incrementing primary key
-    @Column(name = "ClassId")  // Maps to 'ClassId' column
+    @Column(name = "ClassId")
     private Integer classId;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "SessionId")  // foreign key for program session
+    @JoinColumn(name = "SessionId")  // Foreign key for program session
     @JsonIgnore
     private ProgramSession programSession;
 
@@ -72,7 +74,7 @@ public class Program{
 
     @OneToMany(mappedBy = "program", fetch = FetchType.LAZY)  // Lazy loading is usually better for large datasets
     @JsonIgnore // Prevent serialization of enrollments in API responses
-    private List<Enrollment> enrollments; // List of enrollments for this program
+    private List<Enrollment> enrollments;
 
     public void setInstructorName(String string) {
         throw new UnsupportedOperationException("Not supported yet.");

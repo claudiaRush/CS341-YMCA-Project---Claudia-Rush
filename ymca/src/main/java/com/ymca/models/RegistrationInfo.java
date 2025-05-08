@@ -1,12 +1,13 @@
+/* CONTRIBUTORS: Claudia Rush */
 package com.ymca.models;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+// This helper class will help with finding/displaying enrollments for program SESSIONS
 @Getter
 @Setter
 @ToString
-// This helper class will help with finding/displaying enrollments for program SESSIONS
 public class RegistrationInfo {
     private Program program;
     private ProgramSession session;

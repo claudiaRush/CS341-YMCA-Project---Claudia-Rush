@@ -1,3 +1,4 @@
+/* CONTRIBUTORS: Claudia Rush */
 package com.ymca.models;
 
 import java.time.LocalDate;
@@ -22,10 +23,11 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
+// The Staff entity is defined here and mapped to the associated database table
 @Entity
 @Getter
 @Setter
-@Table(name = "staff") // Maps to 'staff' table in SQLite
+@Table(name = "staff")
 public class Staff implements UserDetails{
 
     @Id
