@@ -1,3 +1,4 @@
+/* CONTRIBUTORS: Claudia Rush */
 package com.ymca.controllers;
 
 import java.time.LocalDate;
@@ -5,7 +6,6 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -30,7 +30,8 @@ import com.ymca.services.ProgramService;
 import com.ymca.services.ProgramSessionService;
 
 @Controller
-//@RequestMapping("/programs")
+/* The Program Controller handles program-related actions, such as
+program creation/cancellation and conflict checking */
 public class ProgramController {
 
     @Autowired
@@ -70,11 +71,7 @@ public class ProgramController {
         return "admin/class-details";
     }
 
-    @GetMapping("/addProgram")
-    public String showProgramForm() {
-        return "admin/admin-dashboard"; //the page that the form goes on (for now)
-    }
-
+    // Add a program and save it to the database
     @PostMapping("/addProgram")
     public String addProgram(@RequestParam("className") String className,
                              @RequestParam("description") String description,
@@ -116,8 +113,6 @@ public class ProgramController {
             program.setCapacity(capacity);
             program.setProgramSession(savedSession);
 
-            System.out.println("Received: " + date + ", " + className);
-
             programService.createProgram(program, instructorId); // Save each date separately
         }
 
@@ -125,15 +120,16 @@ public class ProgramController {
         return "redirect:/admin-dashboard";
     }
 
+    // Check for any date/time/location conflicts when the admin adds a class
     @GetMapping("/check-conflict")
     @ResponseBody
     public boolean checkConflict(@RequestParam String location, @RequestParam String date, @RequestParam String time) {
         return programService.checkTimeConflict(location, date, time);
     }
 
+    // Soft delete a program when cancelled
     @PutMapping("/programs/{sessionId}/cancel")
     public ResponseEntity<String> cancelProgram(@PathVariable Integer sessionId) {
-        //programService.cancelProgram(classId);
         programSessionService.cancelAllClassesUnderSession(sessionId);
         return ResponseEntity.ok("Class cancelled successfully.");
     }

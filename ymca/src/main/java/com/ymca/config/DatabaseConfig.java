@@ -1,4 +1,4 @@
-/* CONTRIBUTERS: Claudia Rush */
+/* CONTRIBUTORS: Claudia Rush */
 package com.ymca.config;
 
 import javax.sql.DataSource;

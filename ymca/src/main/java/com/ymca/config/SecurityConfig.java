@@ -1,4 +1,4 @@
-/* CONTRIBUTERS: Claudia Rush */
+/* CONTRIBUTORS: Claudia Rush */
 package com.ymca.config;
 
 import org.springframework.context.annotation.Bean;
