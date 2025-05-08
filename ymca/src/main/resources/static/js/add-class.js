@@ -2,18 +2,19 @@
 function getTomorrow() {
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
+    tomorrow.setHours(0, 0, 0, 0);
     return tomorrow.toISOString().split("T")[0];
 }
 
 document.addEventListener("DOMContentLoaded", function () {
     const currentPath = window.location.pathname;
-    console.log("Current path:", currentPath);
-    console.log("admin-dash.js loaded");
 
     const form = document.getElementById("programForm");
-    console.log("Form:", form);
 
     // Set the minimum date for start date and end date inputs
+    const tomorrow = getTomorrow();
+    console.log("Tomorrow's date:", tomorrow);
+
     document.getElementById("start-date").setAttribute("min", getTomorrow());
     document.getElementById("end-date").setAttribute("min", getTomorrow());
 
@@ -63,13 +64,20 @@ document.addEventListener("DOMContentLoaded", function () {
     // Function to generate all the dates based on selected start and end date, and selected days of the week
     function generateDates(startDate, endDate, selectedDays) {
         const dates = [];
-        const start = new Date(startDate);
-        const end = new Date(endDate);
+        //const start = new Date(startDate);
+        const [startYear, startMonth, startDay] = startDate.split('-').map(Number);
+        const start = new Date(startYear, startMonth - 1, startDay);
+        //const end = new Date(endDate);
+        const [endYear, endMonth, endDay] = endDate.split('-').map(Number);
+        const end = new Date(endYear, endMonth - 1, endDay);
+        
         const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
         start.setHours(0, 0, 0, 0);  // Set start date to midnight
         end.setHours(0, 0, 0, 0);
 
+        console.log('Start Date:', start);
+        console.log('End Date:', end);
 
         // Loop through each date in the range and check if it matches a selected day
         for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
@@ -135,37 +143,4 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         });
     }
-    fetch('/upcoming-programs')
-            .then(response => response.json())
-            .then(programs => {
-                console.log("Programs returned:", programs);
-                const programListDiv = document.getElementById("program-list");
-
-                if (programs.length === 0) {
-                    programListDiv.innerHTML = "<p>No upcoming programs.</p>";
-                } else {
-                    programs.forEach(program => {
-                        console.log(program);
-                        const programElement = document.createElement("div");
-                        programElement.classList.add("program-item");
-                        programElement.innerHTML = `
-                            <h3>${program.className}</h3>
-                            <p>Date: ${program.classDate}</p>
-                            <p>Time: ${program.time}</p>
-                            <p>Location: ${program.location}</p>
-                        `;
-
-                        programElement.addEventListener('click', function() {
-                            window.location.href = `/programs/${program.classId}`;
-                        });
-
-                        programListDiv.appendChild(programElement);
-
-                    });
-
-                }
-            })
-            .catch(error => {
-                console.error("Error fetching upcoming programs:", error);
-    });
 });

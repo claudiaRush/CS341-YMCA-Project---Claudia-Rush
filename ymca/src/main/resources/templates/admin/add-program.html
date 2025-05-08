@@ -14,7 +14,7 @@
                 <a th:href="@{/admin-dashboard}">YMCA</a>
             </div>
             <nav>
-                <ul> <!-- EDIT HERE -->
+                <ul>
                     <li><a th:href="@{/admin/add-program}">Add a Program</a></li>
                     <li><a th:href="@{/admin/staff-manager}">Manage Staff</a></li>
                     <li><a th:href="@{/admin/user-manager}">Manage Users</a></li>
@@ -70,13 +70,15 @@
                     <tr>
                         <td><label for="days-of-week">Days of the Week:</label></td>
                         <td>
-                            <input type="checkbox" id="monday" name="daysOfWeek" value="Monday"> Monday
-                            <input type="checkbox" id="tuesday" name="daysOfWeek" value="Tuesday"> Tuesday
-                            <input type="checkbox" id="wednesday" name="daysOfWeek" value="Wednesday"> Wednesday
-                            <input type="checkbox" id="thursday" name="daysOfWeek" value="Thursday"> Thursday
-                            <input type="checkbox" id="friday" name="daysOfWeek" value="Friday"> Friday
-                            <input type="checkbox" id="saturday" name="daysOfWeek" value="Saturday"> Saturday
-                            <input type="checkbox" id="sunday" name="daysOfWeek" value="Sunday"> Sunday
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" id="monday" name="daysOfWeek" value="Monday"> Monday</label>
+                                <label><input type="checkbox" id="tuesday" name="daysOfWeek" value="Tuesday"> Tuesday</label>
+                                <label><input type="checkbox" id="wednesday" name="daysOfWeek" value="Wednesday"> Wednesday</label>
+                                <label><input type="checkbox" id="thursday" name="daysOfWeek" value="Thursday"> Thursday</label>
+                                <label><input type="checkbox" id="friday" name="daysOfWeek" value="Friday"> Friday</label>
+                                <label><input type="checkbox" id="saturday" name="daysOfWeek" value="Saturday"> Saturday</label>
+                                <label><input type="checkbox" id="sunday" name="daysOfWeek" value="Sunday"> Sunday</label>
+                            <div class="checkbox-group">
                         </td>
                     </tr> 
                     <tr>
@@ -111,7 +113,6 @@
                         <td><select th:name="prerequisite" id="prerequisite" placeholder="Select prerequisite (optional)">
                             <option value="">-- None --</option>
                             <option value="Pike">Pike</option>
-                            <!-- add more later -->
                         </select></td>
                     </tr>
                     <tr>
@@ -132,5 +133,4 @@
     <footer>
         <p>© 2025 La Crosse YMCA</p>
     </footer>
-    
 </html>

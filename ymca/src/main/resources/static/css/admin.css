@@ -182,3 +182,17 @@ ul {
 li {
     margin: 0.4rem 0;
 }
+
+.checkbox-group {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 0.5em 1.5em;
+    padding: 0.5em 0;
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    font-weight: normal;
+}

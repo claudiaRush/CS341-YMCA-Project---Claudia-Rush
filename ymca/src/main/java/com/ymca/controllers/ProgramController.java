@@ -131,21 +131,6 @@ public class ProgramController {
         return programService.checkTimeConflict(location, date, time);
     }
 
-    // @GetMapping("/upcoming-programs")
-    // public String getUpcomingPrograms(Model model) {
-    //     List<Program> availablePrograms = programService.findUpcomingPrograms();
-    //     List<ProgramSession> availableSessions = programSessionService.getAllSessionsWithUpcomingProgramsOnly();
-    //     model.addAttribute("availablePrograms", availablePrograms);
-    //     model.addAttribute("availableSessions", availableSessions);
-        
-    //     // Flatten the programs from all sessions
-    //     List<Program> allPrograms = availableSessions.stream()
-    //         .flatMap(session -> session.getPrograms().stream())
-    //         .collect(Collectors.toList());
-
-    //     return "admin-dashboard";
-    // }
-
     @PutMapping("/programs/{sessionId}/cancel")
     public ResponseEntity<String> cancelProgram(@PathVariable Integer sessionId) {
         //programService.cancelProgram(classId);
