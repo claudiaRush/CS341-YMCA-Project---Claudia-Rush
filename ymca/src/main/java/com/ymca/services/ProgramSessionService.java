@@ -1,12 +1,8 @@
+/* CONTRIBUTORS: Claudia Rush */
 package com.ymca.services;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,14 +10,12 @@ import org.springframework.stereotype.Service;
 
 import com.ymca.models.Program;
 import com.ymca.models.ProgramSession;
-import com.ymca.models.User;
-import com.ymca.repositories.EnrollmentRepository;
 import com.ymca.repositories.ProgramRepository;
 import com.ymca.repositories.ProgramSessionRepository;
-import com.ymca.repositories.UserRepository;
 
 import jakarta.persistence.EntityNotFoundException;
 
+// Handle Program Session Logic
 @Service
 public class ProgramSessionService {
 

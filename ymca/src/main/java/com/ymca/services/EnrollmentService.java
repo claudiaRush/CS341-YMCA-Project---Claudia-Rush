@@ -1,3 +1,4 @@
+/* CONTRIBUTORS: Claudia Rush */
 package com.ymca.services;
 
 import java.util.List;
@@ -18,6 +19,8 @@ import com.ymca.repositories.UserRepository;
 
 import jakarta.transaction.Transactional;
 
+/* The EnrollmentService handles business logic for enrollment tasks, 
+    such as checking for conflicts, registration and unregistration */ 
 @Service
 public class EnrollmentService {
 
@@ -37,12 +40,6 @@ public class EnrollmentService {
 
     @Transactional
     public String registerParticipantToProgram(ClassRegistrationRequestDTO request){
-        System.out.println("Registration request: ownerId=" + request.getOwnerId() +
-                   ", participantId=" + request.getParticipantId() +
-                   ", participantType=" + request.getParticipantType() +
-                   ", classIds=" + request.getClassIds());
-
-
         Integer ownerId = request.getOwnerId();
         Integer participantId = request.getParticipantId();
         String participantType = request.getParticipantType();
@@ -84,10 +81,6 @@ public class EnrollmentService {
             enrollment.setUser(isDependent ? null : owner);
             enrollment.setDependent(isDependent ? dependent : null);
             enrollment.setPassed(false);
-    
-            System.out.println("Saving enrollment: userId=" + (owner != null ? owner.getUserId() : "null") +
-                               ", dependentId=" + (dependent != null ? dependent.getDependentId() : "null") +
-                               ", classId=" + classId);
             enrollmentRepository.save(enrollment);
         }
     
@@ -114,7 +107,6 @@ public class EnrollmentService {
         Optional<User> optionalUser = userRepository.findByUsername(username);
     
         if (optionalUser.isEmpty()) {
-            System.out.println("User not found for username=" + username);
             return false;
         }
 
@@ -136,8 +128,6 @@ public class EnrollmentService {
             enrollmentRepository.deleteAll(enrollments);
             return true;
         } else {
-            System.out.println("No enrollments found for sessionId=" + sessionId + 
-                ", userId=" + user.getUserId() + ", dependentId=" + dependentId);
             return false;
         }
     }
@@ -145,8 +135,6 @@ public class EnrollmentService {
     //Helper method to check for conflicts
     private String checkForRegistrationConflict(Integer participantId, Integer classId, boolean isDependent) {
 
-        System.out.println("Checking conflicts for: " + participantId + " for class " + 
-            classId + " isDependent? " + isDependent);
         Program program = programRepository.findByClassId(classId);
         if (program == null) return "Invalid program";
 
@@ -181,5 +169,4 @@ public class EnrollmentService {
 
         return null;
     }
-
 }

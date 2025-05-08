@@ -1,3 +1,4 @@
+/* CONTRIBUTORS: Claudia Rush */
 package com.ymca.services;
 
 import java.time.LocalDate;
@@ -27,7 +28,7 @@ import com.ymca.repositories.UserRepository;
 
 import jakarta.transaction.Transactional;
 
-//Handle login and User data retrieval
+/* Handle user business logic, including login and registration, account status, and managing dependents */
 @Service
 public class UserService {
 
@@ -115,7 +116,7 @@ public class UserService {
         return dependentRepository.findById(dependentId);  // Assuming you have a dependentRepository
     }
 
-    // only get upcoming programs for the next week
+    // Only get upcoming programs for the next week
     public List<Map<String, Object>> getUpcomingProgramsForUserAndDependents(String username) {
         Optional<User> optionalUser = userRepository.findByUsername(username);
         if (optionalUser.isEmpty()) {
@@ -123,7 +124,6 @@ public class UserService {
         }
 
         User user = optionalUser.get();
-        //String currentDate = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
         LocalDate currentDate = LocalDate.now();
         String currentDateStr = currentDate.toString();
         LocalDate oneWeekFromNow = currentDate.plusDays(7);
@@ -166,7 +166,7 @@ public class UserService {
         return schedule;
     }
 
-    //get all the upcoming registered programs from the current date
+    // Get all the upcoming registered programs from the current date
     public List<RegistrationInfo> getAllRegisteredPrograms(String username) {
         Optional<User> optionalUser = userRepository.findByUsername(username);
         if (optionalUser.isEmpty()) {
@@ -226,7 +226,7 @@ public class UserService {
     }
 
    
-    // methods for user manger page
+    // Methods for user manger page
     public List<User> getAllUsers() {
         return userRepository.findAll();
     }
@@ -264,6 +264,4 @@ public class UserService {
            userRepository.save(user);
         }
     }
-    
-    
 }

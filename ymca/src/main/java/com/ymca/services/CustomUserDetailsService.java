@@ -1,3 +1,4 @@
+/* CONTRIBUTORS: Claudia Rush */
 package com.ymca.services;
 
 import java.util.Optional;
@@ -13,6 +14,9 @@ import com.ymca.models.User;
 import com.ymca.repositories.StaffRepository;
 import com.ymca.repositories.UserRepository;
 
+/* Custom implementation of Spring Security's UserDetailsService, 
+ * responsible for loading user-specific data during authentication for both users and staff
+*/
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
 
@@ -24,6 +28,8 @@ public class CustomUserDetailsService implements UserDetailsService {
         this.userRepository = userRepository;
     }
 
+    /* Help with login: Check if the username belongs to Staff or just User 
+    throw exception if the account is marked inactive */
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         Optional<Staff> staff = staffRepository.findByStaffUsername(username);
@@ -43,7 +49,5 @@ public class CustomUserDetailsService implements UserDetailsService {
         }
 
         throw new UsernameNotFoundException("User not found: " + username);
-        
     }
-    
 }

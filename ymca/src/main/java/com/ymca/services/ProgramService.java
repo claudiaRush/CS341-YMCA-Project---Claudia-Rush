@@ -1,3 +1,4 @@
+/* CONTRIBUTORS: Claudia Rush */
 package com.ymca.services;
 
 import java.time.LocalDate;
@@ -8,7 +9,6 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -17,13 +17,11 @@ import com.ymca.models.Enrollment;
 import com.ymca.models.Program;
 import com.ymca.models.Staff;
 import com.ymca.models.Teaches;
-import com.ymca.models.User;
-import com.ymca.repositories.DependentRepository;
 import com.ymca.repositories.EnrollmentRepository;
 import com.ymca.repositories.ProgramRepository;
 import com.ymca.repositories.TeachesRepository;
-import com.ymca.repositories.UserRepository;
 
+/* The Program Service calls the queries in the repository layer and handles logic */
 @Service
 public class ProgramService {
 
@@ -36,12 +34,6 @@ public class ProgramService {
     @Autowired
     private EnrollmentRepository enrollmentRepository;
 
-    @Autowired
-    private UserRepository userRepository;
-    
-    @Autowired
-    private DependentRepository dependentRepository;
-
     // Get a program by ID
     public Program getProgram(int classId) {
         return programRepository.findById(classId).orElse(null);
@@ -52,31 +44,30 @@ public class ProgramService {
         return programRepository.findAll();
     }
 
+    // Save new program to program and teaches table
     public boolean createProgram(Program program, Integer instructorId) {
         if(checkTimeConflict(program.getLocation(), program.getClassDate(), program.getTime())){
             return false;
         }
         programRepository.save(program);
-        teachesRepository.insertTeaching(program.getClassId(), instructorId); //also save to teaches table
+        teachesRepository.insertTeaching(program.getClassId(), instructorId);
         return true;
     }
 
+    // Check for date/time/location conflicts before admins adds a class
     public boolean checkTimeConflict(String location, String date, String time){
-        String normalizedTime = normalizeTime(time);  // Make sure it's in HH:mm:ss
-        System.out.println("Checking for conflict with: location=" + location + ", date=" + date + ", time=" + normalizedTime);
-
+        String normalizedTime = normalizeTime(time);
+       
         List<Program> conflictingProgram = programRepository.findConflictingPrograms(location, date, normalizedTime);
-        System.out.println("Conflicting programs found: " + conflictingProgram);
         return !conflictingProgram.isEmpty();
     }
 
+    // Helper method
     private String normalizeTime(String time) {
-        // Make sure it's in HH:mm:ss format
         try {
             LocalTime parsed = LocalTime.parse(time);
             return parsed.format(DateTimeFormatter.ofPattern("HH:mm:ss"));
         } catch (DateTimeParseException e) {
-            // If something goes wrong, just return the time as-is (fallback)
             return time;
         }
     }
@@ -93,16 +84,12 @@ public class ProgramService {
             List<Teaches> teachesList = teachesRepository.findById_ClassId(classId);
             if (!teachesList.isEmpty()) {
                 Staff instructor = teachesList.get(0).getStaff();
-                System.out.println("Instructor: " + instructor.getFirstName() + " " + instructor.getLastName());
-            } else {
-                System.out.println("No instructor found for classId: " + classId);
             }
-            } else {
-                System.out.println("Program not found for classId: " + classId);
-            }
+        }
         return program;
     }
 
+    // Returns all programs/their class dates for the instructor's roster
     public List<String> getRosterForClass(int classId) {
         List<Enrollment> enrollments = enrollmentRepository.findByProgram_ClassId(classId);
 
@@ -127,6 +114,7 @@ public class ProgramService {
         programRepository.cancelClass(classId);
     }
     
+    // Help keep track of the capacity for each Program
     public Map<Integer, Integer> getEnrollmentCounts(List<Program> availablePrograms){
 
         Map<Integer, Integer> programEnrollmentMap = new LinkedHashMap<>();

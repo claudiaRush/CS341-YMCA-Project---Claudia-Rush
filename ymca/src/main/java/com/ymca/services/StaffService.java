@@ -1,6 +1,6 @@
+/* CONTRIBUTORS: Claudia Rush */
 package com.ymca.services;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -11,12 +11,12 @@ import org.springframework.stereotype.Service;
 import com.ymca.models.Program;
 import com.ymca.models.Staff;
 import com.ymca.models.Teaches;
-import com.ymca.models.User;
 import com.ymca.repositories.ProgramRepository;
 import com.ymca.repositories.StaffRepository;
 import com.ymca.repositories.TeachesRepository;
 
-//Handle login and Staff data retrieval
+/* Handle Staff logic, including login and account registration, setting account status, 
+and getting the roster for instructors */
 @Service
 public class StaffService {
 
@@ -28,7 +28,6 @@ public class StaffService {
 
     @Autowired
     private TeachesRepository teachesRepository;
-
 
     private final PasswordEncoder passwordEncoder;
     
