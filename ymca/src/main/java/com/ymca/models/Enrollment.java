@@ -49,18 +49,6 @@ public class Enrollment {
     @Column(name = "HasPassed")
     private boolean passed; 
 
-    @ManyToOne
-    @JoinColumn(name = "sessionId") 
-    private ProgramSession session; 
-
-    public ProgramSession getSession() {
-        return session;
-    }
-
-    public void setSession(ProgramSession session) {
-        this.session = session;
-    }
-
     // Getter and Setter for user
     public User getUser() {
         return user;

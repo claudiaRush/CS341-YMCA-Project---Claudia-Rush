@@ -75,7 +75,17 @@ public interface UserRepository extends JpaRepository<User, Integer> {
         void updateUserActiveStatus(@Param("userId") Integer userId, @Param("accountStatus") String accountStatus);
 
         // class enrollments display
-        @Query("SELECT DISTINCT u FROM User u LEFT JOIN FETCH u.enrollments e LEFT JOIN FETCH e.session")
-        List<User> findAllWithEnrollments();
+        // @Query("SELECT DISTINCT u FROM User u LEFT JOIN FETCH u.enrollments e LEFT JOIN FETCH e.session")
+        // List<User> findAllWithEnrollments();
+
+        @Query(value = """
+                SELECT u.*, e.*, p.*
+                FROM user u
+                LEFT JOIN enrollment e ON u.UserId = e.Userid
+                LEFT JOIN class p ON e.Classid = p.ClassId
+                WHERE u.firstName LIKE %:search% OR u.lastName LIKE %:search%
+                """, nativeQuery = true)
+        List<User> findAllWithEnrollments(@Param("search") String search);
+
 
 }

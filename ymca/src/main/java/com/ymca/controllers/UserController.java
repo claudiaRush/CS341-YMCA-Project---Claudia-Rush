@@ -427,6 +427,6 @@ public class UserController {
         return "user/my-schedule";
     }
 
-    List<User> users = userRepository.findAllWithEnrollments();
+    // List<User> users = userRepository.findAllWithEnrollments();
 
 }

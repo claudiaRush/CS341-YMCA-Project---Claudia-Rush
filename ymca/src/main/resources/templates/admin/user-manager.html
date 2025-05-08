@@ -69,17 +69,17 @@
     </tr>
 
     <!-- Enrolled classes row -->
-    <tr>
+    <tr th:each="user : ${users}">
         <td colspan="5">
             <strong>Enrolled Classes:</strong>
-            <ul th:if="${#lists.isEmpty(user.enrolledSessions)}">
+            <ul th:if="${#lists.isEmpty(userEnrollments[user.userId])}">
                 <li>No enrollments</li>
             </ul>
-            <ul th:if="${!#lists.isEmpty(user.enrolledSessions)}">
-                <li th:each="session : ${user.enrolledSessions}">
-                    <span th:text="${session.program.name}">Class Name</span>
+            <ul th:if="${!#lists.isEmpty(userEnrollments[user.userId])}">
+                <li th:each="sess : ${userEnrollments[user.userId]}">
+                    <span th:text="${sess.className}">Class Name</span>
                     —
-                    <span th:text="${#temporals.format(session.sessionDate, 'MMM d, yyyy')}">Date</span>
+                    <span th:text="sess.classDate">Date</span>
                 </li>
             </ul>
         </td>

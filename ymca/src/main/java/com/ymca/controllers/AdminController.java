@@ -1,6 +1,8 @@
 package com.ymca.controllers;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.ymca.models.Program;
 import com.ymca.models.Staff;
 import com.ymca.models.User;
 import com.ymca.repositories.StaffRepository;
@@ -88,12 +91,21 @@ public class AdminController {
         List<User> users;
         if (search != null && !search.isEmpty()) {
             users = userRepository.findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(search, search);
+            //users = userRepository.findAllWithEnrollments(search);
         } else {
+            //users = userRepository.findAll();
             users = userRepository.findAll();
+        }
+
+        Map<Integer, List<Program>> userEnrollments = new HashMap<>();
+        for (User user : users) {
+            List<Program> enrolled = userRepository.getUserSchedule(user.getUserId());
+            userEnrollments.put(user.getUserId(), enrolled);
         }
     
         model.addAttribute("users", users);
         model.addAttribute("search", search);
+        model.addAttribute("userEnrollments", userEnrollments);
     
         return "admin/user-manager";
     }

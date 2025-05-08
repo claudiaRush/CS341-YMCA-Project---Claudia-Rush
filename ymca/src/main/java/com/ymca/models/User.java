@@ -80,13 +80,13 @@ public class User implements UserDetails {
     }
 
 // 
-    @OneToMany(mappedBy = "user")
-    private List<Enrollment> enrollments;
+    // @OneToMany(mappedBy = "user")
+    // private List<Enrollment> enrollments;
 
-     @Transient
-    public List<ProgramSession> getEnrolledSessions() {
-        return enrollments.stream()
-                .map(Enrollment::getSession)
-                .collect(Collectors.toList());
-    }
+    //  @Transient
+    // public List<ProgramSession> getEnrolledSessions() {
+    //     return enrollments.stream()
+    //             .map(Enrollment::getSession)
+    //             .collect(Collectors.toList());
+    // }
 }
