@@ -1,3 +1,4 @@
+/* CONTRIBUTERS: Claudia Rush */
 package com.ymca.config;
 
 import java.io.IOException;
@@ -18,6 +19,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
+
+// On login success, tells the request where to go
 public class MySimpleUrlAuthenticationSuccessHandler
   implements AuthenticationSuccessHandler {
  
@@ -48,7 +51,7 @@ public class MySimpleUrlAuthenticationSuccessHandler
         redirectStrategy.sendRedirect(request, response, targetUrl);
     }
 
-    //maps the user to target url
+    // This maps the user to the target url based on their role
     protected String determineTargetUrl(final Authentication authentication) {
         System.out.println("Authentication authorities: " + authentication.getAuthorities());
     

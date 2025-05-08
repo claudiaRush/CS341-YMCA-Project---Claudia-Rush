@@ -1,3 +1,4 @@
+/* CONTRIBUTERS: Claudia Rush */
 package com.ymca.config;
 
 import org.springframework.context.annotation.Bean;
@@ -15,6 +16,7 @@ import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 
 import com.ymca.services.CustomUserDetailsService;
 
+// The Spring Security configuration, handles authentication/security
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig{
@@ -39,15 +41,19 @@ public class SecurityConfig{
                 .requestMatchers("/home.css", "/home", "/", "/static/**", "/css/**", 
                 "/js/**", "/images/**", "/login", "/register", "/help", "/register/save", 
                 "/programs", "/upcoming-programs").permitAll()  
-                .requestMatchers("/admin-dashboard", "/addProgram", "/addStaff", "/class-details", "/admin.css").hasRole("ADMIN")
+                // Allow access to admin
+                .requestMatchers("/admin-dashboard", "/addProgram", "/addStaff", 
+                "/class-details", "/admin.css").hasRole("ADMIN")
+                // Allow access to user
                 .requestMatchers("user-dashboard", "/user/register-class", 
-                    "/user/user-dashboard", "/user-class-details", "/user/account-details", "/user.css").hasRole("USER") //URLs
-                .requestMatchers("/user/unregister/**", "/user/register/**").hasRole("USER") // Register paths
+                    "/user/user-dashboard", "/user-class-details", "/user/account-details", "/user.css").hasRole("USER")
+                .requestMatchers("/user/unregister/**", "/user/register/**").hasRole("USER")
+                // Allow access to instructor
                 .requestMatchers("/instructor-dashboard", "/class-roster", "/staff/roster/**", "/instructor.css").hasRole("INSTRUCTOR")
                 .anyRequest().authenticated()  // Require authentication for other pages
             )
             .formLogin(form -> form
-                .loginPage("/home")  // use home page as login (for now at least)
+                .loginPage("/home") // Not really the login page, just where the website defaults to
                 .loginProcessingUrl("/login")
                 .failureUrl("/login?error=true")
                 .successHandler(myAuthenticationSuccessHandler())
@@ -64,7 +70,7 @@ public class SecurityConfig{
                 .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse()) // Cookie-based CSRF token handling
             );
         
-        return http.build(); // Important: you need to build the HttpSecurity object to apply the configurations
+        return http.build(); // Build the HttpSecurity object to apply the configurations
     }
 
     @Bean

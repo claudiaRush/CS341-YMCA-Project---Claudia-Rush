@@ -19,10 +19,10 @@
                     <li><a th:href="@{/admin/staff-manager}">Manage Staff</a></li>
                     <li><a th:href="@{/admin/user-manager}">Manage Users</a></li>                
                     <li><a th:href="@{/report-generator}">Generate Report</a></li>
+                    <form th:action="@{/logout}" method="POST" class="logout"> 
+                        <input type="submit" value="Sign Out"/> 
+                    </form>
                 </ul>
-                <form th:action="@{/logout}" method="POST"> 
-                    <input type="submit" value="Sign Out"/> 
-                 </form>
             </nav>
         </header>
 
@@ -72,7 +72,7 @@
                     <li th:each="prog : ${searchResults}" class="result">
                         <strong th:text="${prog.className}"></strong> —
                         <span th:text="${prog.classDate}"></span> at
-                        <span th:text="${prog.time}"></span>,
+                        <span th:text="${prog.time}"></span>
                         <span th:text="${prog.location}"></span>
                     </li>
                 </ul>
