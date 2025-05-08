@@ -34,7 +34,9 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, Integer>
       FROM Enrollment e
       WHERE e.user.userId = :userId
         AND e.passed = true
-        AND e.program.classId = :classId
+        AND e.program.className = (
+          SELECT p.prerequisites FROM Program p WHERE p.classId = :classId
+      )
       """)
   boolean hasUserPassedPrerequisite(@Param("userId") Integer userId, @Param("classId") Integer classId);
 
@@ -43,7 +45,9 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, Integer>
       FROM Enrollment e
       WHERE e.dependent.dependentId = :dependentId
         AND e.passed = true
-        AND e.program.classId = :classId
+        AND e.program.className = (
+          SELECT p.prerequisites FROM Program p WHERE p.classId = :classId
+        )
       """)
   boolean hasDependentPassedPrerequisite(@Param("dependentId") Integer dependentId, @Param("classId") Integer classId);
 

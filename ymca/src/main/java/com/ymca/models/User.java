@@ -78,15 +78,4 @@ public class User implements UserDetails {
     public void setAccountStatus(String accountStatus) {
         this.accountStatus = accountStatus;
     }
-
-// 
-    // @OneToMany(mappedBy = "user")
-    // private List<Enrollment> enrollments;
-
-    //  @Transient
-    // public List<ProgramSession> getEnrolledSessions() {
-    //     return enrollments.stream()
-    //             .map(Enrollment::getSession)
-    //             .collect(Collectors.toList());
-    // }
 }
