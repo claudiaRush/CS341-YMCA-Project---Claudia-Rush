@@ -28,8 +28,8 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr th:each="user : ${roster}">
-                        <td th:text="${user.firstName} + ' ' + ${user.lastName}"></td>
+                    <tr th:each="participant : ${roster}">
+                        <td th:text="${participant.firstName} + ' ' + ${participant.lastName}"></td>
                     </tr>
                 </tbody>
             </table>

@@ -90,20 +90,18 @@ public class ProgramService {
     }
 
     // Returns all programs/their class dates for the instructor's roster
-    public List<String> getRosterForClass(int classId) {
+    public List<Object> getRosterForClass(int classId) {
         List<Enrollment> enrollments = enrollmentRepository.findByProgram_ClassId(classId);
 
-        List<String> roster = new ArrayList<>();
+        List<Object> roster = new ArrayList<>();
 
         for (Enrollment enrollment : enrollments) {
             if (enrollment.getUser() != null) {
-                String name = enrollment.getUser().getFirstName() + " " + enrollment.getUser().getLastName();
-                roster.add(name);
+                roster.add(enrollment.getUser());
             } 
             // Check if the dependent is not null and add to the roster
             else if (enrollment.getDependent() != null) {
-                String name = enrollment.getDependent().getFirstName() + " " + enrollment.getDependent().getLastName();
-                roster.add(name);
+                roster.add(enrollment.getDependent());
             }
         }
 

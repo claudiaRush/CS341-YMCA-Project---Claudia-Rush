@@ -50,13 +50,12 @@ public class StaffController {
     // Display the class roster for instructor types 
     @GetMapping("/roster/{classId}")
     public String viewRoster(@PathVariable Integer classId, Model model) {
-        System.out.println("Inside viewRoster with classId: " + classId);
 
         Program program = programService.getProgram(classId);
 
         if (program != null) {
 
-            List<String> roster = programService.getRosterForClass(classId);
+            List<Object> roster = programService.getRosterForClass(classId);
 
             model.addAttribute("roster", roster);
             model.addAttribute("className", program.getClassName());
