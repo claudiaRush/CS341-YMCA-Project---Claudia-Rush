@@ -13,9 +13,13 @@
                 <a href="#"><img th:src="@{/images/ymcaLogo.jpg}" alt="YMCA Logo" class="logo" /></a>
                 <a th:href="@{/staff/instructor-dashboard}">YMCA</a>
             </div>
-            <form th:action="@{/logout}" method="post"> 
-                <input type="submit" value="Sign Out"/>
-            </form>
+            <nav>
+                <ul>
+                    <li><form th:action="@{/logout}" method="POST" class="logout"> 
+                    <input type="submit" value="Sign Out"/> </form>
+                    </li>
+                </ul>
+            </nav>
         </header>
         <h1>My Classes:</h1>
         <section class="program-list">

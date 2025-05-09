@@ -21,9 +21,9 @@
                     <li><a th:href="@{/admin/staff-manager}">Manage Staff</a></li>
                     <li><a th:href="@{/admin/user-manager}">Manage Users</a></li>                
                     <li><a th:href="@{/report-generator}">Generate Report</a></li>
-                    <form th:action="@{/logout}" method="POST" class="logout"> 
-                        <input type="submit" value="Sign Out"/> 
-                    </form>
+                    <li><form th:action="@{/logout}" method="POST" class="logout"> 
+                        <input type="submit" value="Sign Out"/> </form>
+                    </li>
                 </ul>
             </nav>
         </header>

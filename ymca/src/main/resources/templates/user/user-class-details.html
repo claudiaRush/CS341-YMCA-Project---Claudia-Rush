@@ -21,10 +21,10 @@
                     <li><a th:href="@{/user/my-schedule}">My Schedule</a></li>
                     <li><a href="#">Register</a></li>
                     <li><a th:href="@{/user/account-details}">Account</a></li>
+                    <li><form th:action="@{/logout}" method="POST" class="logout"> 
+                        <input type="submit" value="Sign Out"/> </form>
+                    </li>
                 </ul>
-                <form th:action="@{/logout}" method="POST"> 
-                    <input type="submit" value="Sign Out"/> 
-                 </form>
             </nav>
         </header>
 

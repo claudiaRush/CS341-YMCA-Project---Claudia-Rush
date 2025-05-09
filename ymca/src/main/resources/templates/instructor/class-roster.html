@@ -8,11 +8,17 @@
         </head>
     <body>
         <header>
-            <a href="#"><div class="ymca"></div></a>
-            <a th:href="@{/staff/instructor-dashboard}">YMCA</a>
-            <form th:action="@{/logout}" method="post"> 
-                <input type="submit" value="Sign Out"/> 
-             </form>
+            <div class="logo-container">
+                <a href="#"><img th:src="@{/images/ymcaLogo.jpg}" alt="YMCA Logo" class="logo" /></a>
+                <a th:href="@{/staff/instructor-dashboard}">YMCA</a>
+            </div>
+            <nav>
+                <ul>
+                    <li><form th:action="@{/logout}" method="POST" class="logout"> 
+                    <input type="submit" value="Sign Out"/> </form>
+                    </li>
+                </ul>
+            </nav>
         </header>
         <div>
             <h2>Class Roster</h2>
