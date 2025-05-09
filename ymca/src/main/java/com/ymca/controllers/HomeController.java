@@ -1,4 +1,4 @@
-/* CONTRIBUTERS: Claudia Rush */
+/* CONTRIBUTERS: Claudia Rush, rayana gottschall */
 package com.ymca.controllers;
 import java.io.IOException;
 import java.nio.file.Paths;

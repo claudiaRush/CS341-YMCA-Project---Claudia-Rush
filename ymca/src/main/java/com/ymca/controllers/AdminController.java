@@ -1,4 +1,4 @@
-/* CONTRIBUTORS: Claudia Rush */
+/* CONTRIBUTORS: Claudia Rush, rayana gottschall */
 package com.ymca.controllers;
 
 import java.util.HashMap;

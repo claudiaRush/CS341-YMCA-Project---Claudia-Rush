@@ -1,4 +1,4 @@
-/* CONTRIBUTORS: Claudia Rush */
+/* CONTRIBUTORS: Claudia Rush, rayana gottschall */
 package com.ymca.repositories;
 
 import java.time.LocalDate;
