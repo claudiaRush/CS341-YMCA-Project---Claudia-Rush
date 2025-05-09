@@ -6,6 +6,7 @@
         <script th:src="@{/js/user-dash.js}" defer></script>   
         <link rel="stylesheet" href="/css/home.css">
         <link rel="stylesheet" href="/css/user.css">
+        <link rel="stylesheet" href="/css/programs.css">
         <title>Participant Dashboard</title>
         <meta name="csrf-token" th:content="${_csrf.token}" />
     </head>
@@ -71,7 +72,7 @@
             <div th:if="${availableSessions.isEmpty()}">
                 <p>No upcoming programs.</p>
             </div>
-            <div id="program-list">
+            <div class="program-list">
                 <div th:each="sess : ${availableSessions}">
                     <div class="session-block">
                         <h2 th:text="${sess.sessionName}"></h2>
@@ -87,7 +88,6 @@
                             <span th:text="${programEnrollmentMap[sess.programs[0].classId]} + '/' + ${sess.programs[0].capacity}"></span>
                         </p>
                         <button th:attr="data-session-id=${sess.sessionId}" class="register-button">Register</button>
-                        
                     </div>
                 </div>
             </div>

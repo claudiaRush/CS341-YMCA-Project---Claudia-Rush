@@ -5,6 +5,7 @@
         <script th:src="@{/js/user-dash.js}" defer></script>   
         <link rel="stylesheet" href="/css/home.css">
         <link rel="stylesheet" href="/css/user.css">
+        <link rel="stylesheet" href="/css/programs.css">
         <title>Participant Dashboard</title>
         <meta name="csrf-token" th:content="${_csrf.token}" />
     </head>
@@ -31,7 +32,7 @@
             <p>You have no registered programs.</p>
         </div>        
     
-        <div th:each="reg : ${registrations}">
+        <div th:each="reg : ${registrations}" class="program-list">
             <div class="session-block">
                 <h2 th:text="${reg.session.sessionName}"></h2>
                 <p><strong>Dates:</strong> 
@@ -49,9 +50,7 @@
                     sessionId=${reg.session.sessionId},
                     participantId=${reg.participantId},
                     participantType=${reg.participantType}
-                )}">
-                    <button type="button">View Class Details</button>
-                </a>
+                )}">View Class Details / Unregister</a>
             </div>
         </div>
         <footer>

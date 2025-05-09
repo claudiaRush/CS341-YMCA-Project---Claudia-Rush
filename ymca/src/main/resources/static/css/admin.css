@@ -4,13 +4,6 @@
     color: white;
 }
 
-body {
-    margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
-    background-color: #deeef0; 
-}
-
 label {
     color: rgb(0, 0, 0);
 }
@@ -96,35 +89,6 @@ input[type="submit"] {
     border-radius: 5px;
     font-weight: bold;
     cursor: pointer;
-}
-
-#program-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1em;
-    margin-top: 2em;
-}
-
-.session-block {
-    flex: 1 1 calc(33% - 1em);
-    min-width: 250px;
-    border-style: solid;
-    border-color: #006b6b;
-    border-radius: 5px;
-    cursor: pointer;
-    padding: 1em;
-    background-color: white;
-}
-
-.session-block a {
-    display: inline-block;
-    margin-top: 1em;
-    padding: 0.5em 1em;
-    background-color: #006b6b;
-    color: white;
-    border-radius: 5px;
-    text-decoration: none;
-    font-weight: bold;
 }
 
 footer {

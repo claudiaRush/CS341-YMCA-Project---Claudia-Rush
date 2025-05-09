@@ -1,17 +1,37 @@
 /* CONTRIBUTORS: Claudia Rush */
 .program-list {
-    margin-top: 1em;
+    margin: 1em;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1em;
 }
 
 .session-block {
-    border: 2px solid #006b6b;  
-    border-radius: 8px; 
+    min-width: 250px;
+    border-style: solid;
+    border-color: #006b6b;
+    border-radius: 5px;
     margin: 1em 0;  
     padding: 1em;
+    background-color: white;
 }
 
 .session-block h2 {
     color: #006b6b;
+}
+
+.session-block a, .session-block button.register-button{
+    display: inline-block;
+    margin-top: 1em;
+    padding: 0.5em 1em;
+    background-color: #006b6b;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    font-size: 1em;
 }
 
 .registered-class-list{

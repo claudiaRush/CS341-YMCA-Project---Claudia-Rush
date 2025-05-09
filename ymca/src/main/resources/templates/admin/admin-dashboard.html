@@ -6,6 +6,7 @@
             <script src="/js/class-details.js" defer></script>
             <link rel="stylesheet" th:href="@{/css/home.css}">
             <link rel="stylesheet" href="/css/admin.css">
+            <link rel="stylesheet" href="/css/programs.css">
             <title>Admin Dashboard</title>
         </head>
     <body>
@@ -37,7 +38,7 @@
             <div th:if="${availableSessions.isEmpty()}">
                 <p>No upcoming sessions.</p>
             </div>
-            <div id="program-list">
+            <div class="program-list">
                 <div th:each="sess : ${availableSessions}">
                     <div class="session-block">
                         <h2 th:text="${sess.sessionName}"></h2>
