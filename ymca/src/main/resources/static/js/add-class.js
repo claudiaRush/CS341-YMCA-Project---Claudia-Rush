@@ -64,7 +64,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Function to generate all the dates based on selected start and end date, and selected days of the week
     function generateDates(startDate, endDate, selectedDays) {
-        const dates = [];\
+        const dates = [];
         const [startYear, startMonth, startDay] = startDate.split('-').map(Number);
         const start = new Date(startYear, startMonth - 1, startDay);
         const [endYear, endMonth, endDay] = endDate.split('-').map(Number);
